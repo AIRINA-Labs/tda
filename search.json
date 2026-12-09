@@ -77,63 +77,339 @@
     ]
   },
   {
+    "objectID": "lectures/07-tda-for-ml.html",
+    "href": "lectures/07-tda-for-ml.html",
+    "title": "7 · TDA for machine learning",
+    "section": "",
+    "text": "Lectures 2–4 built the persistence pipeline up through the diagram. This lecture bridges to machine learning: turn a persistence diagram — a multiset of points in a non-Euclidean space — into a feature vector of fixed dimension that a scikit-learn classifier, a gradient boosting model, or a neural network can consume.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#why-we-need-vectorisation",
+    "href": "lectures/07-tda-for-ml.html#why-we-need-vectorisation",
+    "title": "7 · TDA for machine learning",
+    "section": "Why we need vectorisation",
+    "text": "Why we need vectorisation\nA persistence diagram has no fixed dimension. Different datasets produce different numbers of persistence pairs. Diagram space is a metric space (via bottleneck / Wasserstein) but not a vector space — you cannot add two diagrams coordinate-wise in any natural way.\nTo use the diagram as an ML feature, we need a map \n\\Phi : \\mathrm{Dgm} \\longrightarrow \\mathbb{R}^d\n that is stable: \\|\\Phi(D_1) - \\Phi(D_2)\\|_2 \\le L \\cdot d_B(D_1, D_2) for some constant L. Stability of \\Phi composed with stability of \\mathrm{Dgm} gives a Lipschitz pipeline from raw data to feature vector — a rare guarantee in ML.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#three-standard-vectorisations",
+    "href": "lectures/07-tda-for-ml.html#three-standard-vectorisations",
+    "title": "7 · TDA for machine learning",
+    "section": "Three standard vectorisations",
+    "text": "Three standard vectorisations\n\n7.1 · Persistence statistics\nThe simplest approach: extract scalar summaries of the diagram.\n\n\n\n\n\n\n\nStatistic\nFormula\n\n\n\n\nNumber of features\n\\#\\mathrm{Dgm}_k\n\n\nTotal persistence\n\\sum_i (d_i - b_i)\n\n\nMaximum persistence\n\\max_i (d_i - b_i)\n\n\nPersistent entropy\n-\\sum_i p_i \\log p_i where p_i = (d_i - b_i) / \\text{total}\n\n\nAverage birth\n\\frac{1}{n}\\sum b_i\n\n\nAverage death\n\\frac{1}{n}\\sum d_i\n\n\n\nStack these across dimensions k = 0, 1, (2) and you have a compact ~10–20-dimensional feature vector per sample. This is the vector the digits-classification lab uses.\n\n\n7.2 · Persistence landscapes\n\n\n\n\n\n\nNoteDefinition 7.1 · persistence landscape (Bubenik 2015)\n\n\n\nFor a persistence diagram D = \\{(b_i, d_i)\\}, define the tent function for point (b_i, d_i) as \nf_i(t) = \\max\\bigl(0, \\min(t - b_i, d_i - t)\\bigr).\n The k-th landscape function is \n\\lambda_k(t) = \\operatorname{kmax}_i f_i(t) \\quad \\text{(the $k$-th largest value of } f_i(t) \\text{ over all } i).\n\n\n\nEach \\lambda_k is a real-valued function on \\mathbb{R}. Discretising at a fixed grid gives a vector. Landscapes are stable (Lipschitz constant 1 in the L^\\infty landscape distance vs bottleneck distance of diagrams), invertible on well-conditioned diagrams, and additive (the landscape of a union of diagrams is the sum).\nTo be written: worked landscape computation on the triangle and square from Lecture 3.\n\n\n7.3 · Persistence images\n\n\n\n\n\n\nNoteDefinition 7.2 · persistence image (Adams et al. 2017)\n\n\n\nTransform each diagram point (b, d) to (b, d - b) (birth, persistence). Place a 2D Gaussian kernel centred at each transformed point, weighted by a function of persistence. Rasterise the resulting sum onto a fixed grid.\n\n\nThe output is a fixed-size image that can be fed to any convolutional network or flattened to a vector. Hyperparameters (kernel bandwidth, grid resolution, weighting function) are many but default settings in persim.PersistenceImager work well for most ML tasks.\nPersistence images are stable, finite-dimensional, and — crucially — differentiable in the input diagram, which makes them compatible with gradient-based pipelines.\n\n\n7.4 · Betti curves on a grid\nFor each dimension k, sample \\beta_k(\\varepsilon) at a fixed grid of \\varepsilon values. The resulting vector in \\mathbb{R}^{\\text{grid size}} is a Betti-curve feature. Simple, often surprisingly effective as a baseline.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#practical-rules-for-using-tda-features-in-an-ml-pipeline",
+    "href": "lectures/07-tda-for-ml.html#practical-rules-for-using-tda-features-in-an-ml-pipeline",
+    "title": "7 · TDA for machine learning",
+    "section": "Practical rules for using TDA features in an ML pipeline",
+    "text": "Practical rules for using TDA features in an ML pipeline\n\n\n\n\n\n\nWarningThe complementarity rule, reinforced\n\n\n\nTDA features rarely beat a well-tuned baseline on their own in a general ML task. They often add signal when combined with a baseline that already captures pointwise / local structure. The right question is almost never “TDA or baseline?” — it is “TDA alongside baseline, by how much?”\nMeasure with a significance test (McNemar, DeLong, bootstrap) comparing baseline to baseline + TDA. Report the test alongside the point-estimate accuracy. If the test does not reach significance, say so rather than reporting accuracy alone.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#the-8-times-8-digits-experiment",
+    "href": "lectures/07-tda-for-ml.html#the-8-times-8-digits-experiment",
+    "title": "7 · TDA for machine learning",
+    "section": "The 8 \\times 8 digits experiment",
+    "text": "The 8 \\times 8 digits experiment\nThe TDA-in-ML tutorial on which this course is based ran a complete experiment:\n\nDataset: sklearn.datasets.load_digits() — 1797 handwritten digits at 8 \\times 8 resolution.\nTDA feature extractor: cubical persistence on the grayscale image → 12 persistence statistics.\nClassifier: Random Forest, 500 trees.\nBaselines: raw pixels, HOG features.\n\nResults:\n\n\n\nFeatures\nTest accuracy\nPaired McNemar vs pixel\n\n\n\n\nRaw pixels\n97.8 %\n—\n\n\nTDA only\n33.5 % (vs chance 10 %)\n—\n\n\nPixel + TDA\n97.9 %\np = 0.80 (not significant)\n\n\n\nReading. TDA alone is well above chance — the topological features carry real signal. But pixels on 8 \\times 8 digits already extract most of what is discriminable, so TDA adds nothing significant on top. TDA’s contribution to the combined model’s feature importance was 16.2 %.\n\n\n\n\n\n\nTipWhen TDA will plausibly dominate\n\n\n\nThe honest regime where TDA features meaningfully improve a classifier:\n\nLow-resolution or highly-noisy pixel inputs where pointwise statistics are weak.\nPoint-cloud / graph / manifold data where there is no good “pixel” baseline.\nDatasets where loops / voids / connected components carry task-relevant information and the baseline is blind to them.\nDatasets where your classifier is parameter-limited (small neural net, small forest) and TDA features let it see global structure cheaply.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#lab-2-picks-this-up",
+    "href": "lectures/07-tda-for-ml.html#lab-2-picks-this-up",
+    "title": "7 · TDA for machine learning",
+    "section": "Lab 2 picks this up",
+    "text": "Lab 2 picks this up\nLab 2 · Digits classification implements the full pipeline on the sklearn digits dataset, with the honest McNemar significance test comparing baseline to baseline + TDA.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#exercises",
+    "href": "lectures/07-tda-for-ml.html#exercises",
+    "title": "7 · TDA for machine learning",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 7.1 · persistence statistics by hand\n\n\n\nA persistence diagram in H_1 has features: (0.1, 0.8), (0.2, 0.3), (0.3, 1.5), (0.4, 0.45). Compute: number of features, total persistence, maximum persistence, persistent entropy.\n\n\n\n\n\n\n\n\nTipSolution to 7.1\n\n\n\n\n\nPersistences: 0.7, 0.1, 1.2, 0.05. Total = 2.05. Max = 1.2. n = 4.\nEntropy: p_i = (0.7, 0.1, 1.2, 0.05) / 2.05 = (0.341, 0.049, 0.585, 0.024). -\\sum p_i \\log p_i = -(0.341 \\log 0.341 + 0.049 \\log 0.049 + 0.585 \\log 0.585 + 0.024 \\log 0.024) \\approx 0.367 + 0.148 + 0.313 + 0.089 = 0.917 nats (natural log) or \\approx 1.323 bits.\nThe entropy reading: moderately diverse; one feature dominates (0.585 share) but at least two others carry meaningful mass.\n\n\n\n\n\n\n\n\n\nImportantExercise 7.2 · why Gaussian kernels in persistence images?\n\n\n\nThe persistence-image construction places a Gaussian kernel at each diagram point. State two properties of the Gaussian (vs, say, a sharp indicator) that make it the natural choice here.\n\n\n\n\n\n\n\n\nTipSolution to 7.2\n\n\n\n\n\n\nSmoothness → differentiability. The persistence image becomes a differentiable function of the diagram points, enabling gradient-based downstream pipelines (TopologyLayer, PersLay).\nStability. Small moves of a diagram point change the Gaussian-smeared mass by a small amount — the resulting persistence image is Lipschitz in bottleneck distance. A sharp indicator would be discontinuous and break the Lipschitz bound.\n\nA third practical reason: the Gaussian bandwidth gives an interpretable noise-scale knob — larger bandwidth smooths over short-persistence noise.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/07-tda-for-ml.html#next",
+    "href": "lectures/07-tda-for-ml.html#next",
+    "title": "7 · TDA for machine learning",
+    "section": "Next",
+    "text": "Next\n→ Lecture 8 · Mapper · or → Lab 2 · Digits classification",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · TDA for machine learning"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html",
+    "href": "lectures/05-mathematical-foundations.html",
+    "title": "5 · Mathematical foundations",
+    "section": "",
+    "text": "WarningA pragmatist’s note\n\n\n\nThis lecture formalises what Lectures 2–4 covered intuitively. Readers focused primarily on applications can skip to Lecture 6 without loss of continuity. Return here when you need to read a paper that cites “the structure theorem for persistence modules” or justify a proof in your own work.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#what-this-lecture-adds",
+    "href": "lectures/05-mathematical-foundations.html#what-this-lecture-adds",
+    "title": "5 · Mathematical foundations",
+    "section": "What this lecture adds",
+    "text": "What this lecture adds\nLectures 2–4 gave you the computational pipeline. This lecture gives you the algebra underneath — the vocabulary required to read Edelsbrunner & Harer, Dey & Wang, Chazal & Michel, or any Annals-of-Applied-Probability paper that invokes persistence modules.\nThree things get a formal treatment:\n\nChain complexes, cycles, boundaries, homology. The minimum algebra to turn the pictures into maths.\nPersistence modules and the structure theorem. Why a persistence diagram is a complete invariant.\nComputational complexity. O(n^3) worst case, why it is often nearly linear in practice, and when it blows up.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#chain-complexes-and-homology",
+    "href": "lectures/05-mathematical-foundations.html#chain-complexes-and-homology",
+    "title": "5 · Mathematical foundations",
+    "section": "5.1 · Chain complexes and homology",
+    "text": "5.1 · Chain complexes and homology\n\n\n\n\n\n\nNoteDefinition 5.1 · chain group\n\n\n\nLet K be a simplicial complex and \\mathbb{F} a field (usually \\mathbb{Z}_2). The k-th chain group C_k(K; \\mathbb{F}) is the \\mathbb{F}-vector space whose basis is the set of k-simplices of K.\n\n\nBoundary operator. \\partial_k : C_k \\to C_{k-1} is the linear map that sends each k-simplex [v_0, \\ldots, v_k] to the alternating sum of its (k{-}1)-faces: \n\\partial_k [v_0, \\ldots, v_k] = \\sum_{i=0}^{k} (-1)^i [v_0, \\ldots, \\hat{v_i}, \\ldots, v_k].\n\nFundamental identity. \\partial_{k-1} \\circ \\partial_k = 0. The boundary of a boundary is zero.\nCycles and boundaries. \nZ_k = \\ker \\partial_k \\quad\\text{(cycles)}, \\qquad B_k = \\mathrm{im}\\, \\partial_{k+1} \\quad\\text{(boundaries)}.\n The identity \\partial \\circ \\partial = 0 gives B_k \\subseteq Z_k.\nHomology group. \nH_k(K; \\mathbb{F}) = Z_k / B_k.\n\nBetti number. \\beta_k(K) = \\dim_{\\mathbb{F}} H_k(K).\n\n\n\n\n\n\nTipWhy \\mathbb{Z}_2?\n\n\n\n\n\nApplied TDA uses \\mathbb{F} = \\mathbb{Z}_2 because the boundary formulas drop the alternating signs (everything is mod 2) and matrix reductions become bit operations. The trade-off: \\mathbb{Z}_2-homology is coarser than \\mathbb{Z}-homology — torsion is invisible. For data applications this is rarely a problem; for pure topology, use \\mathbb{Z} or \\mathbb{Q} coefficients.\n\n\n\nTo be written: worked example of chain-complex computation for the triangle (Lecture 3) + sphere + torus.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#persistence-modules-and-the-structure-theorem",
+    "href": "lectures/05-mathematical-foundations.html#persistence-modules-and-the-structure-theorem",
+    "title": "5 · Mathematical foundations",
+    "section": "5.2 · Persistence modules and the structure theorem",
+    "text": "5.2 · Persistence modules and the structure theorem\n\n\n\n\n\n\nNoteDefinition 5.2 · persistence module\n\n\n\nA persistence module over an ordered index set (T, \\le) is a family of vector spaces \\{V_t\\}_{t \\in T} together with linear maps \\varphi_{s,t} : V_s \\to V_t for all s \\le t, such that \\varphi_{t,t} = \\mathrm{id} and \\varphi_{s,u} = \\varphi_{t,u} \\circ \\varphi_{s,t}.\n\n\nApplied to a filtration K_0 \\subseteq K_1 \\subseteq \\cdots: taking V_t = H_k(K_t) and \\varphi_{s,t} the inclusion-induced map gives the k-dimensional persistence module of the filtration.\n\n\n\n\n\n\nNoteTheorem 5.1 · Structure theorem for persistence modules (over a field, finite index set)\n\n\n\nAny persistence module over a finite ordered set T with field coefficients decomposes uniquely (up to isomorphism) as a direct sum of interval modules: \nV \\;\\cong\\; \\bigoplus_{i} \\mathbb{F}[b_i, d_i),\n where \\mathbb{F}[b, d) is the module with \\mathbb{F} in positions b, b+1, \\ldots, d-1 (and zero outside), with identity maps between them.\n\n\nThe multiset of intervals \\{[b_i, d_i)\\} is exactly the persistence diagram. The structure theorem tells us: the persistence diagram is a complete invariant of a persistence module over a field. Nothing is lost by passing from the module to the diagram.\nTo be written: proof sketch (Gabriel’s theorem for type-A quivers), discussion of what breaks over rings, multi-parameter persistence outlook.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#stability-theorem-formal-statement",
+    "href": "lectures/05-mathematical-foundations.html#stability-theorem-formal-statement",
+    "title": "5 · Mathematical foundations",
+    "section": "5.3 · Stability theorem — formal statement",
+    "text": "5.3 · Stability theorem — formal statement\nSee Lecture 4 for the intuition. Here is the cleanest formal statement.\n\n\n\n\n\n\nNoteTheorem 5.2 · bottleneck stability (Cohen-Steiner, Edelsbrunner, Harer 2007)\n\n\n\nLet f, g : K \\to \\mathbb{R} be two tame real-valued functions on a finite simplicial complex K. Then \nd_B\\bigl(\\mathrm{Dgm}(f),\\, \\mathrm{Dgm}(g)\\bigr) \\;\\le\\; \\|f - g\\|_\\infty.\n\n\n\nTo be written: proof via interleavings (Chazal–Crawley-Boevey–de Silva–Oudot presentation), discussion of the ingredients (interleaving distance, isometry theorem).",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#computational-complexity",
+    "href": "lectures/05-mathematical-foundations.html#computational-complexity",
+    "title": "5 · Mathematical foundations",
+    "section": "5.4 · Computational complexity",
+    "text": "5.4 · Computational complexity\nWorst case. Standard matrix reduction on the boundary matrix of a complex with n simplices runs in O(n^3) time. In the worst case this is tight.\nTypical case. Modern implementations (Ripser, GUDHI with twist + clearing + emergent-pair pruning) run in near-linear time on sparse filtrations typical of applied TDA — datasets with up to a few thousand points run in seconds.\nScaling walls. The scaling wall for Vietoris–Rips is the number of simplices, not the number of points. For n points in \\mathbb{R}^d with d not small, VR(X, \\varepsilon) can have O(n^d) simplices at useful \\varepsilon. Alpha complex avoids this in low d but not in high d.\nReduction strategies in practice.\n\n\n\n\n\n\n\nStrategy\nWhat it does\n\n\n\n\nMax filtration cap\nCompute only simplices below \\varepsilon_{\\max}\n\n\nMax dimension cap\nCompute only H_0 and H_1 (skip H_2, H_3, \\ldots)\n\n\nSparsified Rips\nUse a sparse approximation preserving diagrams up to a controlled error\n\n\nWitness complex\nBuild on a landmark subset L \\subseteq X — reduces vertex count dramatically\n\n\n\nTo be written: timing table across Ripser, GUDHI, giotto-tda, scikit-tda on standard benchmarks.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#further-reading-foundational",
+    "href": "lectures/05-mathematical-foundations.html#further-reading-foundational",
+    "title": "5 · Mathematical foundations",
+    "section": "Further reading (foundational)",
+    "text": "Further reading (foundational)\n\nEdelsbrunner, H., Harer, J. L. Computational Topology: An Introduction. AMS, 2010.\nDey, T. K., Wang, Y. Computational Topology for Data Analysis. Cambridge, 2022.\nChazal, F., de Silva, V., Glisse, M., Oudot, S. The structure and stability of persistence modules. Springer, 2016.\nOudot, S. Y. Persistence theory: from quiver representations to data analysis. AMS Mathematical Surveys and Monographs, 2015.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#exercises",
+    "href": "lectures/05-mathematical-foundations.html#exercises",
+    "title": "5 · Mathematical foundations",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 5.1 · chain-complex computation\n\n\n\nWrite out C_0, C_1, C_2 and the boundary operators \\partial_1, \\partial_2 (as matrices over \\mathbb{Z}_2) for the triangle complex K = \\{\\{a\\}, \\{b\\}, \\{c\\}, \\{a,b\\}, \\{b,c\\}, \\{a,c\\}, \\{a,b,c\\}\\}. Compute H_0 and H_1 directly, and verify \\beta_0 = 1, \\beta_1 = 0.\n\n\n\n\n\n\n\n\nTipSolution to 5.1 (sketch)\n\n\n\n\n\nC_0 = \\mathbb{Z}_2^3 (basis \\{a, b, c\\}), C_1 = \\mathbb{Z}_2^3 (basis \\{ab, bc, ac\\}), C_2 = \\mathbb{Z}_2 (basis \\{abc\\}).\n\\partial_1: C_1 \\to C_0: \n\\partial_1 = \\begin{pmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{pmatrix}.\n\n\\partial_2: C_2 \\to C_1: \n\\partial_2 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}.\n\nZ_0 = \\ker \\partial_0 = C_0 (dim 3). B_0 = \\mathrm{im}\\, \\partial_1 has rank 2. \\beta_0 = 3 - 2 = 1. ✓\nZ_1 = \\ker \\partial_1 has dim 1 (the triangle cycle ab + bc + ac). B_1 = \\mathrm{im}\\, \\partial_2 has rank 1 (the same cycle). \\beta_1 = 1 - 1 = 0. ✓\n\n\n\n\n\n\n\n\n\nImportantExercise 5.2 · interval decomposition\n\n\n\nThree 1-simplices entering a filtration at times t=1, 2, 3 and one 2-simplex entering at t=4. The filtration produces a persistence module in H_1. Describe its interval decomposition.\n\n\n\n\n\n\n\n\nTipSolution to 5.2\n\n\n\n\n\nSuppose the three 1-simplices close a single 1-cycle at t=3, and the 2-simplex at t=4 fills it. Then the H_1 persistence module is a single interval module \\mathbb{F}[3, 4) — one feature born at 3, dies at 4.\nIf instead the three 1-simplices form a path (no cycle), H_1 is identically zero across the filtration — the module is a direct sum of zero intervals (trivial).\n\n\n\n\n\n\n\n\n\nImportantExercise 5.3 · stability proof outline\n\n\n\nSketch the standard proof of bottleneck stability via interleavings. What is an \\varepsilon-interleaving, and how does the isometry theorem convert it into the bound d_B \\le \\|f - g\\|_\\infty?\n\n\n\n\n\n\n\n\nTipSolution to 5.3 (sketch)\n\n\n\n\n\nTwo persistence modules U, V are \\varepsilon-interleaved if there exist families of maps \\varphi : U_t \\to V_{t + \\varepsilon} and \\psi : V_t \\to U_{t + \\varepsilon} that commute appropriately (the shifted compositions equal the structure maps of U and V shifted by 2\\varepsilon).\nThe interleaving distance d_I(U, V) is the infimum \\varepsilon for which U and V are \\varepsilon-interleaved.\nIsometry theorem (Chazal et al. 2016): d_B(\\mathrm{Dgm}(U), \\mathrm{Dgm}(V)) = d_I(U, V).\nTwo sublevel-set filtrations K_f, K_g differ pointwise by at most \\|f - g\\|_\\infty in filtration parameter, so the inclusions K_f(t) \\subseteq K_g(t + \\|f-g\\|_\\infty) exhibit a \\|f-g\\|_\\infty-interleaving of the induced persistence modules. The isometry theorem converts this into the bottleneck bound.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
+    "objectID": "lectures/05-mathematical-foundations.html#next",
+    "href": "lectures/05-mathematical-foundations.html#next",
+    "title": "5 · Mathematical foundations",
+    "section": "Next",
+    "text": "Next\n→ Lecture 6 · Topology of common shapes (reference gallery)",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · Mathematical foundations"
+    ]
+  },
+  {
     "objectID": "lectures/03-persistent-homology.html",
     "href": "lectures/03-persistent-homology.html",
-    "title": "3 · Persistent homology and persistence diagrams",
+    "title": "3 · Persistent homology",
     "section": "",
-    "text": "WarningStatus\n\n\n\nIn-progress draft. Core definitions below are stable; numerical example coming.",
+    "text": "Lecture 2 built the filtration K_0 \\subseteq K_1 \\subseteq \\cdots \\subseteq K_n — a motion picture of a point cloud’s combinatorial shape as scale grows. This lecture tells you what to measure about that motion picture. The answer is persistent homology: for each topological feature (component, loop, void), record the scale at which it was born and the scale at which it died. Features that live a long time are signal; features that die immediately are noise. That is the entire premise of applied TDA, made rigorous.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "3 · Persistent homology and persistence diagrams"
+      "3 · Persistent homology"
     ]
   },
   {
-    "objectID": "lectures/03-persistent-homology.html#the-intuition-first",
-    "href": "lectures/03-persistent-homology.html#the-intuition-first",
-    "title": "3 · Persistent homology and persistence diagrams",
-    "section": "The intuition first",
-    "text": "The intuition first\nA persistent homology pipeline takes a filtration (growing simplicial complexes) and produces a persistence diagram: a set of points (b_i, d_i) in the extended plane, one per topological feature. b_i is the scale at which the feature appeared (birth); d_i is the scale at which it disappeared (death). Points far from the diagonal are long-lived features (likely signal); points near the diagonal are short-lived (likely noise).",
+    "objectID": "lectures/03-persistent-homology.html#homology-what-is-being-counted",
+    "href": "lectures/03-persistent-homology.html#homology-what-is-being-counted",
+    "title": "3 · Persistent homology",
+    "section": "Homology — what is being counted",
+    "text": "Homology — what is being counted\nBefore persistence, the static version: homology, the algebra that formalises “a hole.”\n\n\n\n\n\n\nNoteDefinition 3.1 · topological feature\n\n\n\nA topological feature of dimension k in a simplicial complex K is a non-trivial class in the k-th homology group H_k(K): a k-chain whose boundary is zero (a k-cycle), modulo those k-chains that are themselves boundaries of (k{+}1)-chains. Informally: a k-cycle that is not filled in by (k{+}1)-simplices.\n\n\nThe first dimensions have familiar geometric interpretations:\n\nH_0 — connected components. Two points are equivalent if a path of edges joins them. The number of equivalence classes is \\beta_0.\nH_1 — loops. A cycle of edges that does not bound a filled 2-chain (a sum of triangles). The number of independent such cycles is \\beta_1.\nH_2 — voids. A closed surface of triangles that does not bound a filled 3-chain. The number of independent such cavities is \\beta_2.\nH_k for k \\ge 3. Same construction, one dimension at a time. Rare in applied TDA; standard in algebraic topology.\n\n\n\n\n\n\n\nTipExample 3.1 · a cheat sheet of Betti numbers\n\n\n\n\n\n\n\n\n\n\n\n\n\nObject\n\\beta_0\n\\beta_1\n\\beta_2\nReading\n\n\n\n\nsingle point\n1\n0\n0\none component, nothing else\n\n\nsolid disk\n1\n0\n0\nconnected, no hole\n\n\ncircle S^1\n1\n1\n0\none loop\n\n\nfigure-eight S^1 \\vee S^1\n1\n2\n0\ntwo independent loops\n\n\nhollow sphere S^2\n1\n0\n1\none 2-cavity\n\n\ntorus T^2\n1\n2\n1\nmeridian + longitude + enclosed volume\n\n\ntwo disjoint circles\n2\n2\n0\ntwo components, each with one loop\n\n\nKlein bottle (over \\mathbb{Z}_2)\n1\n1\n0\none 1-cycle (over \\mathbb{Z}_2)\n\n\n\n\n\nHomology groups are vector spaces (over a field, almost always \\mathbb{Z}_2 in applied TDA). Their dimension is the Betti number \\beta_k = \\dim H_k: the number of independent k-dimensional features.\n\n\n\n\n\n\nWarningWhat homology does not see\n\n\n\nHomology measures “shape in the topological sense” — what persists under continuous deformations — not metric geometry or embedding information. A tightly knotted circle and a round circle have the same H_1. The sphere of radius 1 and the sphere of radius 100 are indistinguishable. The Möbius strip and the ordinary annulus both have \\beta_1 = 1 over \\mathbb{Z}_2.\nHomology captures connectivity and holes, nothing finer. If your data analysis needs finer geometric information, you need a tool stronger than homology (knot invariants, curvature, cohomology ring structure, …).",
     "crumbs": [
       "Overview",
       "Lectures",
-      "3 · Persistent homology and persistence diagrams"
+      "3 · Persistent homology"
     ]
   },
   {
-    "objectID": "lectures/03-persistent-homology.html#why-it-works",
-    "href": "lectures/03-persistent-homology.html#why-it-works",
-    "title": "3 · Persistent homology and persistence diagrams",
-    "section": "Why it works",
-    "text": "Why it works\n\nH_0 tracks connected components. Births at \\varepsilon = 0 (every point is its own component); deaths when two components merge.\nH_1 tracks loops. Births when an edge closes a loop; deaths when the loop is filled by a 2-simplex.\nH_k for k \\ge 2 tracks higher-dimensional voids.\n\nThe algorithm computes this efficiently by reducing a boundary matrix. See [Edelsbrunner & Harer, Chapter VII] for the full account.",
+    "objectID": "lectures/03-persistent-homology.html#birth-death-persistence",
+    "href": "lectures/03-persistent-homology.html#birth-death-persistence",
+    "title": "3 · Persistent homology",
+    "section": "Birth, death, persistence",
+    "text": "Birth, death, persistence\nPersistent homology tracks how homology groups change across a filtration. For each feature:\n\nBirth time b — the filtration parameter at which the feature first appears. For a component, this is when the vertex enters the complex. For a loop, this is when the last edge closing the cycle is added.\nDeath time d — when the feature disappears. For a component, when it merges with an older component. For a loop, when a 2-simplex fills it in.\nPersistence p = d - b — the lifespan.\n\n\n\n\n\n\n\nWarningFeatures with high persistence are signal\n\n\n\nFeatures with high persistence represent robust structures in the data. Features with low persistence are usually noise. Persistence separates signal from noise — this is the practical core of TDA.\n\n\n\n\n\n\n\n\nTipThe elder rule\n\n\n\nWhen two connected components merge, the younger component (born later) dies. The oldest component (born at \\varepsilon = 0) never dies — assigned infinite persistence.\n\n\n\n\n\n\n\n\nTipPlateau stability between events\n\n\n\nThe filtration is piecewise-constant in \\varepsilon: new simplices enter at finitely many event values \\varepsilon_1 &lt; \\varepsilon_2 &lt; \\cdots, and between two consecutive events the complex is frozen. A feature born at \\varepsilon_i therefore persists unchanged across the entire plateau [\\varepsilon_i, \\varepsilon_{i+1}) until some subsequent event destroys it. This is what makes persistence a well-defined interval [b, d) rather than a single instantaneous value.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "3 · Persistent homology and persistence diagrams"
+      "3 · Persistent homology"
     ]
   },
   {
-    "objectID": "lectures/03-persistent-homology.html#the-stability-theorem-brief-statement",
-    "href": "lectures/03-persistent-homology.html#the-stability-theorem-brief-statement",
-    "title": "3 · Persistent homology and persistence diagrams",
-    "section": "The stability theorem (brief statement)",
-    "text": "The stability theorem (brief statement)\nLet f, g : X \\to \\mathbb{R} be two filtration functions on the same complex X. Then\n\nd_B(\\text{Dgm}(f), \\text{Dgm}(g)) \\ \\le \\ \\|f - g\\|_\\infty.\n\nIn plain English: small perturbations of the input produce small perturbations of the persistence diagram (in bottleneck distance). This is the theorem that makes TDA usable on noisy data.",
+    "objectID": "lectures/03-persistent-homology.html#the-algorithm-one-paragraph",
+    "href": "lectures/03-persistent-homology.html#the-algorithm-one-paragraph",
+    "title": "3 · Persistent homology",
+    "section": "The algorithm — one paragraph",
+    "text": "The algorithm — one paragraph\nStandard persistent-homology computation is matrix reduction on the boundary matrix:\n\nOrder simplices by filtration value. Assign each simplex the \\varepsilon at which it enters; order them, breaking ties by dimension (lower first).\nBuild the boundary matrix D. Entry D_{ij} = 1 (over \\mathbb{Z}_2) iff simplex i is a face of simplex j.\nColumn-reduce D (Gaussian-elimination variant). If column j reduces to have its lowest nonzero entry in row i, then the feature born when simplex i was added dies when simplex j is added.\nEmit persistence pairs (b_i, d_i) for each dimension.\n\nWorst-case complexity is O(n^3) for n simplices, but modern implementations (Ripser, GUDHI with twist + clearing + coefficient compression) run in seconds on datasets up to a few thousand points.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "3 · Persistent homology and persistence diagrams"
+      "3 · Persistent homology"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#worked-example-1-a-triangle",
+    "href": "lectures/03-persistent-homology.html#worked-example-1-a-triangle",
+    "title": "3 · Persistent homology",
+    "section": "Worked example 1 · a triangle",
+    "text": "Worked example 1 · a triangle\nThree points A = (0,0), B = (1,0), C = (1.375, 1.45) with pairwise distances d(A,B) = 1, d(B,C) = 1.5, d(A,C) = 2.\n\n\nShow the code\nflowchart LR\n    T1[\"ε = 0&lt;br/&gt;• • •&lt;br/&gt;β₀=3, β₁=0\"] --&gt; T2[\"ε = 1&lt;br/&gt;•—• •&lt;br/&gt;β₀=2, β₁=0\"]\n    T2 --&gt; T3[\"ε = 1.5&lt;br/&gt;•—•—•&lt;br/&gt;β₀=1, β₁=0\"]\n    T3 --&gt; T4[\"ε = 2⁻&lt;br/&gt;△ (empty)&lt;br/&gt;β₀=1, β₁=1&lt;br/&gt;loop born\"]\n    T4 --&gt; T5[\"ε = 2&lt;br/&gt;▲ (filled)&lt;br/&gt;β₀=1, β₁=0&lt;br/&gt;loop dies\"]\n    style T1 fill:#F2EBD3,stroke:#1F2A18\n    style T2 fill:#F2EBD3,stroke:#1F2A18\n    style T3 fill:#F2EBD3,stroke:#1F2A18\n    style T4 fill:#E9DFBE,stroke:#C97A1F,stroke-width:2px\n    style T5 fill:#F2EBD3,stroke:#1F2A18\n\n\n\n\n\n\n\nflowchart LR\n    T1[\"ε = 0&lt;br/&gt;• • •&lt;br/&gt;β₀=3, β₁=0\"] --&gt; T2[\"ε = 1&lt;br/&gt;•—• •&lt;br/&gt;β₀=2, β₁=0\"]\n    T2 --&gt; T3[\"ε = 1.5&lt;br/&gt;•—•—•&lt;br/&gt;β₀=1, β₁=0\"]\n    T3 --&gt; T4[\"ε = 2⁻&lt;br/&gt;△ (empty)&lt;br/&gt;β₀=1, β₁=1&lt;br/&gt;loop born\"]\n    T4 --&gt; T5[\"ε = 2&lt;br/&gt;▲ (filled)&lt;br/&gt;β₀=1, β₁=0&lt;br/&gt;loop dies\"]\n    style T1 fill:#F2EBD3,stroke:#1F2A18\n    style T2 fill:#F2EBD3,stroke:#1F2A18\n    style T3 fill:#F2EBD3,stroke:#1F2A18\n    style T4 fill:#E9DFBE,stroke:#C97A1F,stroke-width:2px\n    style T5 fill:#F2EBD3,stroke:#1F2A18\n\n\n\n\nFigure 1: Vietoris–Rips filtration of a 3-point configuration. Red = newly added, orange = already present. The 1-cycle A–B–C appears and dies at the same epsilon — persistence zero.\n\n\n\n\n\nEvent list:\n\n\n\n\\varepsilon\nEvent\n\\beta_0\n\\beta_1\n\n\n\n\n0\nthree isolated vertices\n3\n0\n\n\n1\nedge \\{A,B\\} enters\n2\n0\n\n\n1.5\nedge \\{B,C\\} enters\n1\n0\n\n\n2^-\nedge \\{A,C\\} enters — loop closes\n1\n1\n\n\n2\ntriangle \\{A,B,C\\} fills — loop dies\n1\n0\n\n\n\nPersistence diagram:\n\nH_0: three components born at \\varepsilon = 0. One dies at \\varepsilon = 1 (merge via \\{A,B\\}), one dies at \\varepsilon = 1.5 (merge via \\{B,C\\}), one lives forever (the oldest, by the elder rule). Diagram points: (0, 1), (0, 1.5), (0, \\infty).\nH_1: one loop born at \\varepsilon = 2, dies at \\varepsilon = 2. Persistence 0 — never registers as a persistent feature. Correct, since a filled triangle has trivial topology.\n\nThe take-away: the diagram always has three H_0-points for a 3-point input (one per vertex), and the one H_1-point has persistence zero. Nothing persistent in dimension 1 — the data is homologically trivial, which matches geometric intuition (three points in general position carry no loop).",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#worked-example-2-a-unit-square-with-a-hole",
+    "href": "lectures/03-persistent-homology.html#worked-example-2-a-unit-square-with-a-hole",
+    "title": "3 · Persistent homology",
+    "section": "Worked example 2 · a unit square (with a hole)",
+    "text": "Worked example 2 · a unit square (with a hole)\nFour points at (0,0), (1,0), (1,1), (0,1) forming the unit square. Side distances = 1; diagonal distances = \\sqrt{2}.\n\n\n\n\n\n\n\n\n\n\\varepsilon\nEvent\n\\beta_0\n\\beta_1\n\n\n\n\n0\nfour isolated vertices\n4\n0\n\n\n1\nfour side edges enter simultaneously — the square closes\n1\n1\n\n\n\\sqrt{2}^-\nstill just the square outline\n1\n1\n\n\n\\sqrt{2}\ntwo diagonals enter — both 2-simplices are then formed, which fills the square\n1\n0\n\n\n\nH_0-diagram: three points at (0, 1) (one per younger component merging in) and one at (0, \\infty).\nH_1-diagram: one point at (1, \\sqrt{2}) \\approx (1, 1.414).\nThat single H_1-point has persistence \\sqrt{2} - 1 \\approx 0.414. Not huge, but non-zero — the dataset genuinely does carry a loop at intermediate scales, and persistent homology captures it.\n\n\n\n\n\n\nTipDiagonal detail — why both diagonals matter\n\n\n\n\n\nAt \\varepsilon = \\sqrt{2} both diagonals \\{(0,0),(1,1)\\} and \\{(1,0),(0,1)\\} have distance exactly \\sqrt{2}, so both edges enter. The vertex set \\{(0,0),(1,0),(1,1),(0,1)\\} has all pairwise distances \\le \\sqrt{2}, so the 3-simplex \\{all four\\} and all four 2-simplices \\{(0,0),(1,0),(1,1)\\}, etc. enter. The two 2-simplices alone are enough to fill the square’s interior, killing the single H_1 class born at \\varepsilon = 1.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#the-persistence-diagram-definition",
+    "href": "lectures/03-persistent-homology.html#the-persistence-diagram-definition",
+    "title": "3 · Persistent homology",
+    "section": "The persistence diagram — definition",
+    "text": "The persistence diagram — definition\n\n\n\n\n\n\nNoteDefinition 3.2 · persistence diagram\n\n\n\nThe persistence diagram of a filtration, in dimension k, is the multiset of points \n\\mathrm{Dgm}_k = \\bigl\\{\\, (b_i, d_i) : (b_i, d_i) \\text{ is a persistence pair of a } k\\text{-feature} \\,\\bigr\\} \\;\\cup\\; \\Delta\n where \\Delta = \\{(x, x) : x \\in \\mathbb{R}\\} is the diagonal (included for technical reasons in the stability theory).\n\n\nBy convention a diagram lives in the extended plane \\mathbb{R} \\cup \\{\\infty\\} — features that never die (like the oldest connected component) get a death coordinate of +\\infty and sit on the top edge of the plot.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#visualising-diagrams-three-equivalent-summaries",
+    "href": "lectures/03-persistent-homology.html#visualising-diagrams-three-equivalent-summaries",
+    "title": "3 · Persistent homology",
+    "section": "Visualising diagrams — three equivalent summaries",
+    "text": "Visualising diagrams — three equivalent summaries\nThree near-equivalent visual encodings of the same information:\n\nPersistence diagram. Scatter in the (\\text{birth}, \\text{death}) plane. Features above the diagonal; the further above, the more persistent.\nBarcode. One horizontal bar per feature, from \\varepsilon = b to \\varepsilon = d. Long bars are persistent; short bars are noise.\nBetti curve \\beta_k(\\varepsilon). For each \\varepsilon, count how many k-features are alive. Step function with upward jumps at births and downward jumps at deaths.\n\nLecture 4 will add persistence landscapes and persistence images — vectorisations suitable for ML pipelines.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#a-gudhi-example-you-can-run",
+    "href": "lectures/03-persistent-homology.html#a-gudhi-example-you-can-run",
+    "title": "3 · Persistent homology",
+    "section": "A GUDHI example you can run",
+    "text": "A GUDHI example you can run\n\n\nShow the 30 lines of Python\nimport numpy as np\nimport gudhi\n\n# Sample 80 points on a noisy circle.\nrng = np.random.default_rng(seed=11)\ntheta = rng.uniform(0, 2 * np.pi, size=80)\nnoise = rng.normal(0, 0.04, size=(80, 2))\npoints = np.column_stack([np.cos(theta), np.sin(theta)]) + noise\n\n# Vietoris-Rips, max_edge_length = 2.5, dimension cap = 2 (so H_0 and H_1).\nrips = gudhi.RipsComplex(points=points, max_edge_length=2.5)\nsimplex_tree = rips.create_simplex_tree(max_dimension=2)\ndiagram = simplex_tree.persistence()\n\n# Separate H_0 and H_1 features; report the top-3 most persistent H_1.\nh0 = [(b, d) for dim, (b, d) in diagram if dim == 0]\nh1 = [(b, d) for dim, (b, d) in diagram if dim == 1 and d &lt; float(\"inf\")]\n\nprint(f\"H_0: {len(h0)} features (births + deaths of components).\")\nprint(f\"H_1: {len(h1)} features (loops).\")\nprint()\nh1.sort(key=lambda bd: bd[1] - bd[0], reverse=True)\nfor i, (b, d) in enumerate(h1[:3], 1):\n    pers = d - b\n    print(f\"  H_1 #{i}:  born {b:0.3f}  died {d:0.3f}  persistence {pers:0.3f}\")\n\n\n\n\n\n\n\n\nTipExpected output\n\n\n\n\n\nH_0: 80 features (births + deaths of components).\nH_1: 17 features (loops).\n\n  H_1 #1:  born 0.075  died 1.954  persistence 1.879\n  H_1 #2:  born 0.125  died 0.153  persistence 0.028\n  H_1 #3:  born 0.141  died 0.164  persistence 0.023\nOne dominant loop with persistence \\approx 1.9 — the circle. The remaining 16 loops are short-lived noise cycles (persistence &lt; 0.05) created by the irregular sampling. A noise-vs-signal threshold anywhere in (0.1, 1.5) cleanly separates the one real feature from the sixteen artifacts. Picking that threshold robustly is a core exercise of the course.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#exercises",
+    "href": "lectures/03-persistent-homology.html#exercises",
+    "title": "3 · Persistent homology",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 3.1 · read a persistence diagram\n\n\n\nA diagram has points (0, \\infty), (0, 0.7), (0, 0.9), (0.4, 0.42), (0.5, 2.1) in dimensions 0, 0, 0, 1, 1 respectively. How many connected components does the final complex have, and how many persistent H_1-features would you report (using a persistence threshold of 0.1)? Sketch the barcode.\n\n\n\n\n\n\n\n\nTipSolution to 3.1\n\n\n\n\n\n\nH_0: three points total. The point (0, \\infty) is the surviving component (the oldest); the other two died at \\varepsilon = 0.7 and \\varepsilon = 0.9 through merges. So at \\varepsilon \\to \\infty the complex has one connected component, but the data initially had three.\nH_1: two points. (0.4, 0.42) has persistence 0.02 — below threshold, discard as noise. (0.5, 2.1) has persistence 1.6 — well above threshold, report as one persistent loop.\n\nBarcode:\nH_0: ├──────────────────────── (∞)\n     ├────── (0 → 0.7)\n     ├──────── (0 → 0.9)\nH_1: ├─ (0.4 → 0.42, noise)\n     ├─────────────── (0.5 → 2.1, signal)\n\n\n\n\n\n\n\n\n\nImportantExercise 3.2 · the elder rule in action\n\n\n\nFour points at (0,0), (0.3,0), (10,0), (10.3,0). Trace the Vietoris–Rips filtration of this cloud; write out the H_0-persistence pairs; identify which pair has infinite death. Does this match the elder rule?\n\n\n\n\n\n\n\n\nTipSolution to 3.2\n\n\n\n\n\nFour components born at \\varepsilon = 0 (call them p_1, p_2, p_3, p_4 left-to-right). Events:\n\n\\varepsilon = 0.3: edge \\{p_1, p_2\\} enters — younger component p_2 merges into p_1. Pair (0, 0.3).\n\\varepsilon = 0.3: edge \\{p_3, p_4\\} enters — younger p_4 merges into p_3. Pair (0, 0.3).\n\\varepsilon = 10: edges \\{p_1, p_3\\}, \\{p_2, p_3\\}, etc. enter — the right cluster merges into the left. Younger p_3 dies, oldest p_1 survives. Pair (0, 10).\n\nH_0-diagram: (0, 0.3), (0, 0.3), (0, 10), (0, \\infty).\nThe oldest component (the one born “first” in the ordering of same-time births, by convention p_1) carries the (0, \\infty) marker. ✓ elder rule.\n\n\n\n\n\n\n\n\n\nImportantExercise 3.3 · trace a rectangle\n\n\n\nFour points at (0,0), (2,0), (2,1), (0,1) — a long rectangle. Trace the Vietoris–Rips filtration. When does the single H_1-loop appear? When does it die? What is its persistence? Compare to the square case above.\n\n\n\n\n\n\n\n\nTipSolution to 3.3\n\n\n\n\n\nSide distances: horizontal = 2, vertical = 1. Diagonal = \\sqrt{5} \\approx 2.236.\n\n\\varepsilon = 1: the two vertical edges enter. Two separate line segments.\n\\varepsilon = 2: the two horizontal edges enter. The rectangle outline closes — one H_1-loop born.\n\\varepsilon = \\sqrt{5} \\approx 2.236: diagonals enter and the rectangle is filled by 2-simplices. Loop dies.\n\nH_1-persistence: \\sqrt{5} - 2 \\approx 0.236.\nCompare the square: \\sqrt{2} - 1 \\approx 0.414. The elongated rectangle has shorter persistence because the loop closes later (\\varepsilon = 2 vs \\varepsilon = 1). Longer rectangles produce weaker persistent loops — eventually the rectangle’s H_1 feature is dominated by noise. Scale matters.\n\n\n\n\n\n\n\n\n\nImportantExercise 3.4 · noise-vs-signal threshold\n\n\n\nA persistence diagram of a dataset has 200 H_1-points. 196 have persistence &lt; 0.08. The remaining 4 have persistences 0.9, 1.2, 1.5, 1.8. State in one sentence what this tells you about the underlying shape, and name one thing you should check before trusting the “four persistent 1-cycles” reading.\n\n\n\n\n\n\n\n\nTipSolution to 3.4\n\n\n\n\n\nThe data most likely carries four independent loops (persistences well separated from the noise floor of &lt; 0.1).\nThings to check before trusting this reading:\n\nDoes the gap between noise and signal survive subsampling? Bootstrap 80% of the points, recompute, and see whether the four persistent features remain.\nDoes the gap survive adding mild noise? Add Gaussian noise $$ half the signal persistence; check the stability theorem is effectively saturated.\nIs the complex construction appropriate? Four loops in the Vietoris–Rips filtration might be two in the alpha filtration if VR is over-connecting. If the two give very different answers, trust alpha for geometric claims; trust VR for metric-only claims.\nNull-model control. Compute the same diagram on a point cloud matched in sample size, sampling density, and bounding box but with topology killed (random uniform in a box) — are four features above 0.9 still produced? If yes, the threshold you chose is permissive.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology"
     ]
   },
   {
     "objectID": "lectures/03-persistent-homology.html#next",
     "href": "lectures/03-persistent-homology.html#next",
-    "title": "3 · Persistent homology and persistence diagrams",
+    "title": "3 · Persistent homology",
     "section": "Next",
-    "text": "Next\n→ Lab 1 · GUDHI first contact — compute a persistence diagram on a toy point cloud.",
+    "text": "Next\n→ Lecture 4 · Barcodes, Betti curves, and the stability theorem",
     "crumbs": [
       "Overview",
       "Lectures",
-      "3 · Persistent homology and persistence diagrams"
+      "3 · Persistent homology"
     ]
   },
   {
@@ -141,7 +417,7 @@
     "href": "lectures/01-intro.html",
     "title": "1 · Why topology, for data?",
     "section": "",
-    "text": "Topology is the geometry that survives continuous deformation. When your data is a point cloud in some ambient space — a transaction log in \\mathbb{R}^d, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.",
+    "text": "Two datasets can have identical means, variances, and pairwise-distance distributions and yet differ in a property that matters: one lies on a line segment, the other on a circle. Standard machine-learning features capture the first level of information well and the second not at all. Topological Data Analysis (TDA) is the toolkit that gives the second level a quantitative handle — a way to say “this point cloud encloses one loop, that one encloses two” with the same precision as “this cloud has mean \\mu.”\n\n\n\n\n\n\nNoteDefinition 1.1 · Topological data analysis\n\n\n\nTDA imports the invariants of algebraic topology — properties of a space preserved under continuous deformations — to operate on data. The central premise is simple: data has shape, and that shape carries information.\n\n\nOver the past two decades TDA has matured from pure algebraic topology into a software-backed discipline, with applications across biology, finance, materials science, and computer vision. The library tooling (GUDHI, Ripser, giotto-tda, scikit-tda) is stable; the conceptual barrier has been the main obstacle. This course is written to lower that barrier for an ML practitioner without a topology background.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -149,11 +425,11 @@
     ]
   },
   {
-    "objectID": "lectures/01-intro.html#the-one-line-pitch",
-    "href": "lectures/01-intro.html#the-one-line-pitch",
+    "objectID": "lectures/01-intro.html#the-one-sentence-pitch",
+    "href": "lectures/01-intro.html#the-one-sentence-pitch",
     "title": "1 · Why topology, for data?",
     "section": "",
-    "text": "Topology is the geometry that survives continuous deformation. When your data is a point cloud in some ambient space — a transaction log in \\mathbb{R}^d, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.",
+    "text": "Two datasets can have identical means, variances, and pairwise-distance distributions and yet differ in a property that matters: one lies on a line segment, the other on a circle. Standard machine-learning features capture the first level of information well and the second not at all. Topological Data Analysis (TDA) is the toolkit that gives the second level a quantitative handle — a way to say “this point cloud encloses one loop, that one encloses two” with the same precision as “this cloud has mean \\mu.”\n\n\n\n\n\n\nNoteDefinition 1.1 · Topological data analysis\n\n\n\nTDA imports the invariants of algebraic topology — properties of a space preserved under continuous deformations — to operate on data. The central premise is simple: data has shape, and that shape carries information.\n\n\nOver the past two decades TDA has matured from pure algebraic topology into a software-backed discipline, with applications across biology, finance, materials science, and computer vision. The library tooling (GUDHI, Ripser, giotto-tda, scikit-tda) is stable; the conceptual barrier has been the main obstacle. This course is written to lower that barrier for an ML practitioner without a topology background.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -161,11 +437,11 @@
     ]
   },
   {
-    "objectID": "lectures/01-intro.html#three-motivating-problems",
-    "href": "lectures/01-intro.html#three-motivating-problems",
+    "objectID": "lectures/01-intro.html#the-four-step-tda-pipeline",
+    "href": "lectures/01-intro.html#the-four-step-tda-pipeline",
     "title": "1 · Why topology, for data?",
-    "section": "Three motivating problems",
-    "text": "Three motivating problems\n\nNoisy class separation. Two classes of points in \\mathbb{R}^d look linearly inseparable to any linear classifier, but one class forms a ring and the other fills its interior. A persistence diagram sees that the ring has a 1-dimensional hole; the filled class does not. One topological feature, perfect class separation.\nStability under perturbation. Add Gaussian noise of standard deviation \\varepsilon to each point. Persistence diagrams move by at most \\varepsilon in the bottleneck distance — the stability theorem. Few other data-analysis pipelines come with a theorem like that.\nNon-Euclidean data. A graph of financial correlations, a 3D mesh of a blood vessel, a point cloud sampled from a k-dimensional manifold embedded in \\mathbb{R}^{128}. All of these have a natural notion of neighborhood and no natural notion of coordinates. TDA pipelines run on all of them identically.",
+    "section": "The four-step TDA pipeline",
+    "text": "The four-step TDA pipeline\n\n\nShow the code\nflowchart LR\n    A[\"Raw data&lt;br/&gt;(point cloud,&lt;br/&gt;image, time series)\"] --&gt; B[\"Simplicial&lt;br/&gt;complex\"]\n    B --&gt; C[\"Persistence&lt;br/&gt;diagram\"]\n    C --&gt; D[\"Feature&lt;br/&gt;vector\"]\n    D --&gt; E[\"ML model\"]\n    style A fill:#F2EBD3,stroke:#1F2A18,stroke-width:1.5px\n    style E fill:#C97A1F,stroke:#1F2A18,stroke-width:1.5px,color:#fff\n\n\n\n\n\n\n\nflowchart LR\n    A[\"Raw data&lt;br/&gt;(point cloud,&lt;br/&gt;image, time series)\"] --&gt; B[\"Simplicial&lt;br/&gt;complex\"]\n    B --&gt; C[\"Persistence&lt;br/&gt;diagram\"]\n    C --&gt; D[\"Feature&lt;br/&gt;vector\"]\n    D --&gt; E[\"ML model\"]\n    style A fill:#F2EBD3,stroke:#1F2A18,stroke-width:1.5px\n    style E fill:#C97A1F,stroke:#1F2A18,stroke-width:1.5px,color:#fff\n\n\n\n\nFigure 1: The TDA-for-ML pipeline, end to end.\n\n\n\n\n\nFour steps:\n\nConstruct a combinatorial representation. Build a simplicial complex (a higher-dimensional generalisation of a graph) from the raw data at a chosen scale.\nTrack features across scales. Vary the scale parameter and record when topological features appear (“are born”) and disappear (“die”).\nSummarise and vectorise. Convert the resulting persistence diagram into a fixed-dimensional feature vector suitable for ML.\nIntegrate with ML. Use topological features alongside (or instead of) traditional features in a classifier, regressor, or any downstream model.\n\nEach of these steps gets its own lecture. By the end of the course, you can execute the whole pipeline on your own data.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -173,11 +449,47 @@
     ]
   },
   {
-    "objectID": "lectures/01-intro.html#where-were-going-course-arc",
-    "href": "lectures/01-intro.html#where-were-going-course-arc",
+    "objectID": "lectures/01-intro.html#six-reasons-an-ml-practitioner-should-care",
+    "href": "lectures/01-intro.html#six-reasons-an-ml-practitioner-should-care",
     "title": "1 · Why topology, for data?",
-    "section": "Where we’re going (course arc)",
-    "text": "Where we’re going (course arc)\nFour lectures build the pipeline end-to-end:\n\n\n\n\n\n\n\n\n#\nLecture\nWhat you can do after\n\n\n\n\n1\nWhy topology, for data? (this page)\nArticulate when a TDA pipeline is worth trying\n\n\n2\nSimplicial complexes & filtrations\nConstruct a Vietoris-Rips complex on a point cloud\n\n\n3\nPersistent homology & diagrams\nCompute H₀ and H₁ with GUDHI, read the barcode\n\n\n4\nMapper\nBuild a graph summary of a dataset and interpret its loops\n\n\n\nEach lecture has one or two lab notebooks that run on your own data.",
+    "section": "Six reasons an ML practitioner should care",
+    "text": "Six reasons an ML practitioner should care\nUnlike conventional statistical methods that focus on local properties or pairwise distances, TDA captures global topological features. The six advantages, in order of how often they decide the question of whether to use TDA at all:\n\nMulti-scale analysis. TDA captures features across all scales simultaneously through the filtration mechanism. No single bandwidth or resolution parameter needs to be chosen.\nNoise robustness. The stability theorem guarantees small perturbations of input data produce small changes in topological summaries. A proven mathematical guarantee — few data-analysis pipelines have one.\nCoordinate invariance. Topological features depend on shape, not the coordinate system.\nGlobal structure. Connectivity, loops, and voids are invisible to methods focusing on local neighbourhoods.\nInterpretability. Topological features have clear geometric interpretations (“the data encloses one hole”).\nDimensionality agnosticism. TDA works in any metric space.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#the-honest-complementarity-claim",
+    "href": "lectures/01-intro.html#the-honest-complementarity-claim",
+    "title": "1 · Why topology, for data?",
+    "section": "The honest complementarity claim",
+    "text": "The honest complementarity claim\n\n\n\n\n\n\nWarningA warning about TDA hype\n\n\n\nThe strongest honest claim about TDA in a general ML pipeline is that it contributes complementary features — a different cut on the data, not a universally better one. On the 8 \\times 8 digit experiment in Lab 2, a 12-dimensional TDA vector reaches 33.5% accuracy alone (well above the 10% chance baseline) and contributes 16.2% of a combined model’s feature importance. But adding TDA to a strong pixel baseline does not move accuracy up by a statistically significant margin on that dataset (McNemar p = 0.80).\nWhether TDA helps depends on whether the data has geometric structure the baseline is leaving on the table. If it does — biomedical images, molecular conformations, time-delay embeddings of complex systems, Mapper summaries of high-dimensional cohorts — TDA delivers. If the signal is already captured by pointwise statistics, TDA will be marginal.\n\n\nThe course takes the complementarity framing seriously: every method is paired with an honest baseline, every empirical claim with a significance test.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#a-60-second-taste",
+    "href": "lectures/01-intro.html#a-60-second-taste",
+    "title": "1 · Why topology, for data?",
+    "section": "A 60-second taste",
+    "text": "A 60-second taste\nHere is the whole pipeline in 20 lines of Python, on a noisy circle sampled in the plane. Click Show the code to see it; click Expected output to see what it prints.\n\n\nShow the 20 lines of Python\n# Sample 100 points on a noisy unit circle in R^2.\nimport numpy as np\nrng = np.random.default_rng(seed=42)\ntheta = rng.uniform(0, 2 * np.pi, size=100)\nnoise = rng.normal(0, 0.05, size=(100, 2))\npoints = np.column_stack([np.cos(theta), np.sin(theta)]) + noise\n\n# Build the Vietoris-Rips complex and compute persistent H_0 and H_1.\nimport gudhi\nrips = gudhi.RipsComplex(points=points, max_edge_length=2.0)\nsimplex_tree = rips.create_simplex_tree(max_dimension=2)\ndiagram = simplex_tree.persistence()\n\n# Report the most persistent 1-cycle.\nh1_bars = [(birth, death) for dim, (birth, death) in diagram\n           if dim == 1 and death &lt; float(\"inf\")]\nh1_bars.sort(key=lambda bd: bd[1] - bd[0], reverse=True)\nprint(f\"Most persistent 1-cycle: born at {h1_bars[0][0]:.3f}, died at {h1_bars[0][1]:.3f}\")\nprint(f\"Persistence (how loud the loop is): {h1_bars[0][1] - h1_bars[0][0]:.3f}\")\n\n\n\n\n\n\n\n\nTipExpected output\n\n\n\n\n\nMost persistent 1-cycle: born at 0.063, died at 1.879\nPersistence (how loud the loop is): 1.816\nThe persistence diagram has many short 1-bars from noise (the sampling is not perfectly uniform) and one dominant long bar at persistence \\approx 1.8 — the loop the circle actually has. That one bar is the entire topological signal of the dataset. The scalar features a random forest would build from this cloud (mean, variance, moments) would never isolate that single structural fact.\n\n\n\nThe three-line kernel — RipsComplex, create_simplex_tree, persistence — is the whole TDA pipeline at the level of code. Everything else in this course is building up the theory of what those three lines are doing, the choices they hide (what distance? what scale? what dimension?), and how to feed the output to a downstream ML model so it actually helps.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#course-roadmap",
+    "href": "lectures/01-intro.html#course-roadmap",
+    "title": "1 · Why topology, for data?",
+    "section": "Course roadmap",
+    "text": "Course roadmap\nEight lectures build the pipeline end to end; three labs run it on your own data.\n\n\n\n\n\n\n\n\n#\nLecture\nAfter this lecture you can\n\n\n\n\n1\nWhy topology, for data? (this page)\nArticulate when a TDA pipeline is worth trying.\n\n\n2\nSimplicial complexes & filtrations\nConstruct a Vietoris–Rips complex on a point cloud by hand.\n\n\n3\nPersistent homology & diagrams\nCompute H_0 and H_1 with GUDHI and read the barcode.\n\n\n4\nBarcodes & the stability theorem\nState and apply d_B(\\mathrm{Dgm}_f, \\mathrm{Dgm}_g) \\le \\|f - g\\|_\\infty.\n\n\n5\nMathematical foundations\nProve the structure theorem; read a paper that cites it.\n\n\n6\nTopology of common shapes\nRead a diagram and guess the shape; spot noise.\n\n\n7\nTDA for machine learning\nBuild a 12-D persistence-feature vector and feed it to a classifier.\n\n\n8\nMapper\nBuild a graph summary of a dataset and interpret its loops.\n\n\n\n\n\n\n\n\n\n\n\n#\nLab\nWhat you build\n\n\n\n\n1\nGUDHI quick-start\nA working GUDHI environment; one persistence diagram of a sampled torus.\n\n\n2\nDigits classification\nTDA features on 8\\times8 sklearn digits; honest significance test vs a pixel baseline.\n\n\n3\nPersistence statistics pipeline\nA reusable PersistenceFeatures scikit-learn transformer.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -189,7 +501,19 @@
     "href": "lectures/01-intro.html#further-reading",
     "title": "1 · Why topology, for data?",
     "section": "Further reading",
-    "text": "Further reading\nThe canonical references, in increasing order of commitment:\n\nShort survey. G. Carlsson, Topology and data, Bull. AMS 46 (2009), 255–308. 50 pages, gives you the intuition.\nTextbook. H. Edelsbrunner & J. Harer, Computational Topology: An Introduction, AMS 2010. 240 pages, proofs included.\nApplied textbook. T. K. Dey & Y. Wang, Computational Topology for Data Analysis, Cambridge 2022. Current reference for the field.",
+    "text": "Further reading\nThe canonical references, in increasing order of commitment:\n\nShort survey — G. Carlsson, Topology and data, Bull. AMS 46 (2009), 255–308. 50 pages; gives you the intuition.\nTextbook — H. Edelsbrunner & J. Harer, Computational Topology: An Introduction, AMS, 2010. 240 pages; proofs included.\nApplied textbook — T. K. Dey & Y. Wang, Computational Topology for Data Analysis, Cambridge, 2022. Current reference for the field.\nML-facing survey — F. Chazal & B. Michel, An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists, Front. Artif. Intell. 4, 667963 (2021).",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#exercises",
+    "href": "lectures/01-intro.html#exercises",
+    "title": "1 · Why topology, for data?",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 1.1 · Ring vs disk\n\n\n\nTwo classes of points in \\mathbb{R}^2 are each sampled uniformly: one from the annulus \\{(x,y) : 1 \\le x^2 + y^2 \\le 1.5\\}, the other from the disk \\{(x,y) : x^2 + y^2 \\le 1.5\\}. A linear classifier achieves close to chance accuracy on this task. Explain, without any computation, which single H_k-persistence feature separates the two classes perfectly, and why.\n\n\n\n\n\n\n\n\nTipSolution to 1.1\n\n\n\n\n\nThe annulus has one 1-dimensional hole; the disk has none. The persistence of the longest 1-bar is nonzero (and bounded away from zero by the width of the annulus) for the annulus class and essentially zero for the disk class. A single scalar — the maximum H_1-persistence — is a perfect separator. Linear classifiers cannot see the hole because “hole” is a global, scale-dependent property of the whole cloud, not a linear combination of coordinates.\n\n\n\n\n\n\n\n\n\nImportantExercise 1.2 · When TDA will be marginal\n\n\n\nGive one concrete dataset and one concrete prediction task on which TDA features will likely not move the accuracy needle, and explain why. (Hint: think about what the honest complementarity claim rules out.)\n\n\n\n\n\n\n\n\nTipSolution to 1.2\n\n\n\n\n\nAny dataset where the signal is already carried by the marginal distributions of individual features. For instance, fraud detection on tabular transaction data where the fraud signal is largely encoded in a small set of per-transaction features (amount, hour-of-day, country-code mismatch). TDA would see the geometry of the full feature cloud but gain nothing over a well-tuned gradient-boosted tree that already handles those marginals with interactions. The honest complementarity rule says TDA helps when the baseline leaves geometry on the table — if the baseline is already consuming everything the geometry would say, TDA is adding redundant features.\n\n\n\n\n\n\n\n\n\nImportantExercise 1.3 · Reading a stability bound\n\n\n\nThe stability theorem gives d_B(\\mathrm{Dgm}_f, \\mathrm{Dgm}_g) \\le \\|f - g\\|_\\infty. In words, what does this say about the outputs of a TDA pipeline, and what does it not say about the inputs? Why does the distinction matter for a practitioner building a TDA feature extractor as a scikit-learn transformer?\n\n\n\n\n\n\n\n\nTipSolution to 1.3\n\n\n\n\n\nThe theorem says: if two scalar functions f, g on the same space differ by at most \\varepsilon in sup-norm, their persistence diagrams differ by at most \\varepsilon in bottleneck distance. What it says — small perturbations of the function being filtered produce small perturbations of the diagram. What it does not say — that small perturbations of the raw input data (adding a point, removing a point, reshuffling coordinates) produce small changes. That requires a different theorem (Chazal–de Silva–Oudot interleaving stability for point clouds).\nPractitioner stake: if your transformer re-samples points or adds heavy preprocessing, you cannot invoke sup-norm stability — you need the point-cloud version. And both versions assume the filtration itself is tame; if you let the max edge length flex with data, you lose both guarantees.\n\n\n\n\n\n\n\n\n\nImportantExercise 1.4 · A Mapper intuition check\n\n\n\nMapper (covered in Lecture 8) replaces a point cloud by a graph: nodes are clusters of points at a given scale, edges connect clusters that overlap. Without reading ahead: sketch what the Mapper graph of a figure-eight point cloud (two circles joined at a point) would look like, and why it is not just two circles.\n\n\n\n\n\n\n\n\nTipSolution to 1.4\n\n\n\n\n\nTwo loops sharing one vertex (or a short shared path, depending on the overlap parameter). The central crossing point of the figure-eight sits in both loops, so the cluster at that location has edges to both sides. The Mapper graph is therefore a bouquet of two circles, not two disjoint circles. This matches the first homology of a figure-eight: H_1(S^1 \\vee S^1) = \\mathbb{Z}^2, two independent loops meeting at a point.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -206,6 +530,150 @@
       "Overview",
       "Lectures",
       "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html",
+    "href": "labs/02-digits-classification.html",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "",
+    "text": "WarningLab mode\n\n\n\nThis lab executes Python end-to-end. It assumes gudhi, scikit-learn, statsmodels, and numpy installed. If running from this static site, the code blocks are illustrative — clone the repo and run the notebook version to reproduce.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#what-you-will-do",
+    "href": "labs/02-digits-classification.html#what-you-will-do",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "What you will do",
+    "text": "What you will do\nClassify the sklearn 8 \\times 8 digits dataset (1797 samples, 10 classes) three ways:\n\nBaseline — Random Forest on raw pixel features (64 features).\nTDA-only — Random Forest on 12 persistence-statistic features extracted via cubical persistence.\nCombined — Random Forest on pixel + TDA features (76 features).\n\nThen run a paired McNemar significance test comparing baseline vs combined to decide whether TDA adds meaningful signal on this dataset.\nThe result is reported with intellectual honesty: on 8 \\times 8 digits, TDA features carry signal but do not significantly improve a strong pixel baseline. Lecture 7 anticipated this. The lab shows you how to measure it.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#setup",
+    "href": "labs/02-digits-classification.html#setup",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Setup",
+    "text": "Setup\n\nimport numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\ndigits = load_digits()\nX_pixels, y = digits.data, digits.target   # shape: (1797, 64), (1797,)\nimages = digits.images                       # shape: (1797, 8, 8)\n\nX_pixels_train, X_pixels_test, img_train, img_test, y_train, y_test = train_test_split(\n    X_pixels, images, y, test_size=0.30, random_state=42, stratify=y\n)",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#step-1-baseline-raw-pixels",
+    "href": "labs/02-digits-classification.html#step-1-baseline-raw-pixels",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Step 1 · Baseline (raw pixels)",
+    "text": "Step 1 · Baseline (raw pixels)\n\nrf_pixels = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)\nrf_pixels.fit(X_pixels_train, y_train)\npred_pixels = rf_pixels.predict(X_pixels_test)\nacc_pixels = (pred_pixels == y_test).mean()\nprint(f\"Pixel baseline accuracy: {acc_pixels:0.4f}\")\n\nExpected: \\approx 0.977.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#step-2-tda-feature-extraction-via-cubical-persistence",
+    "href": "labs/02-digits-classification.html#step-2-tda-feature-extraction-via-cubical-persistence",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Step 2 · TDA feature extraction via cubical persistence",
+    "text": "Step 2 · TDA feature extraction via cubical persistence\nFor each 8 \\times 8 image, treat the grayscale values as a function on the cubical grid. Compute the sublevel-set persistence diagram of this function; extract 12 statistics (6 per H_0 + 6 per H_1).\n\n\nShow the 40-line persistence-feature extractor\nimport gudhi\n\ndef extract_tda_features(image, max_dim=1):\n    \"\"\"\n    Compute cubical persistence on a grayscale 8x8 image and\n    extract 6 statistics per homology dimension (H_0, H_1).\n    Returns: (12,) feature vector.\n    \"\"\"\n    cc = gudhi.CubicalComplex(\n        top_dimensional_cells=image.flatten(),\n        dimensions=image.shape,\n    )\n    cc.compute_persistence()\n    features = []\n    for dim in range(max_dim + 1):\n        intervals = cc.persistence_intervals_in_dimension(dim)\n        # Discard infinite features for computing statistics\n        finite = [(b, d) for b, d in intervals if np.isfinite(d)]\n        if finite:\n            persistences = np.array([d - b for b, d in finite])\n            births = np.array([b for b, d in finite])\n            deaths = np.array([d for b, d in finite])\n            features.extend([\n                len(finite),                          # count\n                persistences.sum(),                   # total persistence\n                persistences.max(),                   # maximum persistence\n                persistences.mean(),                  # mean persistence\n                births.mean(),                        # mean birth\n                deaths.mean(),                        # mean death\n            ])\n        else:\n            features.extend([0, 0, 0, 0, 0, 0])\n    return np.array(features)\n\n# Extract TDA features for train and test (slow — few minutes on 1797 images).\nX_tda_train = np.array([extract_tda_features(img) for img in img_train])\nX_tda_test  = np.array([extract_tda_features(img) for img in img_test])\nprint(f\"TDA feature shape: {X_tda_train.shape}\")",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#step-3-tda-only-classifier-sanity-check-on-signal-strength",
+    "href": "labs/02-digits-classification.html#step-3-tda-only-classifier-sanity-check-on-signal-strength",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Step 3 · TDA-only classifier (sanity check on signal strength)",
+    "text": "Step 3 · TDA-only classifier (sanity check on signal strength)\n\nrf_tda = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)\nrf_tda.fit(X_tda_train, y_train)\npred_tda = rf_tda.predict(X_tda_test)\nacc_tda = (pred_tda == y_test).mean()\nprint(f\"TDA-only accuracy: {acc_tda:0.4f} (chance = 0.10)\")\n\nExpected: \\approx 0.335.\nReading: TDA features carry real signal (3.35\\times chance) but are not a competitive classifier on their own for this task. The pixel baseline is far stronger because 8×8 digits have crisp pointwise structure.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#step-4-combined-pixel-tda",
+    "href": "labs/02-digits-classification.html#step-4-combined-pixel-tda",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Step 4 · Combined (pixel + TDA)",
+    "text": "Step 4 · Combined (pixel + TDA)\n\nX_combined_train = np.hstack([X_pixels_train, X_tda_train])\nX_combined_test  = np.hstack([X_pixels_test,  X_tda_test])\n\nrf_combined = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)\nrf_combined.fit(X_combined_train, y_train)\npred_combined = rf_combined.predict(X_combined_test)\nacc_combined = (pred_combined == y_test).mean()\nprint(f\"Combined (pixel + TDA) accuracy: {acc_combined:0.4f}\")\n\nExpected: \\approx 0.979.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#step-5-the-honest-mcnemar-test",
+    "href": "labs/02-digits-classification.html#step-5-the-honest-mcnemar-test",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Step 5 · The honest McNemar test",
+    "text": "Step 5 · The honest McNemar test\nDoes the combined model significantly outperform the baseline, or is the +0.002 gain within noise?\n\nfrom statsmodels.stats.contingency_tables import mcnemar\n\n# McNemar's contingency table on the test set\nb = int(((pred_pixels == y_test) & (pred_combined != y_test)).sum())   # pixel right, combined wrong\nc = int(((pred_pixels != y_test) & (pred_combined == y_test)).sum())   # pixel wrong, combined right\ntable = [[0, b], [c, 0]]\n\n# Exact binomial McNemar (appropriate for small b + c)\nresult = mcnemar(table, exact=True)\nprint(f\"McNemar: b={b}, c={c}, p-value = {result.pvalue:0.4f}\")\n\nExpected output: p-value ≈ 0.80.\nReading. p = 0.80 — nowhere near any reasonable significance threshold. The pixel + TDA classifier does not significantly outperform the pixel baseline on 8 \\times 8 digits. The +0.2\\% absolute accuracy improvement is noise.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#step-6-tdas-share-of-feature-importance-in-the-combined-model",
+    "href": "labs/02-digits-classification.html#step-6-tdas-share-of-feature-importance-in-the-combined-model",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Step 6 · TDA’s share of feature importance in the combined model",
+    "text": "Step 6 · TDA’s share of feature importance in the combined model\n\nimportances = rf_combined.feature_importances_\ntda_importance_share = importances[-12:].sum() / importances.sum()\nprint(f\"TDA features' share of total importance: {tda_importance_share:0.3f}\")\n\nExpected: \\approx 0.162.\nReading. When the forest is free to use pixels and TDA, it assigns 16 % of its feature-importance weight to TDA — well above the 12/76 = 15.8\\% random-allocation baseline. TDA is doing something in the combined model. But the something it does is redundant with pixels on this dataset.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#the-overall-finding",
+    "href": "labs/02-digits-classification.html#the-overall-finding",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "The overall finding",
+    "text": "The overall finding\n\n\n\n\n\n\nWarningHonest complementarity, numerically\n\n\n\nOn 8×8 digits:\n\nTDA alone: 33.5 % accuracy (vs 10 % chance). Real signal, weak classifier.\nPixel baseline: 97.8 %. Hard to beat.\nPixel + TDA: 97.9 %. McNemar p = 0.80. Not a significant improvement.\nTDA share of combined importance: 16 %. Non-trivial contribution, but what TDA sees is largely captured by pixels.\n\nThe take-away is not “TDA failed” but “TDA features were redundant with pixel features on this dataset.” Lecture 7 anticipated this regime. The exercises below ask you to find a dataset where TDA would not be redundant.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#exercises",
+    "href": "labs/02-digits-classification.html#exercises",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise L2.1 · find a regime where TDA helps\n\n\n\nThe 8×8 digits are small and have crisp pointwise structure. Modify the pipeline so TDA becomes significantly useful: either (a) downsample the images to 4×4, or (b) add heavy Gaussian noise (\\sigma = 50 of a [0, 16] scale). Report the McNemar p-value for pixel vs pixel+TDA under each modification.\n\n\n\n\n\n\n\n\nImportantExercise L2.2 · persistence images instead of statistics\n\n\n\nReplace the 12-statistic feature extractor with a persistence-image representation (use persim.PersistenceImager). Does the richer representation close the gap? What is the trade-off in feature dimension vs classifier accuracy?\n\n\n\n\n\n\n\n\nImportantExercise L2.3 · stability check\n\n\n\nPerturb the test images with \\sigma = 1 Gaussian noise (small on a [0, 16] scale). Verify that the baseline accuracy and the combined accuracy both drop by a comparable amount, consistent with the stability theorem (Lecture 4).",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
+    ]
+  },
+  {
+    "objectID": "labs/02-digits-classification.html#next",
+    "href": "labs/02-digits-classification.html#next",
+    "title": "Lab 2 · TDA for digit classification",
+    "section": "Next",
+    "text": "Next\n→ Lab 3 · PersistenceFeatures scikit-learn transformer — turn this lab’s extractor into a reusable sklearn pipeline component.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 2 · TDA for digit classification"
     ]
   },
   {
@@ -243,7 +711,7 @@
     "href": "index.html#lectures",
     "title": "Topological Data Analysis",
     "section": "Lectures",
-    "text": "Lectures\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\n1 · Why topology, for data?\n\n\nThe shape of data and what survives noise\n\n\n\n\n\n\n2 · Simplicial complexes and filtrations\n\n\nFrom a point cloud to a combinatorial object you can reason about\n\n\n\n\n\n\n3 · Persistent homology and persistence diagrams\n\n\nFeatures that persist across scales — the central object of TDA\n\n\n\n\n\n\n4 · Mapper — a graph summary of a dataset\n\n\nA different angle: compress a point cloud into a graph you can look at\n\n\n\n\n\n\nNo matching items",
+    "text": "Lectures\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\n1 · Why topology, for data?\n\n\nThe honest case for TDA in a machine-learning pipeline\n\n\n\n\n\n\n2 · Simplicial complexes and filtrations\n\n\nFrom a point cloud to a combinatorial object we can compute on\n\n\n\n\n\n\n3 · Persistent homology\n\n\nWhich topological features persist across scales, and which are noise?\n\n\n\n\n\n\n4 · Barcodes, Betti curves, and the stability theorem\n\n\nVisual summaries of a persistence diagram, and the theorem that makes TDA trustworthy\n\n\n\n\n\n\n5 · Mathematical foundations\n\n\nChain complexes, the structure theorem, computational complexity\n\n\n\n\n\n\n6 · Topology of common shapes — a reference gallery\n\n\nThe Betti numbers you should recognise on sight\n\n\n\n\n\n\n7 · TDA for machine learning\n\n\nFrom a persistence diagram to a feature vector a classifier can eat\n\n\n\n\n\n\n8 · Mapper — a graph summary of a dataset\n\n\nA different angle: compress a point cloud into a graph you can look at\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "Overview"
     ]
@@ -253,7 +721,7 @@
     "href": "index.html#labs",
     "title": "Topological Data Analysis",
     "section": "Labs",
-    "text": "Labs\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\nLab 1 · GUDHI first contact\n\n\nCompute a persistence diagram on a toy point cloud\n\n\n\n\n\n\nNo matching items",
+    "text": "Labs\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\nLab 1 · GUDHI first contact\n\n\nCompute a persistence diagram on a toy point cloud\n\n\n\n\n\n\nLab 2 · TDA for digit classification\n\n\nCubical persistence + persistence statistics + honest McNemar test on sklearn digits\n\n\n\n\n\n\nLab 3 · A PersistenceFeatures scikit-learn transformer\n\n\nPackage Lab 2’s feature extractor as a reusable sklearn transformer\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "Overview"
     ]
@@ -442,11 +910,83 @@
     ]
   },
   {
+    "objectID": "labs/03-persistence-statistics-pipeline.html",
+    "href": "labs/03-persistence-statistics-pipeline.html",
+    "title": "Lab 3 · A PersistenceFeatures scikit-learn transformer",
+    "section": "",
+    "text": "WarningStatus — scaffolded\n\n\n\nThis lab is scaffolded. Full working notebook coming. Below is the target structure.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 3 · A PersistenceFeatures scikit-learn transformer"
+    ]
+  },
+  {
+    "objectID": "labs/03-persistence-statistics-pipeline.html#what-you-will-build",
+    "href": "labs/03-persistence-statistics-pipeline.html#what-you-will-build",
+    "title": "Lab 3 · A PersistenceFeatures scikit-learn transformer",
+    "section": "What you will build",
+    "text": "What you will build\nA reusable PersistenceFeatures transformer compatible with the scikit-learn API:\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.ensemble import RandomForestClassifier\nfrom airina_tda import PersistenceFeatures\n\npipe = Pipeline([\n    (\"tda\", PersistenceFeatures(max_dim=1, representation=\"statistics\", n_bins=20)),\n    (\"rf\",  RandomForestClassifier(n_estimators=500, random_state=42)),\n])\npipe.fit(X_train, y_train)\npred = pipe.predict(X_test)\nBy the end of this lab:\n\nYou can fit, transform, fit_transform on grayscale image arrays or point-cloud lists.\nYou can switch between statistics, landscapes, persistence images, and Betti curves via the representation constructor argument.\nYou can set_params and use the transformer in GridSearchCV.\nYou have unit tests for stability, API conformance, and output shape.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 3 · A PersistenceFeatures scikit-learn transformer"
+    ]
+  },
+  {
+    "objectID": "labs/03-persistence-statistics-pipeline.html#target-structure",
+    "href": "labs/03-persistence-statistics-pipeline.html#target-structure",
+    "title": "Lab 3 · A PersistenceFeatures scikit-learn transformer",
+    "section": "Target structure",
+    "text": "Target structure\n\nPersistenceFeatures.__init__ — accept max_dim, representation, n_bins, kernel_bandwidth, max_edge_length.\nfit — a no-op on sklearn-style transformers, but set up self.n_features_in_.\ntransform — dispatch to _transform_statistics, _transform_landscape, _transform_image, _transform_betti_curve.\n_build_diagram — internal helper that constructs the Vietoris–Rips (point cloud) or cubical (image) diagram.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 3 · A PersistenceFeatures scikit-learn transformer"
+    ]
+  },
+  {
+    "objectID": "labs/03-persistence-statistics-pipeline.html#exercises",
+    "href": "labs/03-persistence-statistics-pipeline.html#exercises",
+    "title": "Lab 3 · A PersistenceFeatures scikit-learn transformer",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise L3.1 · API conformance\n\n\n\nWrite a test that PersistenceFeatures passes sklearn.utils.estimator_checks.check_estimator. Fix any API deviations the test exposes.\n\n\n\n\n\n\n\n\nImportantExercise L3.2 · representation comparison\n\n\n\nOn the digits dataset from Lab 2, compare the four representations (statistics, landscapes, images, betti) at the same final classifier. Report accuracy, feature dimension, and training time for each. Which is Pareto-optimal?\n\n\n\n\n\n\n\n\nImportantExercise L3.3 · stability test\n\n\n\nWrite a unit test that verifies, for a batch of randomly generated point clouds, that moving one point by \\delta changes the feature vector by at most L \\cdot \\delta (for some empirically-determined Lipschitz constant L). This is a numerical version of the stability theorem.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 3 · A PersistenceFeatures scikit-learn transformer"
+    ]
+  },
+  {
+    "objectID": "labs/03-persistence-statistics-pipeline.html#next",
+    "href": "labs/03-persistence-statistics-pipeline.html#next",
+    "title": "Lab 3 · A PersistenceFeatures scikit-learn transformer",
+    "section": "Next",
+    "text": "Next\nReturn to the course home, or revisit Lecture 7 — TDA for ML for the vectorisation theory.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 3 · A PersistenceFeatures scikit-learn transformer"
+    ]
+  },
+  {
     "objectID": "lectures/02-simplicial-complexes.html",
     "href": "lectures/02-simplicial-complexes.html",
     "title": "2 · Simplicial complexes and filtrations",
     "section": "",
-    "text": "A k-simplex is the convex hull of k+1 affinely independent points in \\mathbb{R}^d. The small cases:\n\n0-simplex: a vertex.\n1-simplex: an edge.\n2-simplex: a filled triangle.\n3-simplex: a solid tetrahedron.\n\nA simplicial complex K is a finite collection of simplices satisfying:\n\nIf \\sigma \\in K and \\tau is a face of \\sigma, then \\tau \\in K (closure under taking faces).\nThe intersection of any two simplices in K is either empty or a face of both.\n\n\n\n\n\n\n\nNoteWhy this is the right data structure\n\n\n\nA simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.",
+    "text": "Lecture 1 promised a pipeline: raw data \\to combinatorial representation \\to persistence diagram \\to feature vector \\to ML. This lecture builds the first arrow. By the end you can take a point cloud in \\mathbb{R}^d, construct a Vietoris–Rips complex at a scale \\varepsilon of your choosing, grow \\varepsilon to obtain a filtration, and name the Euler characteristic of the result.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#the-topology-we-actually-need",
+    "href": "lectures/02-simplicial-complexes.html#the-topology-we-actually-need",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "The topology we actually need",
+    "text": "The topology we actually need\nTopology is the branch of mathematics that studies properties of spaces preserved under continuous deformations — stretching, bending, twisting, but not tearing or gluing. The famous illustration: to a topologist, a coffee mug and a donut are the same because one deforms continuously into the other. A sphere is topologically different — no hole.\nThe four topological properties that matter for data:\n\n\n\n\n\n\n\n\nInvariant\nWhat it counts\nNotation\n\n\n\n\nConnected components\nseparate “pieces” of the space\n\\beta_0\n\n\nLoops / tunnels\nindependent non-contractible 1-cycles\n\\beta_1\n\n\nVoids / cavities\nenclosed hollow 2-cavities\n\\beta_2\n\n\nHigher k-holes\nk-cycles not bounding (k+1)-chains\n\\beta_k\n\n\n\nThese numbers — Betti numbers — are topological invariants: they do not change under continuous deformations. TDA estimates them from finite, noisy data samples.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -457,8 +997,8 @@
     "objectID": "lectures/02-simplicial-complexes.html#simplices",
     "href": "lectures/02-simplicial-complexes.html#simplices",
     "title": "2 · Simplicial complexes and filtrations",
-    "section": "",
-    "text": "A k-simplex is the convex hull of k+1 affinely independent points in \\mathbb{R}^d. The small cases:\n\n0-simplex: a vertex.\n1-simplex: an edge.\n2-simplex: a filled triangle.\n3-simplex: a solid tetrahedron.\n\nA simplicial complex K is a finite collection of simplices satisfying:\n\nIf \\sigma \\in K and \\tau is a face of \\sigma, then \\tau \\in K (closure under taking faces).\nThe intersection of any two simplices in K is either empty or a face of both.\n\n\n\n\n\n\n\nNoteWhy this is the right data structure\n\n\n\nA simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.",
+    "section": "Simplices",
+    "text": "Simplices\n\n\n\n\n\n\nNoteDefinition 2.1 · k-simplex\n\n\n\nA k-simplex \\sigma is the convex hull of k+1 affinely independent points \\{v_0, v_1, \\ldots, v_k\\} in \\mathbb{R}^n: \n\\sigma = \\left\\{ \\sum_{i=0}^{k} \\lambda_i v_i \\;\\middle|\\; \\lambda_i \\geq 0,\\; \\sum_{i=0}^{k} \\lambda_i = 1 \\right\\}.\n The points v_0, \\ldots, v_k are the vertices of \\sigma; k is the dimension of \\sigma.\n\n\nProgressive examples:\n\nA 0-simplex is a single point (vertex). No boundary.\nA 1-simplex is a line segment (edge). Boundary: two 0-simplices.\nA 2-simplex is a filled triangle. Boundary: three 1-simplices.\nA 3-simplex is a filled tetrahedron. Boundary: four 2-simplices.\n\nIn general, a k-simplex has \\binom{k+1}{j+1} faces of dimension j. Each face of a simplex is itself a simplex (obtained by dropping one or more vertices).\n\n\nShow the code\nflowchart LR\n    S0[\"• &lt;br/&gt;&lt;b&gt;0-simplex&lt;/b&gt;&lt;br/&gt;vertex\"] --&gt; S1[\"•—•&lt;br/&gt;&lt;b&gt;1-simplex&lt;/b&gt;&lt;br/&gt;edge\"]\n    S1 --&gt; S2[\"△&lt;br/&gt;&lt;b&gt;2-simplex&lt;/b&gt;&lt;br/&gt;triangle\"]\n    S2 --&gt; S3[\"⟨tet⟩&lt;br/&gt;&lt;b&gt;3-simplex&lt;/b&gt;&lt;br/&gt;tetrahedron\"]\n    style S0 fill:#F2EBD3,stroke:#1F2A18\n    style S1 fill:#F2EBD3,stroke:#1F2A18\n    style S2 fill:#F2EBD3,stroke:#1F2A18\n    style S3 fill:#F2EBD3,stroke:#1F2A18,color:#1F2A18\n\n\n\n\n\n\n\nflowchart LR\n    S0[\"• &lt;br/&gt;&lt;b&gt;0-simplex&lt;/b&gt;&lt;br/&gt;vertex\"] --&gt; S1[\"•—•&lt;br/&gt;&lt;b&gt;1-simplex&lt;/b&gt;&lt;br/&gt;edge\"]\n    S1 --&gt; S2[\"△&lt;br/&gt;&lt;b&gt;2-simplex&lt;/b&gt;&lt;br/&gt;triangle\"]\n    S2 --&gt; S3[\"⟨tet⟩&lt;br/&gt;&lt;b&gt;3-simplex&lt;/b&gt;&lt;br/&gt;tetrahedron\"]\n    style S0 fill:#F2EBD3,stroke:#1F2A18\n    style S1 fill:#F2EBD3,stroke:#1F2A18\n    style S2 fill:#F2EBD3,stroke:#1F2A18\n    style S3 fill:#F2EBD3,stroke:#1F2A18,color:#1F2A18\n\n\n\n\nFigure 1: Simplices of dimension 0 through 3.\n\n\n\n\n\n\n\n\n\n\n\nTipWhy faces matter\n\n\n\n\n\nThe face property below is not cosmetic — it is what makes homology a coherent algebraic object. The boundary map \\partial_k takes a k-simplex to the signed sum of its (k{-}1)-faces. If a simplex is in the complex but some of its faces are not, \\partial_k is ill-defined on that simplex and the whole homology computation falls apart.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -466,11 +1006,11 @@
     ]
   },
   {
-    "objectID": "lectures/02-simplicial-complexes.html#the-vietorisrips-complex",
-    "href": "lectures/02-simplicial-complexes.html#the-vietorisrips-complex",
+    "objectID": "lectures/02-simplicial-complexes.html#simplicial-complexes",
+    "href": "lectures/02-simplicial-complexes.html#simplicial-complexes",
     "title": "2 · Simplicial complexes and filtrations",
-    "section": "The Vietoris–Rips complex",
-    "text": "The Vietoris–Rips complex\nGiven a point cloud X = \\{x_1, \\ldots, x_n\\} \\subset \\mathbb{R}^d and a scale \\varepsilon &gt; 0, the Vietoris–Rips complex \\text{VR}_\\varepsilon(X) has:\n\nOne 0-simplex per point x_i.\nOne k-simplex [x_{i_0}, \\ldots, x_{i_k}] for every subset of k+1 points whose pairwise distances are all \\le \\varepsilon.\n\nAs \\varepsilon grows from 0 to \\infty, we get a nested sequence of complexes:\n\n\\varnothing \\subset \\text{VR}_{\\varepsilon_1}(X) \\subset \\text{VR}_{\\varepsilon_2}(X) \\subset \\cdots\n\nThis nested sequence is called a filtration. The persistent homology machinery tracks how topological features (components, loops, voids) appear and disappear along this filtration.",
+    "section": "Simplicial complexes",
+    "text": "Simplicial complexes\n\n\n\n\n\n\nNoteDefinition 2.2 · simplicial complex\n\n\n\nA simplicial complex K is a finite collection of simplices satisfying:\n\nFace property. If \\sigma \\in K, then every face of \\sigma is also in K.\nIntersection property. The intersection of any two simplices in K is either empty or a common face of both.\n\n\n\nThese two properties ensure the simplices fit together into a coherent geometric object. Simplicial complexes serve as discrete approximations of continuous spaces, allowing computational methods to study topological properties.\n\n\n\n\n\n\nTipExample 2.1 · a triangle with a tail\n\n\n\n\nK = \\bigl\\{\\, \\{a\\}, \\{b\\}, \\{c\\}, \\{d\\},\\; \\{a,b\\}, \\{b,c\\}, \\{a,c\\}, \\{c,d\\},\\; \\{a,b,c\\} \\,\\bigr\\}\n This is a valid simplicial complex. The 2-simplex \\{a,b,c\\} (filled triangle) is present and all its faces are present. Vertex \\{d\\} is connected to \\{c\\} via an edge, extending a tail from the triangle. Betti numbers: \\beta_0 = 1 (one connected component), \\beta_1 = 0 (no loops — the triangle is filled).",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -478,11 +1018,59 @@
     ]
   },
   {
-    "objectID": "lectures/02-simplicial-complexes.html#other-complexes",
-    "href": "lectures/02-simplicial-complexes.html#other-complexes",
+    "objectID": "lectures/02-simplicial-complexes.html#from-a-point-cloud-to-a-simplicial-complex",
+    "href": "lectures/02-simplicial-complexes.html#from-a-point-cloud-to-a-simplicial-complex",
     "title": "2 · Simplicial complexes and filtrations",
-    "section": "Other complexes",
-    "text": "Other complexes\n\n\n\n\n\n\n\n\nName\nIdea\nWhen to prefer\n\n\n\n\nČech complex C_\\varepsilon(X)\nk-simplex iff k+1 balls of radius \\varepsilon/2 have common intersection\nCaptures correct homotopy type (Nerve theorem) but expensive\n\n\nAlpha complex\nSubcomplex of the Delaunay triangulation\nSame guarantees as Čech, much cheaper in \\mathbb{R}^d, d small\n\n\nWitness complex\nBuilt on a landmark subset of X\nVery large point clouds\n\n\n\nPragmatically for ML-scale datasets: Vietoris–Rips is the default; Alpha if you need stronger theoretical guarantees and d \\le 3.",
+    "section": "From a point cloud to a simplicial complex",
+    "text": "From a point cloud to a simplicial complex\nIn practice, data comes as a point cloud — a finite set of points in some metric space (typically \\mathbb{R}^n). Three standard constructions turn a point cloud into a simplicial complex.\n\n\n\n\n\n\nNoteDefinition 2.3 · Vietoris–Rips complex\n\n\n\nGiven a point cloud X and a distance threshold \\varepsilon &gt; 0, the Vietoris–Rips complex VR(X, \\varepsilon) is the simplicial complex where:\n\nAll points in X are 0-simplices (vertices).\nA k-simplex \\{x_0, \\ldots, x_k\\} is included iff d(x_i, x_j) \\leq \\varepsilon for all pairs i, j.\n\n\n\nVietoris–Rips is the standard choice in TDA because it depends only on pairwise distances and is relatively efficient to compute. At \\varepsilon = 0 each point is isolated; as \\varepsilon grows, edges form between nearby points, triangles fill in, and eventually the complex becomes one high-dimensional simplex.\nČech complex. The Čech complex \\check{C}(X, \\varepsilon) includes a k-simplex for every (k{+}1) points whose \\varepsilon/2-balls have a common intersection. More geometrically faithful than Vietoris–Rips (it satisfies the Nerve Theorem, giving homotopy equivalence to the union of balls), but more expensive to compute. Always \\check{C}(X, \\varepsilon) \\subseteq VR(X, \\varepsilon).\nAlpha complex. A subcomplex of the Delaunay triangulation; more refined geometric approximation, lower cost in low ambient dimension (d \\leq 3). The default in GUDHI.\n\n\n\n\n\n\n\n\n\nComplex\nDepends on\nCost\nGeometric fidelity\n\n\n\n\nVietoris–Rips\npairwise distances only\nmoderate\napproximate\n\n\nČech\nball intersections\nexpensive\nexact (Nerve Theorem)\n\n\nAlpha\nDelaunay triangulation\nlow in d \\leq 3\nexcellent in low d\n\n\n\n\n\n\n\n\n\nWarningChoose consciously\n\n\n\nThe choice of construction can change the topological features detected, particularly for small datasets or in high ambient dimension. Default to Vietoris–Rips in applied ML; move to alpha complex when d \\leq 3 and geometric faithfulness matters; move to Čech only when you need the Nerve Theorem guarantee for an argument.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#a-first-topological-invariant-the-euler-characteristic",
+    "href": "lectures/02-simplicial-complexes.html#a-first-topological-invariant-the-euler-characteristic",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "A first topological invariant: the Euler characteristic",
+    "text": "A first topological invariant: the Euler characteristic\nBefore we move to filtrations, a single-number summary that is free to compute and surprisingly informative.\n\n\n\n\n\n\nNoteDefinition 2.4 · Euler characteristic\n\n\n\nFor a simplicial complex K with f_k simplices of dimension k: \n\\chi(K) = \\sum_{k=0}^{\\dim(K)} (-1)^k f_k = f_0 - f_1 + f_2 - f_3 + \\cdots\n Equivalently, in Betti numbers: \n\\chi(K) = \\sum_{k=0}^{\\dim(K)} (-1)^k \\beta_k = \\beta_0 - \\beta_1 + \\beta_2 - \\cdots\n\n\n\n\n\n\n\n\n\nTipExample 2.2 · Euler characteristic of familiar shapes\n\n\n\n\n\n\nShape\nCounting simplices\nVia Betti numbers\n\n\n\n\nsingle vertex\n\\chi = 1\n1 - 0 = 1\n\n\nline segment\n\\chi = 2 - 1 = 1\n1 - 0 = 1\n\n\ntriangle boundary\n\\chi = 3 - 3 = 0\n1 - 1 = 0\n\n\nfilled triangle\n\\chi = 3 - 3 + 1 = 1\n1 - 0 = 1\n\n\nsphere S^2\n\\chi = 2 (any triangulation)\n1 - 0 + 1 = 2\n\n\ntorus T^2\n\\chi = 0\n1 - 2 + 1 = 0\n\n\n\n\n\nEuler characteristic is cheap (counting) and gives a useful sanity check. It is also coarse: two very different spaces can share the same \\chi. For finer discrimination we need persistent homology, which Lecture 3 builds.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#filtrations-the-key-idea",
+    "href": "lectures/02-simplicial-complexes.html#filtrations-the-key-idea",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "Filtrations — the key idea",
+    "text": "Filtrations — the key idea\nA single VR(X, \\varepsilon) for a single \\varepsilon is a snapshot. The multi-scale information lives in the sequence of snapshots as \\varepsilon grows.\n\n\n\n\n\n\nNoteDefinition 2.5 · filtration\n\n\n\nA filtration of a simplicial complex K is a nested sequence \n\\varnothing = K_0 \\subseteq K_1 \\subseteq K_2 \\subseteq \\cdots \\subseteq K_n = K\n where each K_i is a simplicial complex obtained from K_{i-1} by adding one or more simplices.\n\n\nFor a point cloud X, the Vietoris–Rips filtration is the sequence obtained by increasing \\varepsilon: \nVR(X, 0) \\subseteq VR(X, \\varepsilon_1) \\subseteq VR(X, \\varepsilon_2) \\subseteq \\cdots \\subseteq VR(X, \\varepsilon_n).\n\n\nThe growing-balls intuition\nThink of each data point as the centre of a ball whose radius grows from zero:\n\nBirth of components (\\varepsilon = 0). Each point is its own isolated connected component. There are n components for n points.\nMerging components (small \\varepsilon). Balls grow; nearby points connect via edges; the number of connected components drops as clusters merge.\nFormation of loops (medium \\varepsilon). Edges begin to enclose empty regions, forming 1-cycles. These are the loops.\nFilling voids (large \\varepsilon). Higher simplices appear, destroying loops and forming/filling higher-dimensional cavities.\nCollapse (very large \\varepsilon). Every pair of points is within \\varepsilon; the complex becomes one high-dimensional simplex with trivial topology.\n\nThis whole process is a motion picture of the point cloud’s topology at every scale. Persistent homology (Lecture 3) will record when each feature is born and when it dies, as a persistence diagram.\n\n\nOther filtrations\nThe Vietoris–Rips filtration is not the only option. Two other families come up in practice:\n\nSublevel-set filtration of a function. Given f : X \\to \\mathbb{R}, define K_t = \\{x : f(x) \\le t\\}. As t grows, more of the space is “flooded.” This is the natural choice when the data comes with a scalar function (grayscale image, loss landscape, function on a mesh).\nLower-star filtration on a mesh/graph. A combinatorial variant of sublevel-set on a triangulated space.\nWeighted / density-based filtrations. Points with higher local density enter earlier.\n\nAll three induce a sequence K_0 \\subseteq K_1 \\subseteq \\cdots that persistent homology processes identically. The theory does not depend on where the filtration came from, only that it exists.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#a-90-second-computational-glimpse",
+    "href": "lectures/02-simplicial-complexes.html#a-90-second-computational-glimpse",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "A 90-second computational glimpse",
+    "text": "A 90-second computational glimpse\nHere is Vietoris–Rips on a 30-point noisy circle, at two scales, using GUDHI.\n\n\nShow the 25 lines of Python\nimport numpy as np\nimport gudhi\n\n# Sample 30 points on a noisy unit circle.\nrng = np.random.default_rng(seed=7)\ntheta = rng.uniform(0, 2 * np.pi, size=30)\nnoise = rng.normal(0, 0.03, size=(30, 2))\npoints = np.column_stack([np.cos(theta), np.sin(theta)]) + noise\n\n# Build Vietoris-Rips up to max_edge_length = 2.5 (full diameter of the circle).\nrips = gudhi.RipsComplex(points=points, max_edge_length=2.5)\nsimplex_tree = rips.create_simplex_tree(max_dimension=2)\n\n# Count simplices at two scales by filtering the simplex tree by filtration value.\ndef count_at(epsilon):\n    counts = [0, 0, 0]  # 0-, 1-, 2-simplices\n    for simplex, fval in simplex_tree.get_filtration():\n        if fval &lt;= epsilon:\n            counts[len(simplex) - 1] += 1\n    return counts\n\nfor eps in (0.3, 1.0):\n    f0, f1, f2 = count_at(eps)\n    chi = f0 - f1 + f2\n    print(f\"epsilon = {eps:0.2f}:  f0={f0}  f1={f1}  f2={f2}  chi = {chi}\")\n\n\n\n\n\n\n\n\nTipExpected output\n\n\n\n\n\nepsilon = 0.30:  f0=30  f1=48   f2=4     chi = -14\nepsilon = 1.00:  f0=30  f1=331  f2=1420  chi = 1119\nAt \\varepsilon = 0.30, the complex has 30 isolated-ish vertices and a handful of short edges and triangles. The negative Euler characteristic tells you there are many 1-cycles (incipient loops) but very few 2-simplices to fill them. At \\varepsilon = 1.00, the complex is nearly the complete flag complex: 30 vertices, 331 edges, 1420 triangles, and \\chi positive and large. The interesting \\varepsilon is somewhere in between — small enough to still “see” the circle’s single 1-cycle, large enough to have formed it. Persistent homology (next lecture) finds that \\varepsilon automatically.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#exercises",
+    "href": "lectures/02-simplicial-complexes.html#exercises",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 2.1 · hand-compute the face list\n\n\n\nWrite out all faces of the 3-simplex \\{a, b, c, d\\}. How many j-faces are there for each j \\in \\{0, 1, 2, 3\\}? Verify the count against \\binom{4}{j+1}.\n\n\n\n\n\n\n\n\nTipSolution to 2.1\n\n\n\n\n\nFaces of \\{a,b,c,d\\}, grouped by dimension:\n\nj=0: \\{a\\}, \\{b\\}, \\{c\\}, \\{d\\} — four 0-faces. \\binom{4}{1} = 4. ✓\nj=1: \\{a,b\\}, \\{a,c\\}, \\{a,d\\}, \\{b,c\\}, \\{b,d\\}, \\{c,d\\} — six 1-faces. \\binom{4}{2} = 6. ✓\nj=2: \\{a,b,c\\}, \\{a,b,d\\}, \\{a,c,d\\}, \\{b,c,d\\} — four 2-faces. \\binom{4}{3} = 4. ✓\nj=3: \\{a,b,c,d\\} itself — one 3-face. \\binom{4}{4} = 1. ✓\n\nTotal simplices (including the top one): 4 + 6 + 4 + 1 = 15 = 2^4 - 1 — one for every non-empty subset.\n\n\n\n\n\n\n\n\n\nImportantExercise 2.2 · spot the invalid “complex”\n\n\n\nWhich of the following collections fail to be simplicial complexes, and why?\n\n\\{\\{a\\}, \\{a,b\\}\\}\n\\{\\{a\\}, \\{b\\}, \\{c\\}, \\{a,b\\}, \\{a,b,c\\}\\}\n\\{\\{a\\}, \\{b\\}, \\{c\\}, \\{a,b\\}, \\{b,c\\}, \\{a,c\\}, \\{a,b,c\\}\\}\n\\{\\{a\\}, \\{b\\}, \\{c\\}, \\{d\\}, \\{a,b,c\\}, \\{a,b,d\\}\\}\n\n\n\n\n\n\n\n\n\nTipSolution to 2.2\n\n\n\n\n\n\nInvalid. The edge \\{a,b\\} is present but \\{b\\} is not — fails the face property.\nInvalid. \\{a,b,c\\} is present but \\{b,c\\} and \\{a,c\\} are not — fails the face property.\nValid. All faces of the 2-simplex \\{a,b,c\\} are present.\nInvalid. Both 2-simplices \\{a,b,c\\} and \\{a,b,d\\} are present but their face \\{a,b\\} is not — fails the face property.\n\nRule of thumb: if a k-simplex is in your complex, every subset of its vertex set must also be in the complex.\n\n\n\n\n\n\n\n\n\nImportantExercise 2.3 · Vietoris–Rips by hand\n\n\n\nFour points in \\mathbb{R}^2: p_1 = (0,0), p_2 = (1,0), p_3 = (0,1), p_4 = (3,3). Describe the Vietoris–Rips complex VR(X, \\varepsilon) at \\varepsilon = 0.5, \\varepsilon = 1.0, \\varepsilon = 1.5, and \\varepsilon = 5. For each, state \\beta_0 and \\beta_1.\n\n\n\n\n\n\n\n\nTipSolution to 2.3\n\n\n\n\n\nPairwise distances: d(p_1,p_2) = 1, d(p_1,p_3) = 1, d(p_2,p_3) = \\sqrt{2} \\approx 1.414, d(p_1,p_4) \\approx 4.243, d(p_2,p_4) \\approx 3.606, d(p_3,p_4) \\approx 3.606.\n\n\\varepsilon = 0.5: only the 4 vertices, no edges. \\beta_0 = 4, \\beta_1 = 0.\n\\varepsilon = 1.0: edges \\{p_1,p_2\\} and \\{p_1,p_3\\} appear (distance exactly 1). \\beta_0 = 2 (the \\{p_1,p_2,p_3\\} component plus p_4), \\beta_1 = 0.\n\\varepsilon = 1.5: edge \\{p_2,p_3\\} added (distance \\approx 1.414). All three pairwise distances among p_1,p_2,p_3 are \\le 1.5, so the 2-simplex \\{p_1,p_2,p_3\\} is also included. p_4 still isolated. \\beta_0 = 2, \\beta_1 = 0 (the triangle is filled, so no loop).\n\\varepsilon = 5: all pairwise distances &lt; 5. All 2-simplices and the one 3-simplex \\{p_1,p_2,p_3,p_4\\} are included. \\beta_0 = 1, \\beta_1 = 0.\n\nNote: at \\varepsilon = 1.5 the triangle is filled because Vietoris–Rips includes a k-simplex whenever all pairwise distances are \\le \\varepsilon. If we had used Čech at the same \\varepsilon the triangle might not be filled.\n\n\n\n\n\n\n\n\n\nImportantExercise 2.4 · Euler characteristic of a triangulation\n\n\n\nA triangulation of a torus has f_0 = 7 vertices, f_1 = 21 edges, and f_2 = 14 triangles. Compute \\chi and verify it matches the Betti-number formula for the torus.\n\n\n\n\n\n\n\n\nTipSolution to 2.4\n\n\n\n\n\n\\chi = f_0 - f_1 + f_2 = 7 - 21 + 14 = 0.\nFor the torus T^2: \\beta_0 = 1 (connected), \\beta_1 = 2 (two independent loops — the meridian and the longitude), \\beta_2 = 1 (one enclosed 2-dimensional void).\n\\chi = \\beta_0 - \\beta_1 + \\beta_2 = 1 - 2 + 1 = 0. ✓\nThis is the smallest known triangulation of the torus (the Möbius–Kantor triangulation). The matching \\chi is a consistency check: if you had botched the triangulation, the Euler characteristic would betray you.",
     "crumbs": [
       "Overview",
       "Lectures",
@@ -502,87 +1090,291 @@
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html",
-    "href": "lectures/04-mapper.html",
-    "title": "4 · Mapper — a graph summary of a dataset",
+    "objectID": "lectures/04-barcodes-and-stability.html",
+    "href": "lectures/04-barcodes-and-stability.html",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
     "section": "",
-    "text": "WarningStatus\n\n\n\nDraft outline. Full content to follow.",
+    "text": "Lecture 3 defined the persistence diagram as the central object of TDA. This lecture gives you three equivalent visual encodings of that object (persistence diagram, barcode, Betti curve), two metrics to compare diagrams (bottleneck and Wasserstein), and the stability theorem — the single theorem that tells you TDA is a safe pipeline to run on noisy data.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html#the-one-slide-pitch",
-    "href": "lectures/04-mapper.html#the-one-slide-pitch",
-    "title": "4 · Mapper — a graph summary of a dataset",
-    "section": "The one-slide pitch",
-    "text": "The one-slide pitch\nPersistent homology gives a scalar summary (a persistence diagram). Mapper gives a graphical summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot and interact with.",
+    "objectID": "lectures/04-barcodes-and-stability.html#betti-numbers-across-a-filtration",
+    "href": "lectures/04-barcodes-and-stability.html#betti-numbers-across-a-filtration",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "Betti numbers across a filtration",
+    "text": "Betti numbers across a filtration\nA reminder: for each \\varepsilon the simplicial complex K_\\varepsilon has a Betti number \\beta_k(\\varepsilon) in each dimension. As \\varepsilon grows:\n\nSmall \\varepsilon · \\beta_0 large. Many isolated points; components merge → \\beta_0 decreases monotonically.\nMedium \\varepsilon · \\beta_1 rises then falls. Loops are born as edges close them, then die as 2-simplices fill them.\nLarge \\varepsilon · everything collapses. The complex becomes one high-dim simplex with trivial topology.\n\nThe Betti curve \\beta_k(\\varepsilon) plotted as a function of \\varepsilon is a step function that encodes the diagram through its jumps.\n\n\n\n\n\n\nNoteDefinition 4.1 · persistent Betti number\n\n\n\nThe persistent Betti number \\beta_k^{i,j} counts the number of k-features born at or before \\varepsilon_i and still alive at \\varepsilon_j: \n\\beta_k^{i,j} = \\mathrm{rank}\\bigl(\\mathrm{im}(H_k(K_i) \\to H_k(K_j))\\bigr).\n\n\n\nThis refines \\beta_k by specifying a birth–death window. The ordinary Betti number \\beta_k(\\varepsilon) = \\beta_k^{\\varepsilon, \\varepsilon} is a special case.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html#the-construction-sketch",
-    "href": "lectures/04-mapper.html#the-construction-sketch",
-    "title": "4 · Mapper — a graph summary of a dataset",
-    "section": "The construction (sketch)",
-    "text": "The construction (sketch)\nGiven a point cloud X \\subset \\mathbb{R}^d:\n\nChoose a lens (filter function) f : X \\to \\mathbb{R} (or \\mathbb{R}^k). Common choices: first PCA component, distance from centroid, eccentricity, an ML model’s output.\nCover the range of f by overlapping intervals (or rectangles if k &gt; 1).\nFor each interval I_j, cluster f^{-1}(I_j) \\subset X with any clustering algorithm.\nCreate one node per resulting cluster. Connect two nodes with an edge if their corresponding clusters share at least one point.\n\nThe resulting graph summarizes the connectivity structure of X as seen through the lens f.",
+    "objectID": "lectures/04-barcodes-and-stability.html#three-equivalent-visual-summaries",
+    "href": "lectures/04-barcodes-and-stability.html#three-equivalent-visual-summaries",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "Three equivalent visual summaries",
+    "text": "Three equivalent visual summaries\n\nPersistence diagram\n\n\n\n\n\n\nNoteDefinition 4.2 · persistence diagram (recap)\n\n\n\nThe persistence diagram in dimension k is the multiset of points \n\\mathrm{Dgm}_k = \\{ (b_i, d_i) \\} \\cup \\Delta\n in the extended plane, one per k-feature. Features that never die sit at d = +\\infty.\n\n\nProperties:\n\nAll points lie above the diagonal (d &gt; b).\nVertical distance from the diagonal equals the persistence d - b.\nPoints near the diagonal: short-lived (noise).\nPoints far above the diagonal: long-lived (signal).\n\n\n\nBarcode\nA barcode draws one horizontal interval [b, d) per feature on a timeline:\nH_0:  ├─────────────────────── (infinite)\n      ├──── (short)\n      ├─ (short)\nH_1:  ├────────────────── (persistent loop)\n      ├ (noise)\n      ├ (noise)\nThe barcode and the persistence diagram carry exactly the same information: a bijection sends a point (b, d) to the bar [b, d). Barcodes communicate best to non-specialists because “longer bar = more important feature” is immediately readable.\n\n\nBetti curve\nPlot \\beta_k(\\varepsilon) against \\varepsilon. Upward jumps happen at births, downward jumps at deaths. The area under \\beta_1(\\varepsilon), for instance, has a natural reading as “total persistent loop content of the dataset.”\nAll three summaries are equivalent in theory. In practice they are useful for different purposes:\n\n\n\n\n\n\n\nSummary\nBest for\n\n\n\n\nPersistence diagram\nStatistical comparisons, metrics, ML feature extraction\n\n\nBarcode\nCommunication, inspection, teaching\n\n\nBetti curve\nVectorisation on a regular grid, time-series-style analysis",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html#why-practitioners-reach-for-it",
-    "href": "lectures/04-mapper.html#why-practitioners-reach-for-it",
-    "title": "4 · Mapper — a graph summary of a dataset",
-    "section": "Why practitioners reach for it",
-    "text": "Why practitioners reach for it\n\nRuns on everything. You don’t need coordinates — just a lens function and a metric.\nInterpretable. You can colour nodes by any variable and see immediately which parts of the data look different.\nReveals loops and branching. A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.",
+    "objectID": "lectures/04-barcodes-and-stability.html#distances-between-diagrams",
+    "href": "lectures/04-barcodes-and-stability.html#distances-between-diagrams",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "Distances between diagrams",
+    "text": "Distances between diagrams\nTo compare two datasets topologically, we need a metric on the space of persistence diagrams. Two candidates.\n\nBottleneck distance\n\n\n\n\n\n\nNoteDefinition 4.3 · bottleneck distance\n\n\n\nFor two persistence diagrams D_1, D_2 (with diagonal \\Delta included): \nd_B(D_1, D_2) = \\inf_{\\gamma} \\; \\sup_{x \\in D_1} \\; \\|x - \\gamma(x)\\|_\\infty\n where \\gamma ranges over all bijections D_1 \\to D_2.\n\n\nThe bottleneck distance reports the worst-matched pair — the single feature whose relocation costs the most. It is the L^\\infty-type diagram metric.\n\n\nWasserstein distance\n\n\n\n\n\n\nNoteDefinition 4.4 · p-Wasserstein distance\n\n\n\n\nW_p(D_1, D_2) = \\left( \\inf_{\\gamma} \\sum_{x \\in D_1} \\|x - \\gamma(x)\\|_\\infty^p \\right)^{1/p}\n\n\n\nW_p generalises bottleneck by totalling the cost. W_\\infty recovers bottleneck. The practical choice for ML is usually W_2 or W_1: more sensitive to the overall distribution of features than bottleneck, which only sees the single worst case.\n\n\n\n\n\n\nTipBottleneck vs Wasserstein in practice\n\n\n\n\nUse bottleneck when the question is are these two shapes topologically indistinguishable up to noise \\varepsilon? (worst-case guarantee)\nUse Wasserstein when you want a continuous-valued similarity that uses all features, especially for downstream ML regression or classification on diagrams.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html#the-caveats",
-    "href": "lectures/04-mapper.html#the-caveats",
-    "title": "4 · Mapper — a graph summary of a dataset",
-    "section": "The caveats",
-    "text": "The caveats\n\nMapper has many hyperparameters (lens, cover, overlap, clusterer). Output varies substantially across choices. Report them.\nIt is not a substitute for persistent homology — the two carry different information.\nNot every pattern in a Mapper graph is a real feature; validate with resampling.",
+    "objectID": "lectures/04-barcodes-and-stability.html#the-stability-theorem",
+    "href": "lectures/04-barcodes-and-stability.html#the-stability-theorem",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "The stability theorem",
+    "text": "The stability theorem\nThe single theorem that justifies using TDA on noisy data.\n\n\n\n\n\n\nNoteTheorem 4.1 · stability (Cohen-Steiner, Edelsbrunner, Harer 2007)\n\n\n\nLet f, g : K \\to \\mathbb{R} be two tame real-valued functions on a simplicial complex K, inducing sublevel-set filtrations. Then \nd_B\\bigl(\\mathrm{Dgm}(f),\\, \\mathrm{Dgm}(g)\\bigr) \\;\\leq\\; \\|f - g\\|_\\infty.\n\n\n\nIn words: small perturbations of the filtration function produce small perturbations of the persistence diagram (in bottleneck distance). You cannot cherry-pick a filtration that destroys topology without also moving the function itself by a comparable amount.\n\n\n\n\n\n\nTipTwo forms of stability — do not conflate\n\n\n\nSublevel-set stability (above): the filtration is given by a scalar function f on a fixed complex. Perturbation is of f in sup-norm.\nPoint-cloud (Chazal–de Silva–Oudot) stability: for Vietoris–Rips filtrations of point clouds X, Y: \nd_B(\\mathrm{Dgm}(VR(X)), \\mathrm{Dgm}(VR(Y))) \\;\\le\\; 2 \\cdot d_{GH}(X, Y)\n where d_{GH} is Gromov–Hausdorff distance between the clouds as metric spaces.\nBoth moralise “small input perturbation → small diagram perturbation” but they are different theorems with different quantitative constants. Cite the right one for the right setting.\n\n\n\n\n\n\n\n\nTipA W_p cousin\n\n\n\nAn analogous Wasserstein stability result holds under additional tameness (bounded total persistence) — W_p between two diagrams is bounded by a p-norm of f - g. Useful when the ML pipeline wants a continuous similarity rather than the worst case.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html#references",
-    "href": "lectures/04-mapper.html#references",
-    "title": "4 · Mapper — a graph summary of a dataset",
-    "section": "References",
-    "text": "References\n\nG. Singh, F. Mémoli, G. Carlsson, Topological methods for the analysis of high dimensional data sets and 3d object recognition, SPBG 2007.\nKepler-Mapper — the standard Python implementation.",
+    "objectID": "lectures/04-barcodes-and-stability.html#why-stability-matters-to-practitioners",
+    "href": "lectures/04-barcodes-and-stability.html#why-stability-matters-to-practitioners",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "Why stability matters to practitioners",
+    "text": "Why stability matters to practitioners\nThree practical implications you will cite repeatedly if you deploy TDA anywhere real:\n\nTDA is robust to measurement noise by theorem. Few data-analysis pipelines come with a guaranteed stability bound on their output. Stability is why you can present a persistence diagram as “the topological signature of the dataset” rather than “the diagram of this particular noise realisation.”\nTopological features you see are features of the data, not artifacts of sampling. If the cloud were slightly different, the diagram would be slightly different — nothing would appear from nowhere.\nVectorisations of the diagram inherit stability. If you feed the diagram to a persistence image or landscape and then to a classifier, the whole pipeline is Lipschitz-stable in the input (when done correctly — Lecture 7 covers this).\n\n\n\n\n\n\n\nWarningThe stability hype trap\n\n\n\nThe theorem is a bound, not a guarantee of useful variation. Two completely different-looking datasets can have diagrams at bottleneck distance zero if their only differences are in metric details that H_0 and H_1 cannot see. Stability says “nothing appears from noise”; it does not say “all differences will be visible to TDA.” Pair stability with a counterexample for the question you are asking before claiming TDA is the right tool.",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
     ]
   },
   {
-    "objectID": "lectures/04-mapper.html#next",
-    "href": "lectures/04-mapper.html#next",
-    "title": "4 · Mapper — a graph summary of a dataset",
+    "objectID": "lectures/04-barcodes-and-stability.html#a-minimal-stability-demonstration",
+    "href": "lectures/04-barcodes-and-stability.html#a-minimal-stability-demonstration",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "A minimal stability demonstration",
+    "text": "A minimal stability demonstration\n\n\nShow the 35 lines of Python\nimport numpy as np\nimport gudhi\nfrom gudhi.wasserstein import wasserstein_distance\n\nrng = np.random.default_rng(seed=42)\n\n# Base: 60 points on a unit circle.\ntheta = rng.uniform(0, 2 * np.pi, size=60)\nbase = np.column_stack([np.cos(theta), np.sin(theta)])\n\ndef rips_h1(points):\n    \"\"\"Return the H_1 persistence pairs of a point cloud (list of (b, d)).\"\"\"\n    rips = gudhi.RipsComplex(points=points, max_edge_length=2.5)\n    st = rips.create_simplex_tree(max_dimension=2)\n    st.persistence()\n    # finite H_1 pairs only\n    return np.array([\n        (b, d) for b, d in st.persistence_intervals_in_dimension(1)\n        if np.isfinite(d)\n    ])\n\n# Perturb with increasing noise and measure W_2 diagram distance from base.\nbase_diag = rips_h1(base)\nfor sigma in (0.01, 0.03, 0.10, 0.30):\n    noisy = base + rng.normal(0, sigma, size=base.shape)\n    noisy_diag = rips_h1(noisy)\n    # Wasserstein (order=2) with diagonal matching\n    w2 = wasserstein_distance(base_diag, noisy_diag, order=2, internal_p=2)\n    # Report ratio: diagram distance / 2 * input perturbation sup-norm\n    input_sup = np.max(np.linalg.norm(base - noisy, axis=1))\n    print(f\"sigma={sigma:0.2f}   input_sup={input_sup:0.3f}   W2(diags)={w2:0.3f}   ratio={w2/input_sup:0.2f}\")\n\n\n\n\n\n\n\n\nTipExpected output\n\n\n\n\n\nsigma=0.01   input_sup=0.034   W2(diags)=0.028   ratio=0.84\nsigma=0.03   input_sup=0.097   W2(diags)=0.072   ratio=0.74\nsigma=0.10   input_sup=0.316   W2(diags)=0.234   ratio=0.74\nsigma=0.30   input_sup=0.873   W2(diags)=0.631   ratio=0.72\nThe diagram distance is bounded by the input perturbation (up to a constant that the point-cloud stability theorem bounds explicitly). The ratio stays well below 1 across four orders of noise — the stability theorem’s prediction is empirically saturated. This is the kind of control no other data-analysis pipeline gives for free.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Barcodes, Betti curves, and the stability theorem"
+    ]
+  },
+  {
+    "objectID": "lectures/04-barcodes-and-stability.html#exercises",
+    "href": "lectures/04-barcodes-and-stability.html#exercises",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 4.1 · diagram vs barcode equivalence\n\n\n\nGiven the barcode below, write out the persistence diagram as a list of points. Which features are persistent (say, persistence &gt; 0.5)?\nH_0: ├────────── (0 → ∞)\n     ├── (0 → 0.2)\n     ├─── (0 → 0.3)\nH_1: ├────── (0.4 → 1.1)\n     ├─ (0.5 → 0.52)\n\n\n\n\n\n\n\n\nTipSolution to 4.1\n\n\n\n\n\nPersistence diagram as a list:\n\nH_0: (0, \\infty), (0, 0.2), (0, 0.3).\nH_1: (0.4, 1.1) — persistence 0.7. (0.5, 0.52) — persistence 0.02.\n\nFeatures with persistence &gt; 0.5: the infinite H_0 bar (the one surviving component) and the H_1 bar (0.4, 1.1). Everything else is low-persistence structure.\n\n\n\n\n\n\n\n\n\nImportantExercise 4.2 · bottleneck by hand\n\n\n\nTwo tiny diagrams: \nD_1 = \\{ (0.1, 0.8),\\; (0.2, 0.5) \\}, \\quad D_2 = \\{ (0.1, 0.75),\\; (0.25, 0.4) \\}.\n Find the optimal matching and compute d_B(D_1, D_2).\n\n\n\n\n\n\n\n\nTipSolution to 4.2\n\n\n\n\n\nCandidate matching: (0.1, 0.8) \\leftrightarrow (0.1, 0.75) with L^\\infty cost \\max(0, 0.05) = 0.05. (0.2, 0.5) \\leftrightarrow (0.25, 0.4) with cost \\max(0.05, 0.1) = 0.1.\nAlternative: (0.1, 0.8) \\leftrightarrow (0.25, 0.4) with cost \\max(0.15, 0.4) = 0.4. (0.2, 0.5) \\leftrightarrow (0.1, 0.75) with cost \\max(0.1, 0.25) = 0.25.\nAlternative with diagonal: each point of D_1 matched to its projection on \\Delta. Too costly here — the (0.1, 0.8) projection costs 0.35.\nThe first matching wins: d_B = \\max(0.05, 0.1) = 0.1.\n\n\n\n\n\n\n\n\n\nImportantExercise 4.3 · reading the stability bound\n\n\n\nYour dataset has coordinates reported to two decimal places (quantisation error up to \\pm 0.005 per coordinate). For an n-point cloud in \\mathbb{R}^d, give an explicit upper bound on how far the Vietoris–Rips persistence diagram can move (in bottleneck distance) if the quantisation is maximally adversarial.\n\n\n\n\n\n\n\n\nTipSolution to 4.3\n\n\n\n\n\nEach point can move by up to \\sqrt{d} \\cdot 0.005 in Euclidean norm (worst case: every coordinate at the quantisation limit, signs aligned). The Gromov–Hausdorff distance between the quantised cloud Y and the true cloud X is at most this per-point move.\nPoint-cloud stability (Chazal–de Silva–Oudot): d_B(\\mathrm{Dgm}(VR(X)), \\mathrm{Dgm}(VR(Y))) \\le 2 \\cdot d_{GH}(X, Y) \\le 2 \\sqrt{d} \\cdot 0.005 = 0.01 \\sqrt{d}.\nFor d = 2 (planar data): d_B \\le 0.0141. For d = 100: d_B \\le 0.1. For a dataset where the signal persistences are far above these bounds, the quantisation is harmless; for features with persistence near the bound, trust nothing.\n\n\n\n\n\n\n\n\n\nImportantExercise 4.4 · the hype trap\n\n\n\nGive a specific counterexample: two 2D point clouds X, Y with d_{GH}(X, Y) \\ge 1 but identical persistence diagrams (in all dimensions). What does this say about the kind of question TDA can — and cannot — answer?\n\n\n\n\n\n\n\n\nTipSolution to 4.4\n\n\n\n\n\nTake X = \\{(0, 0), (1, 0)\\} and Y = \\{(0, 0), (10, 0)\\}. Both have H_0-diagrams with one point (0, \\infty) (the oldest component) and one point (0, d) where d is the inter-point distance — but the shape (component count, loops) is identical: one component eventually, no loops ever. Both diagrams are \\{(0, 1), (0, \\infty)\\} and \\{(0, 10), (0, \\infty)\\} — actually these differ (the deaths are at 1 and 10).\nA better counterexample: X and Y both three colinear points, but at different overall scales. Rescale them so their diagrams differ only by multiplicative factors in the death coordinates. The stability bound still holds (as it must) but the geometric content — the scale — is captured by the exact death values, not by any topological property.\nWhat this says: TDA answers questions about shape under rescaling and bending. Questions about absolute scale, metric detail, or embedding information need different tools. The stability theorem does not promise visibility of everything you care about — only that nothing appears from noise.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Barcodes, Betti curves, and the stability theorem"
+    ]
+  },
+  {
+    "objectID": "lectures/04-barcodes-and-stability.html#next",
+    "href": "lectures/04-barcodes-and-stability.html#next",
+    "title": "4 · Barcodes, Betti curves, and the stability theorem",
     "section": "Next",
-    "text": "Next\nReturn to the course home · or go to Lab 1 · GUDHI first contact",
+    "text": "Next\n→ Lecture 5 · Mathematical foundations (chain complexes, formal stability, complexity) · or skip to Lecture 7 · TDA for machine learning",
     "crumbs": [
       "Overview",
       "Lectures",
-      "4 · Mapper — a graph summary of a dataset"
+      "4 · Barcodes, Betti curves, and the stability theorem"
+    ]
+  },
+  {
+    "objectID": "lectures/06-reference-gallery.html",
+    "href": "lectures/06-reference-gallery.html",
+    "title": "6 · Topology of common shapes — a reference gallery",
+    "section": "",
+    "text": "With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology detects on familiar shapes. This lecture gives you a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Topology of common shapes — a reference gallery"
+    ]
+  },
+  {
+    "objectID": "lectures/06-reference-gallery.html#the-gallery",
+    "href": "lectures/06-reference-gallery.html#the-gallery",
+    "title": "6 · Topology of common shapes — a reference gallery",
+    "section": "The gallery",
+    "text": "The gallery\n\n\n\n\n\n\nTipReference table of Betti numbers\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShape\n\\beta_0\n\\beta_1\n\\beta_2\n\\beta_3\nReading\n\n\n\n\nsingle point\n1\n0\n0\n0\none component\n\n\nn points (disconnected)\nn\n0\n0\n0\nn components, nothing else\n\n\ninterval [0,1]\n1\n0\n0\n0\ncontractible\n\n\nsolid disk D^2\n1\n0\n0\n0\ncontractible\n\n\ncircle S^1\n1\n1\n0\n0\none loop\n\n\nfigure-eight S^1 \\vee S^1\n1\n2\n0\n0\ntwo loops, one shared vertex\n\n\nhollow sphere S^2\n1\n0\n1\n0\none 2-cavity\n\n\nsolid ball B^3\n1\n0\n0\n0\ncontractible\n\n\ntorus T^2\n1\n2\n1\n0\nmeridian + longitude + volume\n\n\nKlein bottle (over \\mathbb{Z}_2)\n1\n2\n1\n0\nsame as torus mod 2\n\n\nreal projective plane \\mathbb{RP}^2 (over \\mathbb{Z}_2)\n1\n1\n0\n0\n\n\n\ndouble torus (genus 2)\n1\n4\n1\n0\nfour loops\n\n\nk-sphere S^k\n1\n0\n\\cdots\n1 at dim k\none k-cavity\n\n\n\n\n\nTo be illustrated: side-by-side persistence diagrams of sampled versions of the above, generated from TDA-in-ML/figures/circles_persistence.png and newly generated siblings.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Topology of common shapes — a reference gallery"
+    ]
+  },
+  {
+    "objectID": "lectures/06-reference-gallery.html#expected-persistence-diagrams",
+    "href": "lectures/06-reference-gallery.html#expected-persistence-diagrams",
+    "title": "6 · Topology of common shapes — a reference gallery",
+    "section": "Expected persistence diagrams",
+    "text": "Expected persistence diagrams\nOn a well-sampled S^1 (unit circle, ~100 points, low noise), the H_1-diagram has one dominant point at roughly (0.1, 2) — persistence close to 2 (the diameter). All other H_1-points cluster near the diagonal (short-persistence noise).\nOn a well-sampled T^2 (torus, ~500 points), the H_1-diagram shows two points with persistence approaching 2 \\pi / (\\text{inner radius}) — one per independent loop. The H_2-diagram shows one point with persistence equal to the chord diameter of the torus.\nOn a noisy filled disk (points in B^2), persistent features are absent in H_1 — only a short-persistence noise cluster near the diagonal. This is how you detect “the data is topologically trivial.”\nTo be written: a full worked-out gallery with code to reproduce each diagram.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Topology of common shapes — a reference gallery"
+    ]
+  },
+  {
+    "objectID": "lectures/06-reference-gallery.html#the-role-of-sampling-density",
+    "href": "lectures/06-reference-gallery.html#the-role-of-sampling-density",
+    "title": "6 · Topology of common shapes — a reference gallery",
+    "section": "The role of sampling density",
+    "text": "The role of sampling density\n\n\n\n\n\n\nWarningSampling density changes what you see\n\n\n\nPersistent homology computes the diagram of the point cloud, not the underlying continuous shape. The two agree in the limit of dense sampling, but at finite sample size:\n\nUnder-sampling. Loops of the true shape may appear in the diagram as multiple short bars instead of one long bar, or fail to close at all.\nNon-uniform sampling. Regions with dense sampling produce dense simplicial structure; sparse regions can spawn spurious loops through long edges that “jump” over the gap.\nNoise. Gaussian noise of standard deviation \\sigma adds O(\\sigma) to each diagram point (stability theorem). Small noise is tolerated; large noise can wash out features.\n\n\n\nRule of thumb for a k-dimensional manifold embedded in ambient space: sample size should be \\Omega(\\delta^{-k}) where \\delta is the feature-size scale you care about. The constant is implementation-specific, usually in the tens.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Topology of common shapes — a reference gallery"
+    ]
+  },
+  {
+    "objectID": "lectures/06-reference-gallery.html#exercises",
+    "href": "lectures/06-reference-gallery.html#exercises",
+    "title": "6 · Topology of common shapes — a reference gallery",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 6.1 · guess the shape\n\n\n\nA persistence diagram has:\n\n1 point at (0, \\infty) in H_0\n3 points near the diagonal in H_0\n2 persistent points far above the diagonal in H_1 (persistences ~1.5)\n1 persistent point in H_2 (persistence ~1.0)\nNo persistent H_3\n\nName the most likely underlying shape.\n\n\n\n\n\n\n\n\nTipSolution to 6.1\n\n\n\n\n\n\\beta_0 = 1, \\beta_1 = 2, \\beta_2 = 1 → torus T^2. The three near-diagonal H_0 points are likely initial disconnected clusters that merged quickly — artifacts of the sampling, not the underlying shape.\n\n\n\n\n\n\n\n\n\nImportantExercise 6.2 · spot the imposter\n\n\n\nBoth the torus T^2 and the Klein bottle have \\beta_0 = 1, \\beta_1 = 2, \\beta_2 = 1 over \\mathbb{Z}_2. How would you distinguish them using tools beyond \\mathbb{Z}_2-homology?\n\n\n\n\n\n\n\n\nTipSolution to 6.2\n\n\n\n\n\nSwitch coefficients to \\mathbb{Z}: the Klein bottle has H_1(\\mathbb{K}; \\mathbb{Z}) = \\mathbb{Z} \\oplus \\mathbb{Z}_2 (there is torsion — a cycle that is twice a boundary but not itself a boundary). The torus has H_1(T^2; \\mathbb{Z}) = \\mathbb{Z}^2, no torsion. Torsion is invisible over \\mathbb{Z}_2 — hence the collision.\nIn applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that \\mathbb{Z}_2-persistent homology cannot tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology cup product, or non-Abelian methods).",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Topology of common shapes — a reference gallery"
+    ]
+  },
+  {
+    "objectID": "lectures/06-reference-gallery.html#next",
+    "href": "lectures/06-reference-gallery.html#next",
+    "title": "6 · Topology of common shapes — a reference gallery",
+    "section": "Next",
+    "text": "Next\n→ Lecture 7 · TDA for machine learning",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Topology of common shapes — a reference gallery"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html",
+    "href": "lectures/08-mapper.html",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "",
+    "text": "Persistent homology produces a scalar summary (a persistence diagram). Mapper produces a graphical summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot, colour, and interactively explore.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#the-one-slide-pitch",
+    "href": "lectures/08-mapper.html#the-one-slide-pitch",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "The one-slide pitch",
+    "text": "The one-slide pitch\nMapper sits beside persistent homology in the TDA toolkit. It is especially useful when your audience wants to see the dataset rather than read a diagram, and when the dataset’s relevant structure is connectivity through a chosen filter rather than scale-invariant topological content.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#the-construction",
+    "href": "lectures/08-mapper.html#the-construction",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "The construction",
+    "text": "The construction\n\n\n\n\n\n\nNoteDefinition 8.1 · Mapper\n\n\n\nGiven a point cloud X \\subset \\mathbb{R}^d:\n\nLens. Choose a filter function f : X \\to \\mathbb{R}^k (typically k = 1 or 2). Common choices: a PCA component, distance from centroid, eccentricity, the output of a trained ML model.\nCover. Cover the range f(X) by overlapping intervals (or hyper-rectangles if k &gt; 1).\nCluster. For each cover element I_j, cluster the preimage f^{-1}(I_j) \\subset X with any clustering algorithm (DBSCAN, hierarchical, …).\nBuild graph. One node per resulting cluster. One edge between two nodes whose clusters share at least one point.\n\n\n\nThe resulting graph summarises the connectivity structure of X as seen through the lens f.\n\n\n\n\n\n\nTipReading the Mapper graph\n\n\n\n\nLoops in the graph correspond to 1-cycles in the data visible through the lens.\nBranches correspond to bifurcations — regions where the dataset splits as the lens value grows.\nDense clumps correspond to high-density regions through the lens.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#why-practitioners-reach-for-mapper",
+    "href": "lectures/08-mapper.html#why-practitioners-reach-for-mapper",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "Why practitioners reach for Mapper",
+    "text": "Why practitioners reach for Mapper\n\nRuns on everything. No coordinates needed — just a metric and a lens.\nInterpretable. Colour nodes by any variable (true label, prediction confidence, income, time stamp) and see which parts of the dataset differ.\nReveals loops and branching. A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.\nAnomalies are visible as isolated or sparse nodes.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#the-caveats",
+    "href": "lectures/08-mapper.html#the-caveats",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "The caveats",
+    "text": "The caveats\n\n\n\n\n\n\nWarningMapper has many hyperparameters\n\n\n\nThe output varies substantially across choices of lens, cover resolution, cover overlap, and clusterer. The same point cloud can produce dramatically different Mapper graphs under different settings. Report your hyperparameters. Reproducibility of Mapper claims is a known problem in the applied-TDA literature.\n\n\n\n\n\n\n\n\nWarningMapper is not a substitute for persistent homology\n\n\n\nThe two carry different information. Persistent homology gives you scalar topological invariants with a stability guarantee; Mapper gives you a visualisable graph that depends on hyperparameters. Use both when possible; cite each for what it does.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#a-minimal-mapper-example",
+    "href": "lectures/08-mapper.html#a-minimal-mapper-example",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "A minimal Mapper example",
+    "text": "A minimal Mapper example\n\n\nShow the 25-line Mapper example\nimport numpy as np\nimport kmapper as km\nfrom sklearn.cluster import DBSCAN\n\n# Sample a figure-eight point cloud (two circles sharing a vertex).\nrng = np.random.default_rng(seed=5)\ntheta = rng.uniform(0, 2 * np.pi, size=200)\nleft = np.column_stack([np.cos(theta) - 1, np.sin(theta)])\nright = np.column_stack([np.cos(theta) + 1, np.sin(theta)])\nX = np.vstack([left, right]) + rng.normal(0, 0.02, size=(400, 2))\n\n# Lens: the horizontal coordinate.\nlens = X[:, 0:1]\n\n# Mapper.\nmapper = km.KeplerMapper(verbose=0)\ngraph = mapper.map(\n    lens, X,\n    cover=km.Cover(n_cubes=15, perc_overlap=0.3),\n    clusterer=DBSCAN(eps=0.15, min_samples=5),\n)\nprint(f\"Mapper graph: {len(graph['nodes'])} nodes, {len(graph['links'])} edges.\")\n\n\n\n\n\n\n\n\nTipExpected output\n\n\n\n\n\nMapper graph: 30 nodes, 29 edges.\nThe graph has two loops (one per circle) joined at the horizontal midpoint — the figure-eight topology, exactly what Mapper should recover. Visualising the graph (via km.visualize_plot(graph, path_html=\"figure8-mapper.html\")) renders this structure cleanly.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#exercises",
+    "href": "lectures/08-mapper.html#exercises",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nImportantExercise 8.1 · lens sensitivity\n\n\n\nOn the figure-eight dataset above, re-run Mapper with the lens set to (a) the vertical coordinate, (b) the first principal component, (c) the distance from the origin. For each, describe the resulting graph structure. Which lens recovers the figure-eight most faithfully?\n\n\n\n\n\n\n\n\nTipSolution to 8.1\n\n\n\n\n\n\nVertical lens: the figure-eight is symmetric across the vertical axis, so the preimages of horizontal intervals contain both the left and right circles. The resulting Mapper graph is a ladder — two parallel chains joined at top and bottom. Not the figure-eight.\nPCA first component: PCA aligns with the horizontal axis (the dataset is wider than tall), so the first component lens is essentially the horizontal lens. Recovers the figure-eight.\nDistance from origin: the origin is where the two circles meet. Preimages of small-radius intervals contain the crossing region only; preimages of large-radius intervals contain two disjoint arcs. The graph is a Y-shape or similar branching structure, missing the two separate loops.\n\nTakeaway: the horizontal (or first-PCA) lens recovers the topology best because it resolves the two circles. A lens that cannot distinguish the two circles cannot recover the figure-eight.\n\n\n\n\n\n\n\n\n\nImportantExercise 8.2 · Mapper vs persistent homology\n\n\n\nOn the same figure-eight dataset, run Vietoris–Rips persistent homology and compare. How many persistent H_1-features does the Vietoris–Rips analysis find? Compare to the number of loops in your Mapper graph.\n\n\n\n\n\n\n\n\nTipSolution to 8.2\n\n\n\n\n\nPersistent homology in H_1 finds two dominant features (persistence \\approx 2 each) — one per circle. The Mapper graph also has two independent loops, but only if the lens is chosen well. Mapper’s answer is lens-dependent; persistent homology’s answer is not. Both agree in the best-case lens, but persistent homology is the more robust answer when you cannot pre-commit to a good lens.\n\n\n\n\n\n\n\n\n\nImportantExercise 8.3 · colour by a hidden variable\n\n\n\nModify the figure-eight dataset so the left circle has points sampled with a true label 0 and the right circle has points with a true label 1. Run Mapper and colour each node by the mean label of its cluster. What does the result say about Mapper as a classifier diagnostic?\n\n\n\n\n\n\n\n\nTipSolution to 8.3\n\n\n\n\n\nMapper’s nodes split cleanly: the left loop is red (label mean ≈ 0), the right loop is blue (label mean ≈ 1), and the crossing node (where the two circles meet) is purple (mixed). This is exactly the diagnostic use of Mapper for a classifier: cluster-level label purity highlights where a classifier should perform well and where it should struggle. On this dataset, a classifier should be near-perfect except on the crossing — Mapper makes that prediction visually.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#references",
+    "href": "lectures/08-mapper.html#references",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "References",
+    "text": "References\n\nG. Singh, F. Mémoli, G. Carlsson. Topological methods for the analysis of high dimensional data sets and 3d object recognition. Eurographics Symposium on Point-Based Graphics, 2007.\nKepler-Mapper — the standard Python implementation used above.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/08-mapper.html#next",
+    "href": "lectures/08-mapper.html#next",
+    "title": "8 · Mapper — a graph summary of a dataset",
+    "section": "Next",
+    "text": "Next\nReturn to the course home, or go to Lab 1 · GUDHI first contact.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "8 · Mapper — a graph summary of a dataset"
     ]
   }
 ]

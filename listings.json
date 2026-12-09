@@ -5,8 +5,14 @@
       "/lectures/01-intro.html",
       "/lectures/02-simplicial-complexes.html",
       "/lectures/03-persistent-homology.html",
-      "/lectures/04-mapper.html",
-      "/labs/01-gudhi-intro.html"
+      "/lectures/04-barcodes-and-stability.html",
+      "/lectures/05-mathematical-foundations.html",
+      "/lectures/06-reference-gallery.html",
+      "/lectures/07-tda-for-ml.html",
+      "/lectures/08-mapper.html",
+      "/labs/01-gudhi-intro.html",
+      "/labs/02-digits-classification.html",
+      "/labs/03-persistence-statistics-pipeline.html"
     ]
   }
 ]

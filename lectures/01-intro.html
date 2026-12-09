@@ -6,6 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="AIRINA Labs">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>1 · Why topology, for data? – TDA — AIRINA Labs</title>
 <style>
@@ -116,6 +118,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -369,11 +374,27 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-persistent-homology.html">
- <span class="dropdown-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="dropdown-text">3 · Persistent homology</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../lectures/04-mapper.html">
- <span class="dropdown-text">4 · Mapper — a graph summary of a dataset</span></a>
+    <a class="dropdown-item" href="../lectures/04-barcodes-and-stability.html">
+ <span class="dropdown-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/05-mathematical-foundations.html">
+ <span class="dropdown-text">5 · Mathematical foundations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/06-reference-gallery.html">
+ <span class="dropdown-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/07-tda-for-ml.html">
+ <span class="dropdown-text">7 · TDA for machine learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/08-mapper.html">
+ <span class="dropdown-text">8 · Mapper — a graph summary of a dataset</span></a>
   </li>  
     </ul>
   </li>
@@ -385,6 +406,14 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../labs/01-gudhi-intro.html">
  <span class="dropdown-text">Lab 1 · GUDHI first contact</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/02-digits-classification.html">
+ <span class="dropdown-text">Lab 2 · TDA for digit classification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/03-persistence-statistics-pipeline.html">
+ <span class="dropdown-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </li>  
     </ul>
   </li>
@@ -468,13 +497,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-persistent-homology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="menu-text">3 · Persistent homology</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/04-mapper.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 · Mapper — a graph summary of a dataset</span></a>
+  <a href="../lectures/04-barcodes-and-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/05-mathematical-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Mathematical foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/06-reference-gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/07-tda-for-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · TDA for machine learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/08-mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Mapper — a graph summary of a dataset</span></a>
   </div>
 </li>
       </ul>
@@ -489,6 +542,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../labs/01-gudhi-intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Lab 1 · GUDHI first contact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/02-digits-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2 · TDA for digit classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/03-persistence-statistics-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </div>
 </li>
       </ul>
@@ -515,10 +580,14 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-one-line-pitch" id="toc-the-one-line-pitch" class="nav-link active" data-scroll-target="#the-one-line-pitch">The one-line pitch</a></li>
-  <li><a href="#three-motivating-problems" id="toc-three-motivating-problems" class="nav-link" data-scroll-target="#three-motivating-problems">Three motivating problems</a></li>
-  <li><a href="#where-were-going-course-arc" id="toc-where-were-going-course-arc" class="nav-link" data-scroll-target="#where-were-going-course-arc">Where we’re going (course arc)</a></li>
+  <li><a href="#the-one-sentence-pitch" id="toc-the-one-sentence-pitch" class="nav-link active" data-scroll-target="#the-one-sentence-pitch">The one-sentence pitch</a></li>
+  <li><a href="#the-four-step-tda-pipeline" id="toc-the-four-step-tda-pipeline" class="nav-link" data-scroll-target="#the-four-step-tda-pipeline">The four-step TDA pipeline</a></li>
+  <li><a href="#six-reasons-an-ml-practitioner-should-care" id="toc-six-reasons-an-ml-practitioner-should-care" class="nav-link" data-scroll-target="#six-reasons-an-ml-practitioner-should-care">Six reasons an ML practitioner should care</a></li>
+  <li><a href="#the-honest-complementarity-claim" id="toc-the-honest-complementarity-claim" class="nav-link" data-scroll-target="#the-honest-complementarity-claim">The honest complementarity claim</a></li>
+  <li><a href="#a-60-second-taste" id="toc-a-60-second-taste" class="nav-link" data-scroll-target="#a-60-second-taste">A 60-second taste</a></li>
+  <li><a href="#course-roadmap" id="toc-course-roadmap" class="nav-link" data-scroll-target="#course-roadmap">Course roadmap</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/01-intro.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -529,15 +598,27 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/01-intro.html">1 · Why topology, for data?</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">1 · Why topology, for data?</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">The shape of data and what survives noise</p>
+<div class="quarto-title-block"><div><h1 class="title">1 · Why topology, for data?</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">The honest case for TDA in a machine-learning pipeline</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>AIRINA Labs </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -547,21 +628,149 @@ window.Quarto = {
 </header>
 
 
-<section id="the-one-line-pitch" class="level2">
-<h2 class="anchored" data-anchor-id="the-one-line-pitch">The one-line pitch</h2>
-<p><strong>Topology is the geometry that survives continuous deformation.</strong> When your data is a point cloud in some ambient space — a transaction log in <span class="math inline">\mathbb{R}^d</span>, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.</p>
+<section id="the-one-sentence-pitch" class="level2">
+<h2 class="anchored" data-anchor-id="the-one-sentence-pitch">The one-sentence pitch</h2>
+<p>Two datasets can have identical means, variances, and pairwise-distance distributions and yet differ in a property that matters: one lies on a line segment, the other on a circle. Standard machine-learning features capture the first level of information well and the second not at all. <strong>Topological Data Analysis (TDA) is the toolkit that gives the second level a quantitative handle</strong> — a way to say “this point cloud encloses one loop, that one encloses two” with the same precision as “this cloud has mean <span class="math inline">\mu</span>.”</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 1.1 · Topological data analysis
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>TDA imports the invariants of <strong>algebraic topology</strong> — properties of a space preserved under continuous deformations — to operate on data. The central premise is simple: <em>data has shape, and that shape carries information.</em></p>
+</div>
+</div>
+<p>Over the past two decades TDA has matured from pure algebraic topology into a software-backed discipline, with applications across biology, finance, materials science, and computer vision. The library tooling (GUDHI, Ripser, giotto-tda, scikit-tda) is stable; the conceptual barrier has been the main obstacle. This course is written to lower that barrier for an ML practitioner without a topology background.</p>
 </section>
-<section id="three-motivating-problems" class="level2">
-<h2 class="anchored" data-anchor-id="three-motivating-problems">Three motivating problems</h2>
+<section id="the-four-step-tda-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="the-four-step-tda-pipeline">The four-step TDA pipeline</h2>
+<div class="cell" data-layout-align="default">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    A["Raw data&lt;br/&gt;(point cloud,&lt;br/&gt;image, time series)"] --&gt; B["Simplicial&lt;br/&gt;complex"]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    B --&gt; C["Persistence&lt;br/&gt;diagram"]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    C --&gt; D["Feature&lt;br/&gt;vector"]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    D --&gt; E["ML model"]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    style A fill:#F2EBD3,stroke:#1F2A18,stroke-width:1.5px</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    style E fill:#C97A1F,stroke:#1F2A18,stroke-width:1.5px,color:#fff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-pipeline" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-pipeline">flowchart LR
+    A["Raw data&lt;br/&gt;(point cloud,&lt;br/&gt;image, time series)"] --&gt; B["Simplicial&lt;br/&gt;complex"]
+    B --&gt; C["Persistence&lt;br/&gt;diagram"]
+    C --&gt; D["Feature&lt;br/&gt;vector"]
+    D --&gt; E["ML model"]
+    style A fill:#F2EBD3,stroke:#1F2A18,stroke-width:1.5px
+    style E fill:#C97A1F,stroke:#1F2A18,stroke-width:1.5px,color:#fff
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The TDA-for-ML pipeline, end to end.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Four steps:</p>
 <ol type="1">
-<li><p><strong>Noisy class separation.</strong> Two classes of points in <span class="math inline">\mathbb{R}^d</span> look linearly inseparable to any linear classifier, but one class forms a ring and the other fills its interior. A persistence diagram sees that the ring has a 1-dimensional hole; the filled class does not. One topological feature, perfect class separation.</p></li>
-<li><p><strong>Stability under perturbation.</strong> Add Gaussian noise of standard deviation <span class="math inline">\varepsilon</span> to each point. Persistence diagrams move by at most <span class="math inline">\varepsilon</span> in the bottleneck distance — the <strong>stability theorem</strong>. Few other data-analysis pipelines come with a theorem like that.</p></li>
-<li><p><strong>Non-Euclidean data.</strong> A graph of financial correlations, a 3D mesh of a blood vessel, a point cloud sampled from a <span class="math inline">k</span>-dimensional manifold embedded in <span class="math inline">\mathbb{R}^{128}</span>. All of these have a natural notion of neighborhood and no natural notion of coordinates. TDA pipelines run on all of them identically.</p></li>
+<li><strong>Construct a combinatorial representation.</strong> Build a simplicial complex (a higher-dimensional generalisation of a graph) from the raw data at a chosen scale.</li>
+<li><strong>Track features across scales.</strong> Vary the scale parameter and record when topological features appear (“are born”) and disappear (“die”).</li>
+<li><strong>Summarise and vectorise.</strong> Convert the resulting persistence diagram into a fixed-dimensional feature vector suitable for ML.</li>
+<li><strong>Integrate with ML.</strong> Use topological features alongside (or instead of) traditional features in a classifier, regressor, or any downstream model.</li>
+</ol>
+<p>Each of these steps gets its own lecture. By the end of the course, you can execute the whole pipeline on your own data.</p>
+</section>
+<section id="six-reasons-an-ml-practitioner-should-care" class="level2">
+<h2 class="anchored" data-anchor-id="six-reasons-an-ml-practitioner-should-care">Six reasons an ML practitioner should care</h2>
+<p>Unlike conventional statistical methods that focus on local properties or pairwise distances, TDA captures global topological features. The six advantages, in order of how often they decide the question of whether to use TDA at all:</p>
+<ol type="1">
+<li><strong>Multi-scale analysis.</strong> TDA captures features across all scales simultaneously through the filtration mechanism. No single bandwidth or resolution parameter needs to be chosen.</li>
+<li><strong>Noise robustness.</strong> The <strong>stability theorem</strong> guarantees small perturbations of input data produce small changes in topological summaries. A proven mathematical guarantee — few data-analysis pipelines have one.</li>
+<li><strong>Coordinate invariance.</strong> Topological features depend on shape, not the coordinate system.</li>
+<li><strong>Global structure.</strong> Connectivity, loops, and voids are invisible to methods focusing on local neighbourhoods.</li>
+<li><strong>Interpretability.</strong> Topological features have clear geometric interpretations (“the data encloses one hole”).</li>
+<li><strong>Dimensionality agnosticism.</strong> TDA works in any metric space.</li>
 </ol>
 </section>
-<section id="where-were-going-course-arc" class="level2">
-<h2 class="anchored" data-anchor-id="where-were-going-course-arc">Where we’re going (course arc)</h2>
-<p>Four lectures build the pipeline end-to-end:</p>
+<section id="the-honest-complementarity-claim" class="level2">
+<h2 class="anchored" data-anchor-id="the-honest-complementarity-claim">The honest complementarity claim</h2>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>A warning about TDA hype
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The strongest honest claim about TDA in a general ML pipeline is that it contributes <strong>complementary</strong> features — a different cut on the data, not a universally better one. On the <span class="math inline">8 \times 8</span> digit experiment in Lab 2, a 12-dimensional TDA vector reaches 33.5% accuracy alone (well above the 10% chance baseline) and contributes 16.2% of a combined model’s feature importance. But adding TDA to a strong pixel baseline does <strong>not</strong> move accuracy up by a statistically significant margin on that dataset (McNemar <span class="math inline">p = 0.80</span>).</p>
+<p>Whether TDA helps depends on whether the data has geometric structure the baseline is leaving on the table. If it does — biomedical images, molecular conformations, time-delay embeddings of complex systems, Mapper summaries of high-dimensional cohorts — TDA delivers. If the signal is already captured by pointwise statistics, TDA will be marginal.</p>
+</div>
+</div>
+<p>The course takes the complementarity framing seriously: every method is paired with an honest baseline, every empirical claim with a significance test.</p>
+</section>
+<section id="a-60-second-taste" class="level2">
+<h2 class="anchored" data-anchor-id="a-60-second-taste">A 60-second taste</h2>
+<p>Here is the whole pipeline in 20 lines of Python, on a noisy circle sampled in the plane. Click <strong>Show the code</strong> to see it; click <strong>Expected output</strong> to see what it prints.</p>
+<div id="b061e92e" class="cell">
+<details class="code-fold">
+<summary>Show the 20 lines of Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 100 points on a noisy unit circle in R^2.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, size<span class="op">=</span>(<span class="dv">100</span>, <span class="dv">2</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the Vietoris-Rips complex and compute persistent H_0 and H_1.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.0</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>simplex_tree <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>diagram <span class="op">=</span> simplex_tree.persistence()</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Report the most persistent 1-cycle.</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>h1_bars <span class="op">=</span> [(birth, death) <span class="cf">for</span> dim, (birth, death) <span class="kw">in</span> diagram</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>           <span class="cf">if</span> dim <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> death <span class="op">&lt;</span> <span class="bu">float</span>(<span class="st">"inf"</span>)]</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>h1_bars.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most persistent 1-cycle: born at </span><span class="sc">{</span>h1_bars[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, died at </span><span class="sc">{</span>h1_bars[<span class="dv">0</span>][<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Persistence (how loud the loop is): </span><span class="sc">{</span>h1_bars[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">-</span> h1_bars[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>Most persistent 1-cycle: born at 0.063, died at 1.879
+Persistence (how loud the loop is): 1.816</code></pre>
+<p>The persistence diagram has many short 1-bars from noise (the sampling is not perfectly uniform) and <strong>one dominant long bar at persistence <span class="math inline">\approx 1.8</span></strong> — the loop the circle actually has. That one bar is the entire topological signal of the dataset. The scalar features a random forest would build from this cloud (mean, variance, moments) would never isolate that single structural fact.</p>
+</div>
+</div>
+</div>
+<p>The three-line kernel — <code>RipsComplex</code>, <code>create_simplex_tree</code>, <code>persistence</code> — is the whole TDA pipeline at the level of code. Everything else in this course is building up the theory of what those three lines are <em>doing</em>, the choices they hide (what distance? what scale? what dimension?), and how to feed the output to a downstream ML model so it actually helps.</p>
+</section>
+<section id="course-roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="course-roadmap">Course roadmap</h2>
+<p>Eight lectures build the pipeline end to end; three labs run it on your own data.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -572,42 +781,213 @@ window.Quarto = {
 <tr class="header">
 <th>#</th>
 <th>Lecture</th>
-<th>What you can do after</th>
+<th>After this lecture you can</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
 <td><em>Why topology, for data?</em> (this page)</td>
-<td>Articulate when a TDA pipeline is worth trying</td>
+<td>Articulate when a TDA pipeline is worth trying.</td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td>Simplicial complexes &amp; filtrations</td>
-<td>Construct a Vietoris-Rips complex on a point cloud</td>
+<td>Construct a Vietoris–Rips complex on a point cloud by hand.</td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td>Persistent homology &amp; diagrams</td>
-<td>Compute H₀ and H₁ with GUDHI, read the barcode</td>
+<td>Compute <span class="math inline">H_0</span> and <span class="math inline">H_1</span> with GUDHI and read the barcode.</td>
 </tr>
 <tr class="even">
 <td>4</td>
+<td>Barcodes &amp; the stability theorem</td>
+<td>State and apply <span class="math inline">d_B(\mathrm{Dgm}_f, \mathrm{Dgm}_g) \le \|f - g\|_\infty</span>.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Mathematical foundations</td>
+<td>Prove the structure theorem; read a paper that cites it.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Topology of common shapes</td>
+<td>Read a diagram and guess the shape; spot noise.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>TDA for machine learning</td>
+<td>Build a 12-D persistence-feature vector and feed it to a classifier.</td>
+</tr>
+<tr class="even">
+<td>8</td>
 <td>Mapper</td>
-<td>Build a graph summary of a dataset and interpret its loops</td>
+<td>Build a graph summary of a dataset and interpret its loops.</td>
 </tr>
 </tbody>
 </table>
-<p>Each lecture has one or two lab notebooks that run on your own data.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Lab</th>
+<th>What you build</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>GUDHI quick-start</td>
+<td>A working GUDHI environment; one persistence diagram of a sampled torus.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Digits classification</td>
+<td>TDA features on <span class="math inline">8\times8</span> sklearn digits; honest significance test vs a pixel baseline.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Persistence statistics pipeline</td>
+<td>A reusable <code>PersistenceFeatures</code> scikit-learn transformer.</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
 <p>The canonical references, in increasing order of commitment:</p>
 <ul>
-<li><strong>Short survey.</strong> G. Carlsson, <em>Topology and data</em>, Bull. AMS 46 (2009), 255–308. 50 pages, gives you the intuition.</li>
-<li><strong>Textbook.</strong> H. Edelsbrunner &amp; J. Harer, <em>Computational Topology: An Introduction</em>, AMS 2010. 240 pages, proofs included.</li>
-<li><strong>Applied textbook.</strong> T. K. Dey &amp; Y. Wang, <em>Computational Topology for Data Analysis</em>, Cambridge 2022. Current reference for the field.</li>
+<li><strong>Short survey</strong> — G. Carlsson, <em>Topology and data</em>, Bull. AMS 46 (2009), 255–308. 50 pages; gives you the intuition.</li>
+<li><strong>Textbook</strong> — H. Edelsbrunner &amp; J. Harer, <em>Computational Topology: An Introduction</em>, AMS, 2010. 240 pages; proofs included.</li>
+<li><strong>Applied textbook</strong> — T. K. Dey &amp; Y. Wang, <em>Computational Topology for Data Analysis</em>, Cambridge, 2022. Current reference for the field.</li>
+<li><strong>ML-facing survey</strong> — F. Chazal &amp; B. Michel, <em>An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists</em>, Front. Artif. Intell. 4, 667963 (2021).</li>
 </ul>
+</section>
+<section id="exercises" class="level2">
+<h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 1.1 · Ring vs disk
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two classes of points in <span class="math inline">\mathbb{R}^2</span> are each sampled uniformly: one from the annulus <span class="math inline">\{(x,y) : 1 \le x^2 + y^2 \le 1.5\}</span>, the other from the disk <span class="math inline">\{(x,y) : x^2 + y^2 \le 1.5\}</span>. A linear classifier achieves close to chance accuracy on this task. Explain, without any computation, which single <span class="math inline">H_k</span>-persistence feature separates the two classes perfectly, and why.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 1.1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The annulus has one 1-dimensional hole; the disk has none. The persistence of the longest 1-bar is nonzero (and bounded away from zero by the width of the annulus) for the annulus class and essentially zero for the disk class. A single scalar — the maximum <span class="math inline">H_1</span>-persistence — is a perfect separator. Linear classifiers cannot see the hole because “hole” is a global, scale-dependent property of the whole cloud, not a linear combination of coordinates.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 1.2 · When TDA will be marginal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Give one concrete dataset and one concrete prediction task on which TDA features will likely <em>not</em> move the accuracy needle, and explain why. (Hint: think about what the honest complementarity claim rules out.)</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 1.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Any dataset where the signal is already carried by the marginal distributions of individual features. For instance, <strong>fraud detection on tabular transaction data</strong> where the fraud signal is largely encoded in a small set of per-transaction features (amount, hour-of-day, country-code mismatch). TDA would see the geometry of the full feature cloud but gain nothing over a well-tuned gradient-boosted tree that already handles those marginals with interactions. The honest complementarity rule says TDA helps when the baseline leaves <em>geometry</em> on the table — if the baseline is already consuming everything the geometry would say, TDA is adding redundant features.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 1.3 · Reading a stability bound
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The stability theorem gives <span class="math inline">d_B(\mathrm{Dgm}_f, \mathrm{Dgm}_g) \le \|f - g\|_\infty</span>. In words, what does this say about the <em>outputs</em> of a TDA pipeline, and what does it <em>not</em> say about the <em>inputs</em>? Why does the distinction matter for a practitioner building a TDA feature extractor as a scikit-learn transformer?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 1.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The theorem says: if two scalar functions <span class="math inline">f, g</span> on the same space differ by at most <span class="math inline">\varepsilon</span> in sup-norm, their persistence diagrams differ by at most <span class="math inline">\varepsilon</span> in bottleneck distance. <strong>What it says</strong> — small perturbations of the <em>function being filtered</em> produce small perturbations of the <em>diagram</em>. <strong>What it does not say</strong> — that small perturbations of the raw <em>input data</em> (adding a point, removing a point, reshuffling coordinates) produce small changes. That requires a different theorem (Chazal–de Silva–Oudot interleaving stability for point clouds).</p>
+<p>Practitioner stake: if your transformer re-samples points or adds heavy preprocessing, you cannot invoke sup-norm stability — you need the point-cloud version. And both versions assume the filtration itself is tame; if you let the max edge length flex with data, you lose both guarantees.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 1.4 · A Mapper intuition check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mapper (covered in Lecture 8) replaces a point cloud by a <em>graph</em>: nodes are clusters of points at a given scale, edges connect clusters that overlap. Without reading ahead: sketch what the Mapper graph of a figure-eight point cloud (two circles joined at a point) would look like, and why it is <em>not</em> just two circles.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 1.4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Two loops sharing one vertex (or a short shared path, depending on the overlap parameter). The central crossing point of the figure-eight sits in <em>both</em> loops, so the cluster at that location has edges to both sides. The Mapper graph is therefore a <em>bouquet of two circles</em>, not two disjoint circles. This matches the first homology of a figure-eight: <span class="math inline">H_1(S^1 \vee S^1) = \mathbb{Z}^2</span>, two independent loops meeting at a point.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="next" class="level2">
 <h2 class="anchored" data-anchor-id="next">Next</h2>
@@ -1206,47 +1586,194 @@ window.Quarto = {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "1 · Why topology, for data?"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The shape of data and what survives noise"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one-line pitch</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>**Topology is the geometry that survives continuous deformation.** When your data is a point cloud in some ambient space — a transaction log in $\mathbb{R}^d$, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three motivating problems</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Noisy class separation.** Two classes of points in $\mathbb{R}^d$ look linearly inseparable to any linear classifier, but one class forms a ring and the other fills its interior. A persistence diagram sees that the ring has a 1-dimensional hole; the filled class does not. One topological feature, perfect class separation.</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Stability under perturbation.** Add Gaussian noise of standard deviation $\varepsilon$ to each point. Persistence diagrams move by at most $\varepsilon$ in the bottleneck distance — the **stability theorem**. Few other data-analysis pipelines come with a theorem like that.</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Non-Euclidean data.** A graph of financial correlations, a 3D mesh of a blood vessel, a point cloud sampled from a $k$-dimensional manifold embedded in $\mathbb{R}^{128}$. All of these have a natural notion of neighborhood and no natural notion of coordinates. TDA pipelines run on all of them identically.</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where we're going (course arc)</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Four lectures build the pipeline end-to-end:</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> Lecture <span class="pp">|</span> What you can do after <span class="pp">|</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> *Why topology, for data?* (this page) <span class="pp">|</span> Articulate when a TDA pipeline is worth trying <span class="pp">|</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> Simplicial complexes &amp; filtrations <span class="pp">|</span> Construct a Vietoris-Rips complex on a point cloud <span class="pp">|</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> Persistent homology &amp; diagrams <span class="pp">|</span> Compute H₀ and H₁ with GUDHI, read the barcode <span class="pp">|</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> Mapper <span class="pp">|</span> Build a graph summary of a dataset and interpret its loops <span class="pp">|</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>Each lecture has one or two lab notebooks that run on your own data.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further reading</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>The canonical references, in increasing order of commitment:</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Short survey.** G. Carlsson, *Topology and data*, Bull. AMS 46 (2009), 255–308. 50 pages, gives you the intuition.</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Textbook.** H. Edelsbrunner &amp; J. Harer, *Computational Topology: An Introduction*, AMS 2010. 240 pages, proofs included.</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applied textbook.** T. K. Dey &amp; Y. Wang, *Computational Topology for Data Analysis*, Cambridge 2022. Current reference for the field.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 2 · Simplicial complexes and filtrations</span><span class="co">](02-simplicial-complexes.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "1 · Why topology, for data?"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The honest case for TDA in a machine-learning pipeline"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one-sentence pitch</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>Two datasets can have identical means, variances, and pairwise-distance distributions and yet differ in a property that matters: one lies on a line segment, the other on a circle. Standard machine-learning features capture the first level of information well and the second not at all. **Topological Data Analysis (TDA) is the toolkit that gives the second level a quantitative handle** — a way to say "this point cloud encloses one loop, that one encloses two" with the same precision as "this cloud has mean $\mu$."</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 1.1 · Topological data analysis</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>TDA imports the invariants of **algebraic topology** — properties of a space preserved under continuous deformations — to operate on data. The central premise is simple: *data has shape, and that shape carries information.*</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>Over the past two decades TDA has matured from pure algebraic topology into a software-backed discipline, with applications across biology, finance, materials science, and computer vision. The library tooling (GUDHI, Ripser, giotto-tda, scikit-tda) is stable; the conceptual barrier has been the main obstacle. This course is written to lower that barrier for an ML practitioner without a topology background.</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## The four-step TDA pipeline</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">The TDA-for-ML pipeline, end to end.</span><span class="ot">"</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>%%| label: fig-pipeline</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    A[<span class="ot">"</span><span class="st">Raw data&lt;br/&gt;(point cloud,&lt;br/&gt;image, time series)</span><span class="ot">"</span>] --&gt; B[<span class="ot">"</span><span class="st">Simplicial&lt;br/&gt;complex</span><span class="ot">"</span>]</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    B --&gt; C[<span class="ot">"</span><span class="st">Persistence&lt;br/&gt;diagram</span><span class="ot">"</span>]</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    C --&gt; D[<span class="ot">"</span><span class="st">Feature&lt;br/&gt;vector</span><span class="ot">"</span>]</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    D --&gt; E[<span class="ot">"</span><span class="st">ML model</span><span class="ot">"</span>]</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    style A fill:<span class="co">#F2EBD3,stroke:#1F2A18,stroke-width:1.5px</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    style E fill:<span class="co">#C97A1F,stroke:#1F2A18,stroke-width:1.5px,color:#fff</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>Four steps:</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Construct a combinatorial representation.** Build a simplicial complex (a higher-dimensional generalisation of a graph) from the raw data at a chosen scale.</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Track features across scales.** Vary the scale parameter and record when topological features appear ("are born") and disappear ("die").</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Summarise and vectorise.** Convert the resulting persistence diagram into a fixed-dimensional feature vector suitable for ML.</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Integrate with ML.** Use topological features alongside (or instead of) traditional features in a classifier, regressor, or any downstream model.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>Each of these steps gets its own lecture. By the end of the course, you can execute the whole pipeline on your own data.</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Six reasons an ML practitioner should care</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>Unlike conventional statistical methods that focus on local properties or pairwise distances, TDA captures global topological features. The six advantages, in order of how often they decide the question of whether to use TDA at all:</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Multi-scale analysis.** TDA captures features across all scales simultaneously through the filtration mechanism. No single bandwidth or resolution parameter needs to be chosen.</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Noise robustness.** The **stability theorem** guarantees small perturbations of input data produce small changes in topological summaries. A proven mathematical guarantee — few data-analysis pipelines have one.</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Coordinate invariance.** Topological features depend on shape, not the coordinate system.</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Global structure.** Connectivity, loops, and voids are invisible to methods focusing on local neighbourhoods.</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Interpretability.** Topological features have clear geometric interpretations ("the data encloses one hole").</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Dimensionality agnosticism.** TDA works in any metric space.</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="fu">## The honest complementarity claim</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="fu">#### A warning about TDA hype</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>The strongest honest claim about TDA in a general ML pipeline is that it contributes **complementary** features — a different cut on the data, not a universally better one. On the $8 \times 8$ digit experiment in Lab 2, a 12-dimensional TDA vector reaches 33.5% accuracy alone (well above the 10% chance baseline) and contributes 16.2% of a combined model's feature importance. But adding TDA to a strong pixel baseline does **not** move accuracy up by a statistically significant margin on that dataset (McNemar $p = 0.80$).</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>Whether TDA helps depends on whether the data has geometric structure the baseline is leaving on the table. If it does — biomedical images, molecular conformations, time-delay embeddings of complex systems, Mapper summaries of high-dimensional cohorts — TDA delivers. If the signal is already captured by pointwise statistics, TDA will be marginal.</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>The course takes the complementarity framing seriously: every method is paired with an honest baseline, every empirical claim with a significance test.</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## A 60-second taste</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>Here is the whole pipeline in 20 lines of Python, on a noisy circle sampled in the plane. Click **Show the code** to see it; click **Expected output** to see what it prints.</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 20 lines of Python"</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 100 points on a noisy unit circle in R^2.</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, size<span class="op">=</span>(<span class="dv">100</span>, <span class="dv">2</span>))</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the Vietoris-Rips complex and compute persistent H_0 and H_1.</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.0</span>)</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>simplex_tree <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>diagram <span class="op">=</span> simplex_tree.persistence()</span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="co"># Report the most persistent 1-cycle.</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>h1_bars <span class="op">=</span> [(birth, death) <span class="cf">for</span> dim, (birth, death) <span class="kw">in</span> diagram</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>           <span class="cf">if</span> dim <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> death <span class="op">&lt;</span> <span class="bu">float</span>(<span class="st">"inf"</span>)]</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>h1_bars.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most persistent 1-cycle: born at </span><span class="sc">{</span>h1_bars[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, died at </span><span class="sc">{</span>h1_bars[<span class="dv">0</span>][<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Persistence (how loud the loop is): </span><span class="sc">{</span>h1_bars[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">-</span> h1_bars[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="in">Most persistent 1-cycle: born at 0.063, died at 1.879</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="in">Persistence (how loud the loop is): 1.816</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>The persistence diagram has many short 1-bars from noise (the sampling is not perfectly uniform) and **one dominant long bar at persistence $\approx 1.8$** — the loop the circle actually has. That one bar is the entire topological signal of the dataset. The scalar features a random forest would build from this cloud (mean, variance, moments) would never isolate that single structural fact.</span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>The three-line kernel — <span class="in">`RipsComplex`</span>, <span class="in">`create_simplex_tree`</span>, <span class="in">`persistence`</span> — is the whole TDA pipeline at the level of code. Everything else in this course is building up the theory of what those three lines are *doing*, the choices they hide (what distance? what scale? what dimension?), and how to feed the output to a downstream ML model so it actually helps.</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="fu">## Course roadmap</span></span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>Eight lectures build the pipeline end to end; three labs run it on your own data.</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> Lecture <span class="pp">|</span> After this lecture you can <span class="pp">|</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> *Why topology, for data?* (this page) <span class="pp">|</span> Articulate when a TDA pipeline is worth trying. <span class="pp">|</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> Simplicial complexes &amp; filtrations <span class="pp">|</span> Construct a Vietoris–Rips complex on a point cloud by hand. <span class="pp">|</span></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> Persistent homology &amp; diagrams <span class="pp">|</span> Compute $H_0$ and $H_1$ with GUDHI and read the barcode. <span class="pp">|</span></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> Barcodes &amp; the stability theorem <span class="pp">|</span> State and apply $d_B(\mathrm{Dgm}_f, \mathrm{Dgm}_g) \le \|f - g\|_\infty$. <span class="pp">|</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> Mathematical foundations <span class="pp">|</span> Prove the structure theorem; read a paper that cites it. <span class="pp">|</span></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> Topology of common shapes <span class="pp">|</span> Read a diagram and guess the shape; spot noise. <span class="pp">|</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> TDA for machine learning <span class="pp">|</span> Build a 12-D persistence-feature vector and feed it to a classifier. <span class="pp">|</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 8 <span class="pp">|</span> Mapper <span class="pp">|</span> Build a graph summary of a dataset and interpret its loops. <span class="pp">|</span></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> Lab <span class="pp">|</span> What you build <span class="pp">|</span></span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> GUDHI quick-start <span class="pp">|</span> A working GUDHI environment; one persistence diagram of a sampled torus. <span class="pp">|</span></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> Digits classification <span class="pp">|</span> TDA features on $8\times8$ sklearn digits; honest significance test vs a pixel baseline. <span class="pp">|</span></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> Persistence statistics pipeline <span class="pp">|</span> A reusable <span class="in">`PersistenceFeatures`</span> scikit-learn transformer. <span class="pp">|</span></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further reading</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>The canonical references, in increasing order of commitment:</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Short survey** — G. Carlsson, *Topology and data*, Bull. AMS 46 (2009), 255–308. 50 pages; gives you the intuition.</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Textbook** — H. Edelsbrunner &amp; J. Harer, *Computational Topology: An Introduction*, AMS, 2010. 240 pages; proofs included.</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applied textbook** — T. K. Dey &amp; Y. Wang, *Computational Topology for Data Analysis*, Cambridge, 2022. Current reference for the field.</span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**ML-facing survey** — F. Chazal &amp; B. Michel, *An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists*, Front. Artif. Intell. 4, 667963 (2021).</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 1.1 · Ring vs disk</span></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>Two classes of points in $\mathbb{R}^2$ are each sampled uniformly: one from the annulus $<span class="sc">\{</span>(x,y) : 1 \le x^2 + y^2 \le 1.5<span class="sc">\}</span>$, the other from the disk $<span class="sc">\{</span>(x,y) : x^2 + y^2 \le 1.5<span class="sc">\}</span>$. A linear classifier achieves close to chance accuracy on this task. Explain, without any computation, which single $H_k$-persistence feature separates the two classes perfectly, and why.</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 1.1</span></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>The annulus has one 1-dimensional hole; the disk has none. The persistence of the longest 1-bar is nonzero (and bounded away from zero by the width of the annulus) for the annulus class and essentially zero for the disk class. A single scalar — the maximum $H_1$-persistence — is a perfect separator. Linear classifiers cannot see the hole because "hole" is a global, scale-dependent property of the whole cloud, not a linear combination of coordinates.</span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 1.2 · When TDA will be marginal</span></span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a>Give one concrete dataset and one concrete prediction task on which TDA features will likely *not* move the accuracy needle, and explain why. (Hint: think about what the honest complementarity claim rules out.)</span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 1.2</span></span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a>Any dataset where the signal is already carried by the marginal distributions of individual features. For instance, **fraud detection on tabular transaction data** where the fraud signal is largely encoded in a small set of per-transaction features (amount, hour-of-day, country-code mismatch). TDA would see the geometry of the full feature cloud but gain nothing over a well-tuned gradient-boosted tree that already handles those marginals with interactions. The honest complementarity rule says TDA helps when the baseline leaves *geometry* on the table — if the baseline is already consuming everything the geometry would say, TDA is adding redundant features.</span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 1.3 · Reading a stability bound</span></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a>The stability theorem gives $d_B(\mathrm{Dgm}_f, \mathrm{Dgm}_g) \le \|f - g\|_\infty$. In words, what does this say about the *outputs* of a TDA pipeline, and what does it *not* say about the *inputs*? Why does the distinction matter for a practitioner building a TDA feature extractor as a scikit-learn transformer?</span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 1.3</span></span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>The theorem says: if two scalar functions $f, g$ on the same space differ by at most $\varepsilon$ in sup-norm, their persistence diagrams differ by at most $\varepsilon$ in bottleneck distance. **What it says** — small perturbations of the *function being filtered* produce small perturbations of the *diagram*. **What it does not say** — that small perturbations of the raw *input data* (adding a point, removing a point, reshuffling coordinates) produce small changes. That requires a different theorem (Chazal–de Silva–Oudot interleaving stability for point clouds).</span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>Practitioner stake: if your transformer re-samples points or adds heavy preprocessing, you cannot invoke sup-norm stability — you need the point-cloud version. And both versions assume the filtration itself is tame; if you let the max edge length flex with data, you lose both guarantees.</span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 1.4 · A Mapper intuition check</span></span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a>Mapper (covered in Lecture 8) replaces a point cloud by a *graph*: nodes are clusters of points at a given scale, edges connect clusters that overlap. Without reading ahead: sketch what the Mapper graph of a figure-eight point cloud (two circles joined at a point) would look like, and why it is *not* just two circles.</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 1.4</span></span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>Two loops sharing one vertex (or a short shared path, depending on the overlap parameter). The central crossing point of the figure-eight sits in *both* loops, so the cluster at that location has edges to both sides. The Mapper graph is therefore a *bouquet of two circles*, not two disjoint circles. This matches the first homology of a figure-eight: $H_1(S^1 \vee S^1) = \mathbb{Z}^2$, two independent loops meeting at a point.</span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 2 · Simplicial complexes and filtrations</span><span class="co">](02-simplicial-complexes.qmd)</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

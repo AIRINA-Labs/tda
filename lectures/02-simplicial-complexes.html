@@ -6,6 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="AIRINA Labs">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>2 · Simplicial complexes and filtrations – TDA — AIRINA Labs</title>
 <style>
@@ -116,6 +118,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -369,11 +374,27 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-persistent-homology.html">
- <span class="dropdown-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="dropdown-text">3 · Persistent homology</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../lectures/04-mapper.html">
- <span class="dropdown-text">4 · Mapper — a graph summary of a dataset</span></a>
+    <a class="dropdown-item" href="../lectures/04-barcodes-and-stability.html">
+ <span class="dropdown-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/05-mathematical-foundations.html">
+ <span class="dropdown-text">5 · Mathematical foundations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/06-reference-gallery.html">
+ <span class="dropdown-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/07-tda-for-ml.html">
+ <span class="dropdown-text">7 · TDA for machine learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/08-mapper.html">
+ <span class="dropdown-text">8 · Mapper — a graph summary of a dataset</span></a>
   </li>  
     </ul>
   </li>
@@ -385,6 +406,14 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../labs/01-gudhi-intro.html">
  <span class="dropdown-text">Lab 1 · GUDHI first contact</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/02-digits-classification.html">
+ <span class="dropdown-text">Lab 2 · TDA for digit classification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/03-persistence-statistics-pipeline.html">
+ <span class="dropdown-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </li>  
     </ul>
   </li>
@@ -468,13 +497,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-persistent-homology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="menu-text">3 · Persistent homology</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/04-mapper.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 · Mapper — a graph summary of a dataset</span></a>
+  <a href="../lectures/04-barcodes-and-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/05-mathematical-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Mathematical foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/06-reference-gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/07-tda-for-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · TDA for machine learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/08-mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Mapper — a graph summary of a dataset</span></a>
   </div>
 </li>
       </ul>
@@ -489,6 +542,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../labs/01-gudhi-intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Lab 1 · GUDHI first contact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/02-digits-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2 · TDA for digit classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/03-persistence-statistics-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </div>
 </li>
       </ul>
@@ -515,9 +580,18 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#simplices" id="toc-simplices" class="nav-link active" data-scroll-target="#simplices">Simplices</a></li>
-  <li><a href="#the-vietorisrips-complex" id="toc-the-vietorisrips-complex" class="nav-link" data-scroll-target="#the-vietorisrips-complex">The Vietoris–Rips complex</a></li>
-  <li><a href="#other-complexes" id="toc-other-complexes" class="nav-link" data-scroll-target="#other-complexes">Other complexes</a></li>
+  <li><a href="#the-topology-we-actually-need" id="toc-the-topology-we-actually-need" class="nav-link active" data-scroll-target="#the-topology-we-actually-need">The topology we actually need</a></li>
+  <li><a href="#simplices" id="toc-simplices" class="nav-link" data-scroll-target="#simplices">Simplices</a></li>
+  <li><a href="#simplicial-complexes" id="toc-simplicial-complexes" class="nav-link" data-scroll-target="#simplicial-complexes">Simplicial complexes</a></li>
+  <li><a href="#from-a-point-cloud-to-a-simplicial-complex" id="toc-from-a-point-cloud-to-a-simplicial-complex" class="nav-link" data-scroll-target="#from-a-point-cloud-to-a-simplicial-complex">From a point cloud to a simplicial complex</a></li>
+  <li><a href="#a-first-topological-invariant-the-euler-characteristic" id="toc-a-first-topological-invariant-the-euler-characteristic" class="nav-link" data-scroll-target="#a-first-topological-invariant-the-euler-characteristic">A first topological invariant: the Euler characteristic</a></li>
+  <li><a href="#filtrations-the-key-idea" id="toc-filtrations-the-key-idea" class="nav-link" data-scroll-target="#filtrations-the-key-idea">Filtrations — the key idea</a>
+  <ul class="collapse">
+  <li><a href="#the-growing-balls-intuition" id="toc-the-growing-balls-intuition" class="nav-link" data-scroll-target="#the-growing-balls-intuition">The growing-balls intuition</a></li>
+  <li><a href="#other-filtrations" id="toc-other-filtrations" class="nav-link" data-scroll-target="#other-filtrations">Other filtrations</a></li>
+  </ul></li>
+  <li><a href="#a-90-second-computational-glimpse" id="toc-a-90-second-computational-glimpse" class="nav-link" data-scroll-target="#a-90-second-computational-glimpse">A 90-second computational glimpse</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/02-simplicial-complexes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -528,15 +602,27 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/02-simplicial-complexes.html">2 · Simplicial complexes and filtrations</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">2 · Simplicial complexes and filtrations</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">From a point cloud to a combinatorial object you can reason about</p>
+<div class="quarto-title-block"><div><h1 class="title">2 · Simplicial complexes and filtrations</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">From a point cloud to a combinatorial object we can compute on</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>AIRINA Labs </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -546,49 +632,11 @@ window.Quarto = {
 </header>
 
 
-<section id="simplices" class="level2">
-<h2 class="anchored" data-anchor-id="simplices">Simplices</h2>
-<p>A <em><span class="math inline">k</span>-simplex</em> is the convex hull of <span class="math inline">k+1</span> affinely independent points in <span class="math inline">\mathbb{R}^d</span>. The small cases:</p>
-<ul>
-<li>0-simplex: a vertex.</li>
-<li>1-simplex: an edge.</li>
-<li>2-simplex: a filled triangle.</li>
-<li>3-simplex: a solid tetrahedron.</li>
-</ul>
-<p>A <strong>simplicial complex</strong> <span class="math inline">K</span> is a finite collection of simplices satisfying:</p>
-<ol type="1">
-<li>If <span class="math inline">\sigma \in K</span> and <span class="math inline">\tau</span> is a face of <span class="math inline">\sigma</span>, then <span class="math inline">\tau \in K</span> (closure under taking faces).</li>
-<li>The intersection of any two simplices in <span class="math inline">K</span> is either empty or a face of both.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Why this is the right data structure
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.</p>
-</div>
-</div>
-</section>
-<section id="the-vietorisrips-complex" class="level2">
-<h2 class="anchored" data-anchor-id="the-vietorisrips-complex">The Vietoris–Rips complex</h2>
-<p>Given a point cloud <span class="math inline">X = \{x_1, \ldots, x_n\} \subset \mathbb{R}^d</span> and a scale <span class="math inline">\varepsilon &gt; 0</span>, the <strong>Vietoris–Rips complex</strong> <span class="math inline">\text{VR}_\varepsilon(X)</span> has:</p>
-<ul>
-<li>One <span class="math inline">0</span>-simplex per point <span class="math inline">x_i</span>.</li>
-<li>One <span class="math inline">k</span>-simplex <span class="math inline">[x_{i_0}, \ldots, x_{i_k}]</span> for every subset of <span class="math inline">k+1</span> points whose pairwise distances are all <span class="math inline">\le \varepsilon</span>.</li>
-</ul>
-<p>As <span class="math inline">\varepsilon</span> grows from <span class="math inline">0</span> to <span class="math inline">\infty</span>, we get a nested sequence of complexes:</p>
-<p><span class="math display">
-\varnothing \subset \text{VR}_{\varepsilon_1}(X) \subset \text{VR}_{\varepsilon_2}(X) \subset \cdots
-</span></p>
-<p>This nested sequence is called a <strong>filtration</strong>. The persistent homology machinery tracks how topological features (components, loops, voids) appear and disappear along this filtration.</p>
-</section>
-<section id="other-complexes" class="level2">
-<h2 class="anchored" data-anchor-id="other-complexes">Other complexes</h2>
+<p>Lecture 1 promised a pipeline: raw data <span class="math inline">\to</span> <strong>combinatorial representation</strong> <span class="math inline">\to</span> persistence diagram <span class="math inline">\to</span> feature vector <span class="math inline">\to</span> ML. This lecture builds the first arrow. By the end you can take a point cloud in <span class="math inline">\mathbb{R}^d</span>, construct a Vietoris–Rips complex at a scale <span class="math inline">\varepsilon</span> of your choosing, grow <span class="math inline">\varepsilon</span> to obtain a filtration, and name the Euler characteristic of the result.</p>
+<section id="the-topology-we-actually-need" class="level2">
+<h2 class="anchored" data-anchor-id="the-topology-we-actually-need">The topology we actually need</h2>
+<p><strong>Topology</strong> is the branch of mathematics that studies properties of spaces preserved under continuous deformations — stretching, bending, twisting, but <em>not</em> tearing or gluing. The famous illustration: to a topologist, a coffee mug and a donut are the same because one deforms continuously into the other. A sphere is topologically different — no hole.</p>
+<p>The four topological properties that matter for data:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -597,30 +645,541 @@ window.Quarto = {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Name</th>
-<th>Idea</th>
-<th>When to prefer</th>
+<th>Invariant</th>
+<th>What it counts</th>
+<th>Notation</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Čech complex <span class="math inline">C_\varepsilon(X)</span></td>
-<td><span class="math inline">k</span>-simplex iff <span class="math inline">k+1</span> balls of radius <span class="math inline">\varepsilon/2</span> have common intersection</td>
-<td>Captures correct homotopy type (Nerve theorem) but expensive</td>
+<td><strong>Connected components</strong></td>
+<td>separate “pieces” of the space</td>
+<td><span class="math inline">\beta_0</span></td>
 </tr>
 <tr class="even">
-<td>Alpha complex</td>
-<td>Subcomplex of the Delaunay triangulation</td>
-<td>Same guarantees as Čech, much cheaper in <span class="math inline">\mathbb{R}^d</span>, <span class="math inline">d</span> small</td>
+<td><strong>Loops / tunnels</strong></td>
+<td>independent non-contractible 1-cycles</td>
+<td><span class="math inline">\beta_1</span></td>
 </tr>
 <tr class="odd">
-<td>Witness complex</td>
-<td>Built on a <em>landmark</em> subset of <span class="math inline">X</span></td>
-<td>Very large point clouds</td>
+<td><strong>Voids / cavities</strong></td>
+<td>enclosed hollow 2-cavities</td>
+<td><span class="math inline">\beta_2</span></td>
+</tr>
+<tr class="even">
+<td><strong>Higher <span class="math inline">k</span>-holes</strong></td>
+<td><span class="math inline">k</span>-cycles not bounding <span class="math inline">(k+1)</span>-chains</td>
+<td><span class="math inline">\beta_k</span></td>
 </tr>
 </tbody>
 </table>
-<p>Pragmatically for ML-scale datasets: <strong>Vietoris–Rips</strong> is the default; <strong>Alpha</strong> if you need stronger theoretical guarantees and <span class="math inline">d \le 3</span>.</p>
+<p>These numbers — <strong>Betti numbers</strong> — are topological invariants: they do not change under continuous deformations. TDA estimates them from finite, noisy data samples.</p>
+</section>
+<section id="simplices" class="level2">
+<h2 class="anchored" data-anchor-id="simplices">Simplices</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 2.1 · <span class="math inline">k</span>-simplex
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong><span class="math inline">k</span>-simplex</strong> <span class="math inline">\sigma</span> is the convex hull of <span class="math inline">k+1</span> affinely independent points <span class="math inline">\{v_0, v_1, \ldots, v_k\}</span> in <span class="math inline">\mathbb{R}^n</span>: <span class="math display">
+\sigma = \left\{ \sum_{i=0}^{k} \lambda_i v_i \;\middle|\; \lambda_i \geq 0,\; \sum_{i=0}^{k} \lambda_i = 1 \right\}.
+</span> The points <span class="math inline">v_0, \ldots, v_k</span> are the <strong>vertices</strong> of <span class="math inline">\sigma</span>; <span class="math inline">k</span> is the <strong>dimension</strong> of <span class="math inline">\sigma</span>.</p>
+</div>
+</div>
+<p>Progressive examples:</p>
+<ul>
+<li>A <strong>0-simplex</strong> is a single point (vertex). No boundary.</li>
+<li>A <strong>1-simplex</strong> is a line segment (edge). Boundary: two 0-simplices.</li>
+<li>A <strong>2-simplex</strong> is a filled triangle. Boundary: three 1-simplices.</li>
+<li>A <strong>3-simplex</strong> is a filled tetrahedron. Boundary: four 2-simplices.</li>
+</ul>
+<p>In general, a <span class="math inline">k</span>-simplex has <span class="math inline">\binom{k+1}{j+1}</span> faces of dimension <span class="math inline">j</span>. Each face of a simplex is itself a simplex (obtained by dropping one or more vertices).</p>
+<div class="cell" data-layout-align="default">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    S0["• &lt;br/&gt;&lt;b&gt;0-simplex&lt;/b&gt;&lt;br/&gt;vertex"] --&gt; S1["•—•&lt;br/&gt;&lt;b&gt;1-simplex&lt;/b&gt;&lt;br/&gt;edge"]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    S1 --&gt; S2["△&lt;br/&gt;&lt;b&gt;2-simplex&lt;/b&gt;&lt;br/&gt;triangle"]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    S2 --&gt; S3["⟨tet⟩&lt;br/&gt;&lt;b&gt;3-simplex&lt;/b&gt;&lt;br/&gt;tetrahedron"]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    style S0 fill:#F2EBD3,stroke:#1F2A18</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    style S1 fill:#F2EBD3,stroke:#1F2A18</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    style S2 fill:#F2EBD3,stroke:#1F2A18</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    style S3 fill:#F2EBD3,stroke:#1F2A18,color:#1F2A18</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-simplices" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-simplices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-simplices">flowchart LR
+    S0["• &lt;br/&gt;&lt;b&gt;0-simplex&lt;/b&gt;&lt;br/&gt;vertex"] --&gt; S1["•—•&lt;br/&gt;&lt;b&gt;1-simplex&lt;/b&gt;&lt;br/&gt;edge"]
+    S1 --&gt; S2["△&lt;br/&gt;&lt;b&gt;2-simplex&lt;/b&gt;&lt;br/&gt;triangle"]
+    S2 --&gt; S3["⟨tet⟩&lt;br/&gt;&lt;b&gt;3-simplex&lt;/b&gt;&lt;br/&gt;tetrahedron"]
+    style S0 fill:#F2EBD3,stroke:#1F2A18
+    style S1 fill:#F2EBD3,stroke:#1F2A18
+    style S2 fill:#F2EBD3,stroke:#1F2A18
+    style S3 fill:#F2EBD3,stroke:#1F2A18,color:#1F2A18
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simplices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Simplices of dimension 0 through 3.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why faces matter
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The face property below is not cosmetic — it is what makes <em>homology</em> a coherent algebraic object. The boundary map <span class="math inline">\partial_k</span> takes a <span class="math inline">k</span>-simplex to the signed sum of its <span class="math inline">(k{-}1)</span>-faces. If a simplex is in the complex but some of its faces are not, <span class="math inline">\partial_k</span> is ill-defined on that simplex and the whole homology computation falls apart.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="simplicial-complexes" class="level2">
+<h2 class="anchored" data-anchor-id="simplicial-complexes">Simplicial complexes</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 2.2 · simplicial complex
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>simplicial complex</strong> <span class="math inline">K</span> is a finite collection of simplices satisfying:</p>
+<ol type="1">
+<li><strong>Face property.</strong> If <span class="math inline">\sigma \in K</span>, then every face of <span class="math inline">\sigma</span> is also in <span class="math inline">K</span>.</li>
+<li><strong>Intersection property.</strong> The intersection of any two simplices in <span class="math inline">K</span> is either empty or a common face of both.</li>
+</ol>
+</div>
+</div>
+<p>These two properties ensure the simplices fit together into a coherent geometric object. Simplicial complexes serve as <strong>discrete approximations of continuous spaces</strong>, allowing computational methods to study topological properties.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example 2.1 · a triangle with a tail
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">
+K = \bigl\{\, \{a\}, \{b\}, \{c\}, \{d\},\; \{a,b\}, \{b,c\}, \{a,c\}, \{c,d\},\; \{a,b,c\} \,\bigr\}
+</span> This is a valid simplicial complex. The 2-simplex <span class="math inline">\{a,b,c\}</span> (filled triangle) is present and all its faces are present. Vertex <span class="math inline">\{d\}</span> is connected to <span class="math inline">\{c\}</span> via an edge, extending a tail from the triangle. Betti numbers: <span class="math inline">\beta_0 = 1</span> (one connected component), <span class="math inline">\beta_1 = 0</span> (no loops — the triangle is <em>filled</em>).</p>
+</div>
+</div>
+</section>
+<section id="from-a-point-cloud-to-a-simplicial-complex" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-point-cloud-to-a-simplicial-complex">From a point cloud to a simplicial complex</h2>
+<p>In practice, data comes as a <strong>point cloud</strong> — a finite set of points in some metric space (typically <span class="math inline">\mathbb{R}^n</span>). Three standard constructions turn a point cloud into a simplicial complex.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 2.3 · Vietoris–Rips complex
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Given a point cloud <span class="math inline">X</span> and a distance threshold <span class="math inline">\varepsilon &gt; 0</span>, the <strong>Vietoris–Rips complex</strong> <span class="math inline">VR(X, \varepsilon)</span> is the simplicial complex where:</p>
+<ul>
+<li>All points in <span class="math inline">X</span> are 0-simplices (vertices).</li>
+<li>A <span class="math inline">k</span>-simplex <span class="math inline">\{x_0, \ldots, x_k\}</span> is included iff <span class="math inline">d(x_i, x_j) \leq \varepsilon</span> for <em>all</em> pairs <span class="math inline">i, j</span>.</li>
+</ul>
+</div>
+</div>
+<p>Vietoris–Rips is the standard choice in TDA because it depends only on pairwise distances and is relatively efficient to compute. At <span class="math inline">\varepsilon = 0</span> each point is isolated; as <span class="math inline">\varepsilon</span> grows, edges form between nearby points, triangles fill in, and eventually the complex becomes one high-dimensional simplex.</p>
+<p><strong>Čech complex.</strong> The Čech complex <span class="math inline">\check{C}(X, \varepsilon)</span> includes a <span class="math inline">k</span>-simplex for every <span class="math inline">(k{+}1)</span> points whose <span class="math inline">\varepsilon/2</span>-balls have a common intersection. More geometrically faithful than Vietoris–Rips (it satisfies the <strong>Nerve Theorem</strong>, giving homotopy equivalence to the union of balls), but more expensive to compute. Always <span class="math inline">\check{C}(X, \varepsilon) \subseteq VR(X, \varepsilon)</span>.</p>
+<p><strong>Alpha complex.</strong> A subcomplex of the Delaunay triangulation; more refined geometric approximation, lower cost in low ambient dimension (<span class="math inline">d \leq 3</span>). The default in GUDHI.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Complex</th>
+<th>Depends on</th>
+<th>Cost</th>
+<th>Geometric fidelity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Vietoris–Rips</strong></td>
+<td>pairwise distances only</td>
+<td>moderate</td>
+<td>approximate</td>
+</tr>
+<tr class="even">
+<td><strong>Čech</strong></td>
+<td>ball intersections</td>
+<td>expensive</td>
+<td>exact (Nerve Theorem)</td>
+</tr>
+<tr class="odd">
+<td><strong>Alpha</strong></td>
+<td>Delaunay triangulation</td>
+<td>low in <span class="math inline">d \leq 3</span></td>
+<td>excellent in low <span class="math inline">d</span></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Choose consciously
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The choice of construction can change the topological features detected, particularly for small datasets or in high ambient dimension. Default to Vietoris–Rips in applied ML; move to alpha complex when <span class="math inline">d \leq 3</span> and geometric faithfulness matters; move to Čech only when you need the Nerve Theorem guarantee for an argument.</p>
+</div>
+</div>
+</section>
+<section id="a-first-topological-invariant-the-euler-characteristic" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-topological-invariant-the-euler-characteristic">A first topological invariant: the Euler characteristic</h2>
+<p>Before we move to filtrations, a single-number summary that is free to compute and surprisingly informative.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 2.4 · Euler characteristic
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a simplicial complex <span class="math inline">K</span> with <span class="math inline">f_k</span> simplices of dimension <span class="math inline">k</span>: <span class="math display">
+\chi(K) = \sum_{k=0}^{\dim(K)} (-1)^k f_k = f_0 - f_1 + f_2 - f_3 + \cdots
+</span> Equivalently, in Betti numbers: <span class="math display">
+\chi(K) = \sum_{k=0}^{\dim(K)} (-1)^k \beta_k = \beta_0 - \beta_1 + \beta_2 - \cdots
+</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example 2.2 · Euler characteristic of familiar shapes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Shape</th>
+<th>Counting simplices</th>
+<th>Via Betti numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>single vertex</td>
+<td><span class="math inline">\chi = 1</span></td>
+<td><span class="math inline">1 - 0 = 1</span></td>
+</tr>
+<tr class="even">
+<td>line segment</td>
+<td><span class="math inline">\chi = 2 - 1 = 1</span></td>
+<td><span class="math inline">1 - 0 = 1</span></td>
+</tr>
+<tr class="odd">
+<td>triangle boundary</td>
+<td><span class="math inline">\chi = 3 - 3 = 0</span></td>
+<td><span class="math inline">1 - 1 = 0</span></td>
+</tr>
+<tr class="even">
+<td>filled triangle</td>
+<td><span class="math inline">\chi = 3 - 3 + 1 = 1</span></td>
+<td><span class="math inline">1 - 0 = 1</span></td>
+</tr>
+<tr class="odd">
+<td>sphere <span class="math inline">S^2</span></td>
+<td><span class="math inline">\chi = 2</span> (any triangulation)</td>
+<td><span class="math inline">1 - 0 + 1 = 2</span></td>
+</tr>
+<tr class="even">
+<td>torus <span class="math inline">T^2</span></td>
+<td><span class="math inline">\chi = 0</span></td>
+<td><span class="math inline">1 - 2 + 1 = 0</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Euler characteristic is cheap (counting) and gives a useful sanity check. It is also coarse: two very different spaces can share the same <span class="math inline">\chi</span>. For finer discrimination we need persistent homology, which Lecture 3 builds.</p>
+</section>
+<section id="filtrations-the-key-idea" class="level2">
+<h2 class="anchored" data-anchor-id="filtrations-the-key-idea">Filtrations — the key idea</h2>
+<p>A single <span class="math inline">VR(X, \varepsilon)</span> for a single <span class="math inline">\varepsilon</span> is a snapshot. The multi-scale information lives in the <strong>sequence</strong> of snapshots as <span class="math inline">\varepsilon</span> grows.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 2.5 · filtration
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>filtration</strong> of a simplicial complex <span class="math inline">K</span> is a nested sequence <span class="math display">
+\varnothing = K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots \subseteq K_n = K
+</span> where each <span class="math inline">K_i</span> is a simplicial complex obtained from <span class="math inline">K_{i-1}</span> by adding one or more simplices.</p>
+</div>
+</div>
+<p>For a point cloud <span class="math inline">X</span>, the <strong>Vietoris–Rips filtration</strong> is the sequence obtained by increasing <span class="math inline">\varepsilon</span>: <span class="math display">
+VR(X, 0) \subseteq VR(X, \varepsilon_1) \subseteq VR(X, \varepsilon_2) \subseteq \cdots \subseteq VR(X, \varepsilon_n).
+</span></p>
+<section id="the-growing-balls-intuition" class="level3">
+<h3 class="anchored" data-anchor-id="the-growing-balls-intuition">The growing-balls intuition</h3>
+<p>Think of each data point as the centre of a ball whose radius grows from zero:</p>
+<ol type="1">
+<li><strong>Birth of components</strong> (<span class="math inline">\varepsilon = 0</span>). Each point is its own isolated connected component. There are <span class="math inline">n</span> components for <span class="math inline">n</span> points.</li>
+<li><strong>Merging components</strong> (small <span class="math inline">\varepsilon</span>). Balls grow; nearby points connect via edges; the number of connected components drops as clusters merge.</li>
+<li><strong>Formation of loops</strong> (medium <span class="math inline">\varepsilon</span>). Edges begin to enclose empty regions, forming 1-cycles. These are the loops.</li>
+<li><strong>Filling voids</strong> (large <span class="math inline">\varepsilon</span>). Higher simplices appear, destroying loops and forming/filling higher-dimensional cavities.</li>
+<li><strong>Collapse</strong> (very large <span class="math inline">\varepsilon</span>). Every pair of points is within <span class="math inline">\varepsilon</span>; the complex becomes one high-dimensional simplex with trivial topology.</li>
+</ol>
+<p>This whole process is a <em>motion picture</em> of the point cloud’s topology at every scale. Persistent homology (Lecture 3) will record <strong>when</strong> each feature is born and <strong>when</strong> it dies, as a persistence diagram.</p>
+</section>
+<section id="other-filtrations" class="level3">
+<h3 class="anchored" data-anchor-id="other-filtrations">Other filtrations</h3>
+<p>The Vietoris–Rips filtration is not the only option. Two other families come up in practice:</p>
+<ul>
+<li><strong>Sublevel-set filtration of a function.</strong> Given <span class="math inline">f : X \to \mathbb{R}</span>, define <span class="math inline">K_t = \{x : f(x) \le t\}</span>. As <span class="math inline">t</span> grows, more of the space is “flooded.” This is the natural choice when the data comes with a scalar function (grayscale image, loss landscape, function on a mesh).</li>
+<li><strong>Lower-star filtration on a mesh/graph.</strong> A combinatorial variant of sublevel-set on a triangulated space.</li>
+<li><strong>Weighted / density-based filtrations.</strong> Points with higher local density enter earlier.</li>
+</ul>
+<p>All three induce a sequence <span class="math inline">K_0 \subseteq K_1 \subseteq \cdots</span> that persistent homology processes identically. The theory does not depend on where the filtration came from, only that it exists.</p>
+</section>
+</section>
+<section id="a-90-second-computational-glimpse" class="level2">
+<h2 class="anchored" data-anchor-id="a-90-second-computational-glimpse">A 90-second computational glimpse</h2>
+<p>Here is Vietoris–Rips on a 30-point noisy circle, at two scales, using GUDHI.</p>
+<div id="849ae4e6" class="cell">
+<details class="code-fold">
+<summary>Show the 25 lines of Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 30 points on a noisy unit circle.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.03</span>, size<span class="op">=</span>(<span class="dv">30</span>, <span class="dv">2</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Build Vietoris-Rips up to max_edge_length = 2.5 (full diameter of the circle).</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.5</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>simplex_tree <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Count simplices at two scales by filtering the simplex tree by filtration value.</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_at(epsilon):</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]  <span class="co"># 0-, 1-, 2-simplices</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> simplex, fval <span class="kw">in</span> simplex_tree.get_filtration():</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> fval <span class="op">&lt;=</span> epsilon:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            counts[<span class="bu">len</span>(simplex) <span class="op">-</span> <span class="dv">1</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> counts</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> eps <span class="kw">in</span> (<span class="fl">0.3</span>, <span class="fl">1.0</span>):</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    f0, f1, f2 <span class="op">=</span> count_at(eps)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    chi <span class="op">=</span> f0 <span class="op">-</span> f1 <span class="op">+</span> f2</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"epsilon = </span><span class="sc">{</span>eps<span class="sc">:0.2f}</span><span class="ss">:  f0=</span><span class="sc">{</span>f0<span class="sc">}</span><span class="ss">  f1=</span><span class="sc">{</span>f1<span class="sc">}</span><span class="ss">  f2=</span><span class="sc">{</span>f2<span class="sc">}</span><span class="ss">  chi = </span><span class="sc">{</span>chi<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>epsilon = 0.30:  f0=30  f1=48   f2=4     chi = -14
+epsilon = 1.00:  f0=30  f1=331  f2=1420  chi = 1119</code></pre>
+<p>At <span class="math inline">\varepsilon = 0.30</span>, the complex has 30 isolated-ish vertices and a handful of short edges and triangles. The negative Euler characteristic tells you there are many 1-cycles (incipient loops) but very few 2-simplices to fill them. At <span class="math inline">\varepsilon = 1.00</span>, the complex is nearly the complete flag complex: 30 vertices, 331 edges, 1420 triangles, and <span class="math inline">\chi</span> positive and large. The <em>interesting</em> <span class="math inline">\varepsilon</span> is somewhere in between — small enough to still “see” the circle’s single 1-cycle, large enough to have formed it. Persistent homology (next lecture) finds that <span class="math inline">\varepsilon</span> automatically.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2">
+<h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 2.1 · hand-compute the face list
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Write out all faces of the 3-simplex <span class="math inline">\{a, b, c, d\}</span>. How many <span class="math inline">j</span>-faces are there for each <span class="math inline">j \in \{0, 1, 2, 3\}</span>? Verify the count against <span class="math inline">\binom{4}{j+1}</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 2.1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Faces of <span class="math inline">\{a,b,c,d\}</span>, grouped by dimension:</p>
+<ul>
+<li><span class="math inline">j=0</span>: <span class="math inline">\{a\}, \{b\}, \{c\}, \{d\}</span> — four 0-faces. <span class="math inline">\binom{4}{1} = 4</span>. ✓</li>
+<li><span class="math inline">j=1</span>: <span class="math inline">\{a,b\}, \{a,c\}, \{a,d\}, \{b,c\}, \{b,d\}, \{c,d\}</span> — six 1-faces. <span class="math inline">\binom{4}{2} = 6</span>. ✓</li>
+<li><span class="math inline">j=2</span>: <span class="math inline">\{a,b,c\}, \{a,b,d\}, \{a,c,d\}, \{b,c,d\}</span> — four 2-faces. <span class="math inline">\binom{4}{3} = 4</span>. ✓</li>
+<li><span class="math inline">j=3</span>: <span class="math inline">\{a,b,c,d\}</span> itself — one 3-face. <span class="math inline">\binom{4}{4} = 1</span>. ✓</li>
+</ul>
+<p>Total simplices (including the top one): <span class="math inline">4 + 6 + 4 + 1 = 15 = 2^4 - 1</span> — one for every non-empty subset.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 2.2 · spot the invalid “complex”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Which of the following collections fail to be simplicial complexes, and why?</p>
+<ol type="a">
+<li><span class="math inline">\{\{a\}, \{a,b\}\}</span></li>
+<li><span class="math inline">\{\{a\}, \{b\}, \{c\}, \{a,b\}, \{a,b,c\}\}</span></li>
+<li><span class="math inline">\{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}</span></li>
+<li><span class="math inline">\{\{a\}, \{b\}, \{c\}, \{d\}, \{a,b,c\}, \{a,b,d\}\}</span></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 2.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><strong>Invalid.</strong> The edge <span class="math inline">\{a,b\}</span> is present but <span class="math inline">\{b\}</span> is not — fails the face property.</li>
+<li><strong>Invalid.</strong> <span class="math inline">\{a,b,c\}</span> is present but <span class="math inline">\{b,c\}</span> and <span class="math inline">\{a,c\}</span> are not — fails the face property.</li>
+<li><strong>Valid.</strong> All faces of the 2-simplex <span class="math inline">\{a,b,c\}</span> are present.</li>
+<li><strong>Invalid.</strong> Both 2-simplices <span class="math inline">\{a,b,c\}</span> and <span class="math inline">\{a,b,d\}</span> are present but their face <span class="math inline">\{a,b\}</span> is not — fails the face property.</li>
+</ol>
+<p>Rule of thumb: if a <span class="math inline">k</span>-simplex is in your complex, every subset of its vertex set must also be in the complex.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 2.3 · Vietoris–Rips by hand
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Four points in <span class="math inline">\mathbb{R}^2</span>: <span class="math inline">p_1 = (0,0)</span>, <span class="math inline">p_2 = (1,0)</span>, <span class="math inline">p_3 = (0,1)</span>, <span class="math inline">p_4 = (3,3)</span>. Describe the Vietoris–Rips complex <span class="math inline">VR(X, \varepsilon)</span> at <span class="math inline">\varepsilon = 0.5</span>, <span class="math inline">\varepsilon = 1.0</span>, <span class="math inline">\varepsilon = 1.5</span>, and <span class="math inline">\varepsilon = 5</span>. For each, state <span class="math inline">\beta_0</span> and <span class="math inline">\beta_1</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 2.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pairwise distances: <span class="math inline">d(p_1,p_2) = 1</span>, <span class="math inline">d(p_1,p_3) = 1</span>, <span class="math inline">d(p_2,p_3) = \sqrt{2} \approx 1.414</span>, <span class="math inline">d(p_1,p_4) \approx 4.243</span>, <span class="math inline">d(p_2,p_4) \approx 3.606</span>, <span class="math inline">d(p_3,p_4) \approx 3.606</span>.</p>
+<ul>
+<li><span class="math inline">\varepsilon = 0.5</span>: only the 4 vertices, no edges. <span class="math inline">\beta_0 = 4</span>, <span class="math inline">\beta_1 = 0</span>.</li>
+<li><span class="math inline">\varepsilon = 1.0</span>: edges <span class="math inline">\{p_1,p_2\}</span> and <span class="math inline">\{p_1,p_3\}</span> appear (distance exactly <span class="math inline">1</span>). <span class="math inline">\beta_0 = 2</span> (the <span class="math inline">\{p_1,p_2,p_3\}</span> component plus <span class="math inline">p_4</span>), <span class="math inline">\beta_1 = 0</span>.</li>
+<li><span class="math inline">\varepsilon = 1.5</span>: edge <span class="math inline">\{p_2,p_3\}</span> added (distance <span class="math inline">\approx 1.414</span>). All three pairwise distances among <span class="math inline">p_1,p_2,p_3</span> are <span class="math inline">\le 1.5</span>, so the 2-simplex <span class="math inline">\{p_1,p_2,p_3\}</span> is also included. <span class="math inline">p_4</span> still isolated. <span class="math inline">\beta_0 = 2</span>, <span class="math inline">\beta_1 = 0</span> (the triangle is filled, so no loop).</li>
+<li><span class="math inline">\varepsilon = 5</span>: all pairwise distances <span class="math inline">&lt; 5</span>. All 2-simplices and the one 3-simplex <span class="math inline">\{p_1,p_2,p_3,p_4\}</span> are included. <span class="math inline">\beta_0 = 1</span>, <span class="math inline">\beta_1 = 0</span>.</li>
+</ul>
+<p>Note: at <span class="math inline">\varepsilon = 1.5</span> the triangle is filled <em>because</em> Vietoris–Rips includes a <span class="math inline">k</span>-simplex whenever all pairwise distances are <span class="math inline">\le \varepsilon</span>. If we had used Čech at the same <span class="math inline">\varepsilon</span> the triangle might not be filled.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 2.4 · Euler characteristic of a triangulation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A triangulation of a torus has <span class="math inline">f_0 = 7</span> vertices, <span class="math inline">f_1 = 21</span> edges, and <span class="math inline">f_2 = 14</span> triangles. Compute <span class="math inline">\chi</span> and verify it matches the Betti-number formula for the torus.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 2.4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\chi = f_0 - f_1 + f_2 = 7 - 21 + 14 = 0</span>.</p>
+<p>For the torus <span class="math inline">T^2</span>: <span class="math inline">\beta_0 = 1</span> (connected), <span class="math inline">\beta_1 = 2</span> (two independent loops — the meridian and the longitude), <span class="math inline">\beta_2 = 1</span> (one enclosed 2-dimensional void).</p>
+<p><span class="math inline">\chi = \beta_0 - \beta_1 + \beta_2 = 1 - 2 + 1 = 0</span>. ✓</p>
+<p>This is the smallest known triangulation of the torus (the Möbius–Kantor triangulation). The matching <span class="math inline">\chi</span> is a consistency check: if you had botched the triangulation, the Euler characteristic would betray you.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="next" class="level2">
 <h2 class="anchored" data-anchor-id="next">Next</h2>
@@ -1214,63 +1773,321 @@ window.Quarto = {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lectures/03-persistent-homology.html" class="pagination-link" aria-label="3 · Persistent homology and persistence diagrams">
-        <span class="nav-page-text">3 · Persistent homology and persistence diagrams</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/03-persistent-homology.html" class="pagination-link" aria-label="3 · Persistent homology">
+        <span class="nav-page-text">3 · Persistent homology</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "2 · Simplicial complexes and filtrations"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "From a point cloud to a combinatorial object you can reason about"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simplices</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>A *$k$-simplex* is the convex hull of $k+1$ affinely independent points in $\mathbb{R}^d$. The small cases:</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>0-simplex: a vertex.</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1-simplex: an edge.</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>2-simplex: a filled triangle.</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3-simplex: a solid tetrahedron.</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>A **simplicial complex** $K$ is a finite collection of simplices satisfying:</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>If $\sigma \in K$ and $\tau$ is a face of $\sigma$, then $\tau \in K$ (closure under taking faces).</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The intersection of any two simplices in $K$ is either empty or a face of both.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why this is the right data structure</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>A simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Vietoris–Rips complex</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>Given a point cloud $X = <span class="sc">\{</span>x_1, \ldots, x_n<span class="sc">\}</span> \subset \mathbb{R}^d$ and a scale $\varepsilon &gt; 0$, the **Vietoris–Rips complex** $\text{VR}_\varepsilon(X)$ has:</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>One $0$-simplex per point $x_i$.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>One $k$-simplex $<span class="co">[</span><span class="ot">x_{i_0}, \ldots, x_{i_k}</span><span class="co">]</span>$ for every subset of $k+1$ points whose pairwise distances are all $\le \varepsilon$.</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>As $\varepsilon$ grows from $0$ to $\infty$, we get a nested sequence of complexes:</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>\varnothing \subset \text{VR}_{\varepsilon_1}(X) \subset \text{VR}_{\varepsilon_2}(X) \subset \cdots</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>This nested sequence is called a **filtration**. The persistent homology machinery tracks how topological features (components, loops, voids) appear and disappear along this filtration.</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Other complexes</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Name <span class="pp">|</span> Idea <span class="pp">|</span> When to prefer <span class="pp">|</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Čech complex $C_\varepsilon(X)$ <span class="pp">|</span> $k$-simplex iff $k+1$ balls of radius $\varepsilon/2$ have common intersection <span class="pp">|</span> Captures correct homotopy type (Nerve theorem) but expensive <span class="pp">|</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Alpha complex <span class="pp">|</span> Subcomplex of the Delaunay triangulation <span class="pp">|</span> Same guarantees as Čech, much cheaper in $\mathbb{R}^d$, $d$ small <span class="pp">|</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Witness complex <span class="pp">|</span> Built on a *landmark* subset of $X$ <span class="pp">|</span> Very large point clouds <span class="pp">|</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>Pragmatically for ML-scale datasets: **Vietoris–Rips** is the default; **Alpha** if you need stronger theoretical guarantees and $d \le 3$.</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 3 · Persistent homology and persistence diagrams</span><span class="co">](03-persistent-homology.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "2 · Simplicial complexes and filtrations"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "From a point cloud to a combinatorial object we can compute on"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>Lecture 1 promised a pipeline: raw data $\to$ **combinatorial representation** $\to$ persistence diagram $\to$ feature vector $\to$ ML. This lecture builds the first arrow. By the end you can take a point cloud in $\mathbb{R}^d$, construct a Vietoris–Rips complex at a scale $\varepsilon$ of your choosing, grow $\varepsilon$ to obtain a filtration, and name the Euler characteristic of the result.</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## The topology we actually need</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>**Topology** is the branch of mathematics that studies properties of spaces preserved under continuous deformations — stretching, bending, twisting, but *not* tearing or gluing. The famous illustration: to a topologist, a coffee mug and a donut are the same because one deforms continuously into the other. A sphere is topologically different — no hole.</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>The four topological properties that matter for data:</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Invariant <span class="pp">|</span> What it counts <span class="pp">|</span> Notation <span class="pp">|</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Connected components** <span class="pp">|</span> separate "pieces" of the space <span class="pp">|</span> $\beta_0$ <span class="pp">|</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Loops / tunnels** <span class="pp">|</span> independent non-contractible 1-cycles <span class="pp">|</span> $\beta_1$ <span class="pp">|</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Voids / cavities** <span class="pp">|</span> enclosed hollow 2-cavities <span class="pp">|</span> $\beta_2$ <span class="pp">|</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Higher $k$-holes** <span class="pp">|</span> $k$-cycles not bounding $(k+1)$-chains <span class="pp">|</span> $\beta_k$ <span class="pp">|</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>These numbers — **Betti numbers** — are topological invariants: they do not change under continuous deformations. TDA estimates them from finite, noisy data samples.</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simplices</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 2.1 · $k$-simplex</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>A **$k$-simplex** $\sigma$ is the convex hull of $k+1$ affinely independent points $<span class="sc">\{</span>v_0, v_1, \ldots, v_k<span class="sc">\}</span>$ in $\mathbb{R}^n$:</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>\sigma = \left<span class="sc">\{</span> \sum_{i=0}^{k} \lambda_i v_i \;\middle|\; \lambda_i \geq 0,\; \sum_{i=0}^{k} \lambda_i = 1 \right<span class="sc">\}</span>.</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>The points $v_0, \ldots, v_k$ are the **vertices** of $\sigma$; $k$ is the **dimension** of $\sigma$.</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>Progressive examples:</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A **0-simplex** is a single point (vertex). No boundary.</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A **1-simplex** is a line segment (edge). Boundary: two 0-simplices.</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A **2-simplex** is a filled triangle. Boundary: three 1-simplices.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A **3-simplex** is a filled tetrahedron. Boundary: four 2-simplices.</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>In general, a $k$-simplex has $\binom{k+1}{j+1}$ faces of dimension $j$. Each face of a simplex is itself a simplex (obtained by dropping one or more vertices).</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">Simplices of dimension 0 through 3.</span><span class="ot">"</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>%%| label: fig-simplices</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>    S0[<span class="ot">"</span><span class="st">• &lt;br/&gt;&lt;b&gt;0-simplex&lt;/b&gt;&lt;br/&gt;vertex</span><span class="ot">"</span>] --&gt; S1[<span class="ot">"</span><span class="st">•—•&lt;br/&gt;&lt;b&gt;1-simplex&lt;/b&gt;&lt;br/&gt;edge</span><span class="ot">"</span>]</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    S1 --&gt; S2[<span class="ot">"</span><span class="st">△&lt;br/&gt;&lt;b&gt;2-simplex&lt;/b&gt;&lt;br/&gt;triangle</span><span class="ot">"</span>]</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    S2 --&gt; S3[<span class="ot">"</span><span class="st">⟨tet⟩&lt;br/&gt;&lt;b&gt;3-simplex&lt;/b&gt;&lt;br/&gt;tetrahedron</span><span class="ot">"</span>]</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>    style S0 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>    style S1 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>    style S2 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>    style S3 fill:<span class="co">#F2EBD3,stroke:#1F2A18,color:#1F2A18</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Why faces matter</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>The face property below is not cosmetic — it is what makes *homology* a coherent algebraic object. The boundary map $\partial_k$ takes a $k$-simplex to the signed sum of its $(k{-}1)$-faces. If a simplex is in the complex but some of its faces are not, $\partial_k$ is ill-defined on that simplex and the whole homology computation falls apart.</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simplicial complexes</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 2.2 · simplicial complex</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>A **simplicial complex** $K$ is a finite collection of simplices satisfying:</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Face property.** If $\sigma \in K$, then every face of $\sigma$ is also in $K$.</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Intersection property.** The intersection of any two simplices in $K$ is either empty or a common face of both.</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>These two properties ensure the simplices fit together into a coherent geometric object. Simplicial complexes serve as **discrete approximations of continuous spaces**, allowing computational methods to study topological properties.</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Example 2.1 · a triangle with a tail</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>K = \bigl<span class="sc">\{</span>\, <span class="sc">\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>d<span class="sc">\}</span>,\; <span class="sc">\{</span>a,b<span class="sc">\}</span>, <span class="sc">\{</span>b,c<span class="sc">\}</span>, <span class="sc">\{</span>a,c<span class="sc">\}</span>, <span class="sc">\{</span>c,d<span class="sc">\}</span>,\; <span class="sc">\{</span>a,b,c<span class="sc">\}</span> \,\bigr<span class="sc">\}</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>This is a valid simplicial complex. The 2-simplex $<span class="sc">\{</span>a,b,c<span class="sc">\}</span>$ (filled triangle) is present and all its faces are present. Vertex $<span class="sc">\{</span>d<span class="sc">\}</span>$ is connected to $<span class="sc">\{</span>c<span class="sc">\}</span>$ via an edge, extending a tail from the triangle. Betti numbers: $\beta_0 = 1$ (one connected component), $\beta_1 = 0$ (no loops — the triangle is *filled*).</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu">## From a point cloud to a simplicial complex</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>In practice, data comes as a **point cloud** — a finite set of points in some metric space (typically $\mathbb{R}^n$). Three standard constructions turn a point cloud into a simplicial complex.</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 2.3 · Vietoris–Rips complex</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>Given a point cloud $X$ and a distance threshold $\varepsilon &gt; 0$, the **Vietoris–Rips complex** $VR(X, \varepsilon)$ is the simplicial complex where:</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All points in $X$ are 0-simplices (vertices).</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A $k$-simplex $<span class="sc">\{</span>x_0, \ldots, x_k<span class="sc">\}</span>$ is included iff $d(x_i, x_j) \leq \varepsilon$ for *all* pairs $i, j$.</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>Vietoris–Rips is the standard choice in TDA because it depends only on pairwise distances and is relatively efficient to compute. At $\varepsilon = 0$ each point is isolated; as $\varepsilon$ grows, edges form between nearby points, triangles fill in, and eventually the complex becomes one high-dimensional simplex.</span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>**Čech complex.** The Čech complex $\check{C}(X, \varepsilon)$ includes a $k$-simplex for every $(k{+}1)$ points whose $\varepsilon/2$-balls have a common intersection. More geometrically faithful than Vietoris–Rips (it satisfies the **Nerve Theorem**, giving homotopy equivalence to the union of balls), but more expensive to compute. Always $\check{C}(X, \varepsilon) \subseteq VR(X, \varepsilon)$.</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>**Alpha complex.** A subcomplex of the Delaunay triangulation; more refined geometric approximation, lower cost in low ambient dimension ($d \leq 3$). The default in GUDHI.</span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Complex <span class="pp">|</span> Depends on <span class="pp">|</span> Cost <span class="pp">|</span> Geometric fidelity <span class="pp">|</span></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Vietoris–Rips** <span class="pp">|</span> pairwise distances only <span class="pp">|</span> moderate <span class="pp">|</span> approximate <span class="pp">|</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Čech** <span class="pp">|</span> ball intersections <span class="pp">|</span> expensive <span class="pp">|</span> exact (Nerve Theorem) <span class="pp">|</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Alpha** <span class="pp">|</span> Delaunay triangulation <span class="pp">|</span> low in $d \leq 3$ <span class="pp">|</span> excellent in low $d$ <span class="pp">|</span></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Choose consciously</span></span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>The choice of construction can change the topological features detected, particularly for small datasets or in high ambient dimension. Default to Vietoris–Rips in applied ML; move to alpha complex when $d \leq 3$ and geometric faithfulness matters; move to Čech only when you need the Nerve Theorem guarantee for an argument.</span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## A first topological invariant: the Euler characteristic</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>Before we move to filtrations, a single-number summary that is free to compute and surprisingly informative.</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 2.4 · Euler characteristic</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>For a simplicial complex $K$ with $f_k$ simplices of dimension $k$:</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>\chi(K) = \sum_{k=0}^{\dim(K)} (-1)^k f_k = f_0 - f_1 + f_2 - f_3 + \cdots</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>Equivalently, in Betti numbers:</span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>\chi(K) = \sum_{k=0}^{\dim(K)} (-1)^k \beta_k = \beta_0 - \beta_1 + \beta_2 - \cdots</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Example 2.2 · Euler characteristic of familiar shapes</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Shape <span class="pp">|</span> Counting simplices <span class="pp">|</span> Via Betti numbers <span class="pp">|</span></span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> single vertex <span class="pp">|</span> $\chi = 1$ <span class="pp">|</span> $1 - 0 = 1$ <span class="pp">|</span></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> line segment <span class="pp">|</span> $\chi = 2 - 1 = 1$ <span class="pp">|</span> $1 - 0 = 1$ <span class="pp">|</span></span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> triangle boundary <span class="pp">|</span> $\chi = 3 - 3 = 0$ <span class="pp">|</span> $1 - 1 = 0$ <span class="pp">|</span></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> filled triangle <span class="pp">|</span> $\chi = 3 - 3 + 1 = 1$ <span class="pp">|</span> $1 - 0 = 1$ <span class="pp">|</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> sphere $S^2$ <span class="pp">|</span> $\chi = 2$ (any triangulation) <span class="pp">|</span> $1 - 0 + 1 = 2$ <span class="pp">|</span></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> torus $T^2$ <span class="pp">|</span> $\chi = 0$ <span class="pp">|</span> $1 - 2 + 1 = 0$ <span class="pp">|</span></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>Euler characteristic is cheap (counting) and gives a useful sanity check. It is also coarse: two very different spaces can share the same $\chi$. For finer discrimination we need persistent homology, which Lecture 3 builds.</span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a><span class="fu">## Filtrations — the key idea</span></span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a>A single $VR(X, \varepsilon)$ for a single $\varepsilon$ is a snapshot. The multi-scale information lives in the **sequence** of snapshots as $\varepsilon$ grows.</span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 2.5 · filtration</span></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a>A **filtration** of a simplicial complex $K$ is a nested sequence</span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>\varnothing = K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots \subseteq K_n = K</span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a>where each $K_i$ is a simplicial complex obtained from $K_{i-1}$ by adding one or more simplices.</span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a>For a point cloud $X$, the **Vietoris–Rips filtration** is the sequence obtained by increasing $\varepsilon$:</span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>VR(X, 0) \subseteq VR(X, \varepsilon_1) \subseteq VR(X, \varepsilon_2) \subseteq \cdots \subseteq VR(X, \varepsilon_n).</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="fu">### The growing-balls intuition</span></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>Think of each data point as the centre of a ball whose radius grows from zero:</span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Birth of components** ($\varepsilon = 0$). Each point is its own isolated connected component. There are $n$ components for $n$ points.</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Merging components** (small $\varepsilon$). Balls grow; nearby points connect via edges; the number of connected components drops as clusters merge.</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Formation of loops** (medium $\varepsilon$). Edges begin to enclose empty regions, forming 1-cycles. These are the loops.</span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Filling voids** (large $\varepsilon$). Higher simplices appear, destroying loops and forming/filling higher-dimensional cavities.</span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Collapse** (very large $\varepsilon$). Every pair of points is within $\varepsilon$; the complex becomes one high-dimensional simplex with trivial topology.</span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a>This whole process is a *motion picture* of the point cloud's topology at every scale. Persistent homology (Lecture 3) will record **when** each feature is born and **when** it dies, as a persistence diagram.</span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="fu">### Other filtrations</span></span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>The Vietoris–Rips filtration is not the only option. Two other families come up in practice:</span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sublevel-set filtration of a function.** Given $f : X \to \mathbb{R}$, define $K_t = <span class="sc">\{</span>x : f(x) \le t<span class="sc">\}</span>$. As $t$ grows, more of the space is "flooded." This is the natural choice when the data comes with a scalar function (grayscale image, loss landscape, function on a mesh).</span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lower-star filtration on a mesh/graph.** A combinatorial variant of sublevel-set on a triangulated space.</span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Weighted / density-based filtrations.** Points with higher local density enter earlier.</span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a>All three induce a sequence $K_0 \subseteq K_1 \subseteq \cdots$ that persistent homology processes identically. The theory does not depend on where the filtration came from, only that it exists.</span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a><span class="fu">## A 90-second computational glimpse</span></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a>Here is Vietoris–Rips on a 30-point noisy circle, at two scales, using GUDHI.</span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 25 lines of Python"</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 30 points on a noisy unit circle.</span></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.03</span>, size<span class="op">=</span>(<span class="dv">30</span>, <span class="dv">2</span>))</span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a><span class="co"># Build Vietoris-Rips up to max_edge_length = 2.5 (full diameter of the circle).</span></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.5</span>)</span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a>simplex_tree <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a><span class="co"># Count simplices at two scales by filtering the simplex tree by filtration value.</span></span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_at(epsilon):</span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]  <span class="co"># 0-, 1-, 2-simplices</span></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> simplex, fval <span class="kw">in</span> simplex_tree.get_filtration():</span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> fval <span class="op">&lt;=</span> epsilon:</span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a>            counts[<span class="bu">len</span>(simplex) <span class="op">-</span> <span class="dv">1</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> counts</span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> eps <span class="kw">in</span> (<span class="fl">0.3</span>, <span class="fl">1.0</span>):</span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>    f0, f1, f2 <span class="op">=</span> count_at(eps)</span>
+<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a>    chi <span class="op">=</span> f0 <span class="op">-</span> f1 <span class="op">+</span> f2</span>
+<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"epsilon = </span><span class="sc">{</span>eps<span class="sc">:0.2f}</span><span class="ss">:  f0=</span><span class="sc">{</span>f0<span class="sc">}</span><span class="ss">  f1=</span><span class="sc">{</span>f1<span class="sc">}</span><span class="ss">  f2=</span><span class="sc">{</span>f2<span class="sc">}</span><span class="ss">  chi = </span><span class="sc">{</span>chi<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output</span></span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a><span class="in">epsilon = 0.30:  f0=30  f1=48   f2=4     chi = -14</span></span>
+<span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a><span class="in">epsilon = 1.00:  f0=30  f1=331  f2=1420  chi = 1119</span></span>
+<span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a>At $\varepsilon = 0.30$, the complex has 30 isolated-ish vertices and a handful of short edges and triangles. The negative Euler characteristic tells you there are many 1-cycles (incipient loops) but very few 2-simplices to fill them. At $\varepsilon = 1.00$, the complex is nearly the complete flag complex: 30 vertices, 331 edges, 1420 triangles, and $\chi$ positive and large. The *interesting* $\varepsilon$ is somewhere in between — small enough to still "see" the circle's single 1-cycle, large enough to have formed it. Persistent homology (next lecture) finds that $\varepsilon$ automatically.</span>
+<span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-237"><a href="#cb4-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb4-239"><a href="#cb4-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-241"><a href="#cb4-241" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 2.1 · hand-compute the face list</span></span>
+<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a>Write out all faces of the 3-simplex $<span class="sc">\{</span>a, b, c, d<span class="sc">\}</span>$. How many $j$-faces are there for each $j \in <span class="sc">\{</span>0, 1, 2, 3<span class="sc">\}</span>$? Verify the count against $\binom{4}{j+1}$.</span>
+<span id="cb4-243"><a href="#cb4-243" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 2.1</span></span>
+<span id="cb4-247"><a href="#cb4-247" aria-hidden="true" tabindex="-1"></a>Faces of $<span class="sc">\{</span>a,b,c,d<span class="sc">\}</span>$, grouped by dimension:</span>
+<span id="cb4-248"><a href="#cb4-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-249"><a href="#cb4-249" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$j=0$: $<span class="sc">\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>d<span class="sc">\}</span>$ — four 0-faces. $\binom{4}{1} = 4$. ✓</span>
+<span id="cb4-250"><a href="#cb4-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$j=1$: $<span class="sc">\{</span>a,b<span class="sc">\}</span>, <span class="sc">\{</span>a,c<span class="sc">\}</span>, <span class="sc">\{</span>a,d<span class="sc">\}</span>, <span class="sc">\{</span>b,c<span class="sc">\}</span>, <span class="sc">\{</span>b,d<span class="sc">\}</span>, <span class="sc">\{</span>c,d<span class="sc">\}</span>$ — six 1-faces. $\binom{4}{2} = 6$. ✓</span>
+<span id="cb4-251"><a href="#cb4-251" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$j=2$: $<span class="sc">\{</span>a,b,c<span class="sc">\}</span>, <span class="sc">\{</span>a,b,d<span class="sc">\}</span>, <span class="sc">\{</span>a,c,d<span class="sc">\}</span>, <span class="sc">\{</span>b,c,d<span class="sc">\}</span>$ — four 2-faces. $\binom{4}{3} = 4$. ✓</span>
+<span id="cb4-252"><a href="#cb4-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$j=3$: $<span class="sc">\{</span>a,b,c,d<span class="sc">\}</span>$ itself — one 3-face. $\binom{4}{4} = 1$. ✓</span>
+<span id="cb4-253"><a href="#cb4-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-254"><a href="#cb4-254" aria-hidden="true" tabindex="-1"></a>Total simplices (including the top one): $4 + 6 + 4 + 1 = 15 = 2^4 - 1$ — one for every non-empty subset.</span>
+<span id="cb4-255"><a href="#cb4-255" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-256"><a href="#cb4-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-257"><a href="#cb4-257" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-258"><a href="#cb4-258" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 2.2 · spot the invalid "complex"</span></span>
+<span id="cb4-259"><a href="#cb4-259" aria-hidden="true" tabindex="-1"></a>Which of the following collections fail to be simplicial complexes, and why?</span>
+<span id="cb4-260"><a href="#cb4-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-261"><a href="#cb4-261" aria-hidden="true" tabindex="-1"></a>(a) $<span class="sc">\{\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>a,b<span class="sc">\}\}</span>$</span>
+<span id="cb4-262"><a href="#cb4-262" aria-hidden="true" tabindex="-1"></a>(b) $<span class="sc">\{\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>a,b<span class="sc">\}</span>, <span class="sc">\{</span>a,b,c<span class="sc">\}\}</span>$</span>
+<span id="cb4-263"><a href="#cb4-263" aria-hidden="true" tabindex="-1"></a>(c) $<span class="sc">\{\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>a,b<span class="sc">\}</span>, <span class="sc">\{</span>b,c<span class="sc">\}</span>, <span class="sc">\{</span>a,c<span class="sc">\}</span>, <span class="sc">\{</span>a,b,c<span class="sc">\}\}</span>$</span>
+<span id="cb4-264"><a href="#cb4-264" aria-hidden="true" tabindex="-1"></a>(d) $<span class="sc">\{\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>d<span class="sc">\}</span>, <span class="sc">\{</span>a,b,c<span class="sc">\}</span>, <span class="sc">\{</span>a,b,d<span class="sc">\}\}</span>$</span>
+<span id="cb4-265"><a href="#cb4-265" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-266"><a href="#cb4-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-267"><a href="#cb4-267" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-268"><a href="#cb4-268" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 2.2</span></span>
+<span id="cb4-269"><a href="#cb4-269" aria-hidden="true" tabindex="-1"></a>(a) **Invalid.** The edge $<span class="sc">\{</span>a,b<span class="sc">\}</span>$ is present but $<span class="sc">\{</span>b<span class="sc">\}</span>$ is not — fails the face property.</span>
+<span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a>(b) **Invalid.** $<span class="sc">\{</span>a,b,c<span class="sc">\}</span>$ is present but $<span class="sc">\{</span>b,c<span class="sc">\}</span>$ and $<span class="sc">\{</span>a,c<span class="sc">\}</span>$ are not — fails the face property.</span>
+<span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a>(c) **Valid.** All faces of the 2-simplex $<span class="sc">\{</span>a,b,c<span class="sc">\}</span>$ are present.</span>
+<span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a>(d) **Invalid.** Both 2-simplices $<span class="sc">\{</span>a,b,c<span class="sc">\}</span>$ and $<span class="sc">\{</span>a,b,d<span class="sc">\}</span>$ are present but their face $<span class="sc">\{</span>a,b<span class="sc">\}</span>$ is not — fails the face property.</span>
+<span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a>Rule of thumb: if a $k$-simplex is in your complex, every subset of its vertex set must also be in the complex.</span>
+<span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-277"><a href="#cb4-277" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 2.3 · Vietoris–Rips by hand</span></span>
+<span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a>Four points in $\mathbb{R}^2$: $p_1 = (0,0)$, $p_2 = (1,0)$, $p_3 = (0,1)$, $p_4 = (3,3)$. Describe the Vietoris–Rips complex $VR(X, \varepsilon)$ at $\varepsilon = 0.5$, $\varepsilon = 1.0$, $\varepsilon = 1.5$, and $\varepsilon = 5$. For each, state $\beta_0$ and $\beta_1$.</span>
+<span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-281"><a href="#cb4-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-283"><a href="#cb4-283" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 2.3</span></span>
+<span id="cb4-284"><a href="#cb4-284" aria-hidden="true" tabindex="-1"></a>Pairwise distances:</span>
+<span id="cb4-285"><a href="#cb4-285" aria-hidden="true" tabindex="-1"></a>$d(p_1,p_2) = 1$, $d(p_1,p_3) = 1$, $d(p_2,p_3) = \sqrt{2} \approx 1.414$, $d(p_1,p_4) \approx 4.243$, $d(p_2,p_4) \approx 3.606$, $d(p_3,p_4) \approx 3.606$.</span>
+<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-287"><a href="#cb4-287" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 0.5$: only the 4 vertices, no edges. $\beta_0 = 4$, $\beta_1 = 0$.</span>
+<span id="cb4-288"><a href="#cb4-288" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 1.0$: edges $<span class="sc">\{</span>p_1,p_2<span class="sc">\}</span>$ and $<span class="sc">\{</span>p_1,p_3<span class="sc">\}</span>$ appear (distance exactly $1$). $\beta_0 = 2$ (the $<span class="sc">\{</span>p_1,p_2,p_3<span class="sc">\}</span>$ component plus $p_4$), $\beta_1 = 0$.</span>
+<span id="cb4-289"><a href="#cb4-289" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 1.5$: edge $<span class="sc">\{</span>p_2,p_3<span class="sc">\}</span>$ added (distance $\approx 1.414$). All three pairwise distances among $p_1,p_2,p_3$ are $\le 1.5$, so the 2-simplex $<span class="sc">\{</span>p_1,p_2,p_3<span class="sc">\}</span>$ is also included. $p_4$ still isolated. $\beta_0 = 2$, $\beta_1 = 0$ (the triangle is filled, so no loop).</span>
+<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 5$: all pairwise distances $&lt; 5$. All 2-simplices and the one 3-simplex $<span class="sc">\{</span>p_1,p_2,p_3,p_4<span class="sc">\}</span>$ are included. $\beta_0 = 1$, $\beta_1 = 0$.</span>
+<span id="cb4-291"><a href="#cb4-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-292"><a href="#cb4-292" aria-hidden="true" tabindex="-1"></a>Note: at $\varepsilon = 1.5$ the triangle is filled *because* Vietoris–Rips includes a $k$-simplex whenever all pairwise distances are $\le \varepsilon$. If we had used Čech at the same $\varepsilon$ the triangle might not be filled.</span>
+<span id="cb4-293"><a href="#cb4-293" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-295"><a href="#cb4-295" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb4-296"><a href="#cb4-296" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 2.4 · Euler characteristic of a triangulation</span></span>
+<span id="cb4-297"><a href="#cb4-297" aria-hidden="true" tabindex="-1"></a>A triangulation of a torus has $f_0 = 7$ vertices, $f_1 = 21$ edges, and $f_2 = 14$ triangles. Compute $\chi$ and verify it matches the Betti-number formula for the torus.</span>
+<span id="cb4-298"><a href="#cb4-298" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-299"><a href="#cb4-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-300"><a href="#cb4-300" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb4-301"><a href="#cb4-301" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 2.4</span></span>
+<span id="cb4-302"><a href="#cb4-302" aria-hidden="true" tabindex="-1"></a>$\chi = f_0 - f_1 + f_2 = 7 - 21 + 14 = 0$.</span>
+<span id="cb4-303"><a href="#cb4-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-304"><a href="#cb4-304" aria-hidden="true" tabindex="-1"></a>For the torus $T^2$: $\beta_0 = 1$ (connected), $\beta_1 = 2$ (two independent loops — the meridian and the longitude), $\beta_2 = 1$ (one enclosed 2-dimensional void).</span>
+<span id="cb4-305"><a href="#cb4-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-306"><a href="#cb4-306" aria-hidden="true" tabindex="-1"></a>$\chi = \beta_0 - \beta_1 + \beta_2 = 1 - 2 + 1 = 0$. ✓</span>
+<span id="cb4-307"><a href="#cb4-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-308"><a href="#cb4-308" aria-hidden="true" tabindex="-1"></a>This is the smallest known triangulation of the torus (the Möbius–Kantor triangulation). The matching $\chi$ is a consistency check: if you had botched the triangulation, the Euler characteristic would betray you.</span>
+<span id="cb4-309"><a href="#cb4-309" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-310"><a href="#cb4-310" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-311"><a href="#cb4-311" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb4-312"><a href="#cb4-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-313"><a href="#cb4-313" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 3 · Persistent homology and persistence diagrams</span><span class="co">](03-persistent-homology.qmd)</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

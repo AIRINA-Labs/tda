@@ -130,7 +130,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     const options = {
       valueNames: ['listing-title','listing-subtitle',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: ["listing-title","listing-author"],
+      searchColumns: ["listing-date","listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     const options = {
       valueNames: ['listing-title','listing-subtitle',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: ["listing-title","listing-author"],
+      searchColumns: ["listing-date","listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -417,11 +417,27 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="./lectures/03-persistent-homology.html">
- <span class="dropdown-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="dropdown-text">3 · Persistent homology</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./lectures/04-mapper.html">
- <span class="dropdown-text">4 · Mapper — a graph summary of a dataset</span></a>
+    <a class="dropdown-item" href="./lectures/04-barcodes-and-stability.html">
+ <span class="dropdown-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/05-mathematical-foundations.html">
+ <span class="dropdown-text">5 · Mathematical foundations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/06-reference-gallery.html">
+ <span class="dropdown-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/07-tda-for-ml.html">
+ <span class="dropdown-text">7 · TDA for machine learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/08-mapper.html">
+ <span class="dropdown-text">8 · Mapper — a graph summary of a dataset</span></a>
   </li>  
     </ul>
   </li>
@@ -433,6 +449,14 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="./labs/01-gudhi-intro.html">
  <span class="dropdown-text">Lab 1 · GUDHI first contact</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./labs/02-digits-classification.html">
+ <span class="dropdown-text">Lab 2 · TDA for digit classification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./labs/03-persistence-statistics-pipeline.html">
+ <span class="dropdown-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </li>  
     </ul>
   </li>
@@ -516,13 +540,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lectures/03-persistent-homology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="menu-text">3 · Persistent homology</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./lectures/04-mapper.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 · Mapper — a graph summary of a dataset</span></a>
+  <a href="./lectures/04-barcodes-and-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/05-mathematical-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Mathematical foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/06-reference-gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/07-tda-for-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · TDA for machine learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/08-mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Mapper — a graph summary of a dataset</span></a>
   </div>
 </li>
       </ul>
@@ -537,6 +585,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./labs/01-gudhi-intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Lab 1 · GUDHI first contact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labs/02-digits-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2 · TDA for digit classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labs/03-persistence-statistics-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </div>
 </li>
       </ul>
@@ -627,39 +687,79 @@ Subtitle
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-file-modified-sort="1796791290712" data-listing-reading-time-sort="2" data-listing-word-count-sort="378" data-listing-title-sort="1 · Why topology, for data?" data-listing-filename-sort="01-intro.qmd">
+<tr data-index="0" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1878" data-listing-title-sort="1 · Why topology, for data?" data-listing-filename-sort="01-intro.qmd">
 <td>
 <a href="./lectures/01-intro.html" class="title listing-title">1 · Why topology, for data?</a>
 </td>
 <td>
-<span class="listing-subtitle">The shape of data and what survives noise</span>
+<span class="listing-subtitle">The honest case for TDA in a machine-learning pipeline</span>
 </td>
 
 </tr>
 
-<tr data-index="1" data-listing-file-modified-sort="1796791290712" data-listing-reading-time-sort="2" data-listing-word-count-sort="304" data-listing-title-sort="2 · Simplicial complexes and filtrations" data-listing-filename-sort="02-simplicial-complexes.qmd">
+<tr data-index="1" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2356" data-listing-title-sort="2 · Simplicial complexes and filtrations" data-listing-filename-sort="02-simplicial-complexes.qmd">
 <td>
 <a href="./lectures/02-simplicial-complexes.html" class="title listing-title">2 · Simplicial complexes and filtrations</a>
 </td>
 <td>
-<span class="listing-subtitle">From a point cloud to a combinatorial object you can reason about</span>
+<span class="listing-subtitle">From a point cloud to a combinatorial object we can compute on</span>
 </td>
 
 </tr>
 
-<tr data-index="2" data-listing-file-modified-sort="1796791290712" data-listing-reading-time-sort="2" data-listing-word-count-sort="221" data-listing-title-sort="3 · Persistent homology and persistence diagrams" data-listing-filename-sort="03-persistent-homology.qmd">
+<tr data-index="2" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2527" data-listing-title-sort="3 · Persistent homology" data-listing-filename-sort="03-persistent-homology.qmd">
 <td>
-<a href="./lectures/03-persistent-homology.html" class="title listing-title">3 · Persistent homology and persistence diagrams</a>
+<a href="./lectures/03-persistent-homology.html" class="title listing-title">3 · Persistent homology</a>
 </td>
 <td>
-<span class="listing-subtitle">Features that persist across scales — the central object of TDA</span>
+<span class="listing-subtitle">Which topological features persist across scales, and which are noise?</span>
 </td>
 
 </tr>
 
-<tr data-index="3" data-listing-file-modified-sort="1796791290712" data-listing-reading-time-sort="2" data-listing-word-count-sort="288" data-listing-title-sort="4 · Mapper — a graph summary of a dataset" data-listing-filename-sort="04-mapper.qmd">
+<tr data-index="3" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1954" data-listing-title-sort="4 · Barcodes, Betti curves, and the stability theorem" data-listing-filename-sort="04-barcodes-and-stability.qmd">
 <td>
-<a href="./lectures/04-mapper.html" class="title listing-title">4 · Mapper — a graph summary of a dataset</a>
+<a href="./lectures/04-barcodes-and-stability.html" class="title listing-title">4 · Barcodes, Betti curves, and the stability theorem</a>
+</td>
+<td>
+<span class="listing-subtitle">Visual summaries of a persistence diagram, and the theorem that makes TDA trustworthy</span>
+</td>
+
+</tr>
+
+<tr data-index="4" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1279" data-listing-title-sort="5 · Mathematical foundations" data-listing-filename-sort="05-mathematical-foundations.qmd">
+<td>
+<a href="./lectures/05-mathematical-foundations.html" class="title listing-title">5 · Mathematical foundations</a>
+</td>
+<td>
+<span class="listing-subtitle">Chain complexes, the structure theorem, computational complexity</span>
+</td>
+
+</tr>
+
+<tr data-index="5" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="792" data-listing-title-sort="6 · Topology of common shapes — a reference gallery" data-listing-filename-sort="06-reference-gallery.qmd">
+<td>
+<a href="./lectures/06-reference-gallery.html" class="title listing-title">6 · Topology of common shapes — a reference gallery</a>
+</td>
+<td>
+<span class="listing-subtitle">The Betti numbers you should recognise on sight</span>
+</td>
+
+</tr>
+
+<tr data-index="6" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1094" data-listing-title-sort="7 · TDA for machine learning" data-listing-filename-sort="07-tda-for-ml.qmd">
+<td>
+<a href="./lectures/07-tda-for-ml.html" class="title listing-title">7 · TDA for machine learning</a>
+</td>
+<td>
+<span class="listing-subtitle">From a persistence diagram to a feature vector a classifier can eat</span>
+</td>
+
+</tr>
+
+<tr data-index="7" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1016" data-listing-title-sort="8 · Mapper — a graph summary of a dataset" data-listing-filename-sort="08-mapper.qmd">
+<td>
+<a href="./lectures/08-mapper.html" class="title listing-title">8 · Mapper — a graph summary of a dataset</a>
 </td>
 <td>
 <span class="listing-subtitle">A different angle: compress a point cloud into a graph you can look at</span>
@@ -691,12 +791,32 @@ Subtitle
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-file-modified-sort="1796791290712" data-listing-reading-time-sort="2" data-listing-word-count-sort="274" data-listing-title-sort="Lab 1 · GUDHI first contact" data-listing-filename-sort="01-gudhi-intro.qmd">
+<tr data-index="0" data-listing-file-modified-sort="1796800956204" data-listing-reading-time-sort="2" data-listing-word-count-sort="274" data-listing-title-sort="Lab 1 · GUDHI first contact" data-listing-filename-sort="01-gudhi-intro.qmd">
 <td>
 <a href="./labs/01-gudhi-intro.html" class="title listing-title">Lab 1 · GUDHI first contact</a>
 </td>
 <td>
 <span class="listing-subtitle">Compute a persistence diagram on a toy point cloud</span>
+</td>
+
+</tr>
+
+<tr data-index="1" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1376" data-listing-title-sort="Lab 2 · TDA for digit classification" data-listing-filename-sort="02-digits-classification.qmd">
+<td>
+<a href="./labs/02-digits-classification.html" class="title listing-title">Lab 2 · TDA for digit classification</a>
+</td>
+<td>
+<span class="listing-subtitle">Cubical persistence + persistence statistics + honest McNemar test on sklearn digits</span>
+</td>
+
+</tr>
+
+<tr data-index="2" data-listing-date-sort="1796800956000" data-listing-file-modified-sort="1796800956206" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="278" data-listing-title-sort="Lab 3 · A PersistenceFeatures scikit-learn transformer" data-listing-filename-sort="03-persistence-statistics-pipeline.qmd">
+<td>
+<a href="./labs/03-persistence-statistics-pipeline.html" class="title listing-title">Lab 3 · A PersistenceFeatures scikit-learn transformer</a>
+</td>
+<td>
+<span class="listing-subtitle">Package Lab 2’s feature extractor as a reusable sklearn transformer</span>
 </td>
 
 </tr>

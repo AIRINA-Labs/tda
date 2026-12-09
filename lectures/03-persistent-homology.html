@@ -6,8 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="AIRINA Labs">
+<meta name="dcterms.date" content="2026-12-09">
 
-<title>3 · Persistent homology and persistence diagrams – TDA — AIRINA Labs</title>
+<title>3 · Persistent homology – TDA — AIRINA Labs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -71,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../lectures/04-mapper.html" rel="next">
+<link href="../lectures/04-barcodes-and-stability.html" rel="next">
 <link href="../lectures/02-simplicial-complexes.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -116,6 +118,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -369,11 +374,27 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-persistent-homology.html">
- <span class="dropdown-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="dropdown-text">3 · Persistent homology</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../lectures/04-mapper.html">
- <span class="dropdown-text">4 · Mapper — a graph summary of a dataset</span></a>
+    <a class="dropdown-item" href="../lectures/04-barcodes-and-stability.html">
+ <span class="dropdown-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/05-mathematical-foundations.html">
+ <span class="dropdown-text">5 · Mathematical foundations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/06-reference-gallery.html">
+ <span class="dropdown-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/07-tda-for-ml.html">
+ <span class="dropdown-text">7 · TDA for machine learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/08-mapper.html">
+ <span class="dropdown-text">8 · Mapper — a graph summary of a dataset</span></a>
   </li>  
     </ul>
   </li>
@@ -385,6 +406,14 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../labs/01-gudhi-intro.html">
  <span class="dropdown-text">Lab 1 · GUDHI first contact</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/02-digits-classification.html">
+ <span class="dropdown-text">Lab 2 · TDA for digit classification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/03-persistence-statistics-pipeline.html">
+ <span class="dropdown-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </li>  
     </ul>
   </li>
@@ -429,7 +458,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-persistent-homology.html">3 · Persistent homology and persistence diagrams</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-persistent-homology.html">3 · Persistent homology</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -468,13 +497,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-persistent-homology.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="menu-text">3 · Persistent homology</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/04-mapper.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 · Mapper — a graph summary of a dataset</span></a>
+  <a href="../lectures/04-barcodes-and-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/05-mathematical-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Mathematical foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/06-reference-gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/07-tda-for-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · TDA for machine learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/08-mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Mapper — a graph summary of a dataset</span></a>
   </div>
 </li>
       </ul>
@@ -489,6 +542,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../labs/01-gudhi-intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Lab 1 · GUDHI first contact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/02-digits-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2 · TDA for digit classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/03-persistence-statistics-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </div>
 </li>
       </ul>
@@ -515,9 +580,15 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-intuition-first" id="toc-the-intuition-first" class="nav-link active" data-scroll-target="#the-intuition-first">The intuition first</a></li>
-  <li><a href="#why-it-works" id="toc-why-it-works" class="nav-link" data-scroll-target="#why-it-works">Why it works</a></li>
-  <li><a href="#the-stability-theorem-brief-statement" id="toc-the-stability-theorem-brief-statement" class="nav-link" data-scroll-target="#the-stability-theorem-brief-statement">The stability theorem (brief statement)</a></li>
+  <li><a href="#homology-what-is-being-counted" id="toc-homology-what-is-being-counted" class="nav-link active" data-scroll-target="#homology-what-is-being-counted">Homology — what is being counted</a></li>
+  <li><a href="#birth-death-persistence" id="toc-birth-death-persistence" class="nav-link" data-scroll-target="#birth-death-persistence">Birth, death, persistence</a></li>
+  <li><a href="#the-algorithm-one-paragraph" id="toc-the-algorithm-one-paragraph" class="nav-link" data-scroll-target="#the-algorithm-one-paragraph">The algorithm — one paragraph</a></li>
+  <li><a href="#worked-example-1-a-triangle" id="toc-worked-example-1-a-triangle" class="nav-link" data-scroll-target="#worked-example-1-a-triangle">Worked example 1 · a triangle</a></li>
+  <li><a href="#worked-example-2-a-unit-square-with-a-hole" id="toc-worked-example-2-a-unit-square-with-a-hole" class="nav-link" data-scroll-target="#worked-example-2-a-unit-square-with-a-hole">Worked example 2 · a unit square (with a hole)</a></li>
+  <li><a href="#the-persistence-diagram-definition" id="toc-the-persistence-diagram-definition" class="nav-link" data-scroll-target="#the-persistence-diagram-definition">The persistence diagram — definition</a></li>
+  <li><a href="#visualising-diagrams-three-equivalent-summaries" id="toc-visualising-diagrams-three-equivalent-summaries" class="nav-link" data-scroll-target="#visualising-diagrams-three-equivalent-summaries">Visualising diagrams — three equivalent summaries</a></li>
+  <li><a href="#a-gudhi-example-you-can-run" id="toc-a-gudhi-example-you-can-run" class="nav-link" data-scroll-target="#a-gudhi-example-you-can-run">A GUDHI example you can run</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/03-persistent-homology.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -526,17 +597,29 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-persistent-homology.html">3 · Persistent homology and persistence diagrams</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-persistent-homology.html">3 · Persistent homology</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">3 · Persistent homology and persistence diagrams</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Features that persist across scales — the central object of TDA</p>
+<div class="quarto-title-block"><div><h1 class="title">3 · Persistent homology</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">Which topological features persist across scales, and which are noise?</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>AIRINA Labs </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -546,43 +629,587 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled">
+<p>Lecture 2 built the filtration <span class="math inline">K_0 \subseteq K_1 \subseteq \cdots \subseteq K_n</span> — a motion picture of a point cloud’s combinatorial shape as scale grows. This lecture tells you what to <em>measure</em> about that motion picture. The answer is <strong>persistent homology</strong>: for each topological feature (component, loop, void), record the scale at which it was born and the scale at which it died. Features that live a long time are signal; features that die immediately are noise. That is the entire premise of applied TDA, made rigorous.</p>
+<section id="homology-what-is-being-counted" class="level2">
+<h2 class="anchored" data-anchor-id="homology-what-is-being-counted">Homology — what is being counted</h2>
+<p>Before persistence, the static version: <strong>homology</strong>, the algebra that formalises “a hole.”</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 3.1 · topological feature
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>topological feature of dimension <span class="math inline">k</span></strong> in a simplicial complex <span class="math inline">K</span> is a non-trivial class in the <span class="math inline">k</span>-th homology group <span class="math inline">H_k(K)</span>: a <span class="math inline">k</span>-chain whose boundary is zero (a <em><span class="math inline">k</span>-cycle</em>), modulo those <span class="math inline">k</span>-chains that are themselves boundaries of <span class="math inline">(k{+}1)</span>-chains. Informally: a <span class="math inline">k</span>-cycle that is <strong>not filled in</strong> by <span class="math inline">(k{+}1)</span>-simplices.</p>
+</div>
+</div>
+<p>The first dimensions have familiar geometric interpretations:</p>
+<ul>
+<li><strong><span class="math inline">H_0</span> — connected components.</strong> Two points are equivalent if a path of edges joins them. The number of equivalence classes is <span class="math inline">\beta_0</span>.</li>
+<li><strong><span class="math inline">H_1</span> — loops.</strong> A cycle of edges that does <em>not</em> bound a filled 2-chain (a sum of triangles). The number of independent such cycles is <span class="math inline">\beta_1</span>.</li>
+<li><strong><span class="math inline">H_2</span> — voids.</strong> A closed surface of triangles that does <em>not</em> bound a filled 3-chain. The number of independent such cavities is <span class="math inline">\beta_2</span>.</li>
+<li><strong><span class="math inline">H_k</span> for <span class="math inline">k \ge 3</span>.</strong> Same construction, one dimension at a time. Rare in applied TDA; standard in algebraic topology.</li>
+</ul>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example 3.1 · a cheat sheet of Betti numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th><span class="math inline">\beta_0</span></th>
+<th><span class="math inline">\beta_1</span></th>
+<th><span class="math inline">\beta_2</span></th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>single point</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>one component, nothing else</td>
+</tr>
+<tr class="even">
+<td>solid disk</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>connected, no hole</td>
+</tr>
+<tr class="odd">
+<td>circle <span class="math inline">S^1</span></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>one loop</td>
+</tr>
+<tr class="even">
+<td>figure-eight <span class="math inline">S^1 \vee S^1</span></td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>two independent loops</td>
+</tr>
+<tr class="odd">
+<td>hollow sphere <span class="math inline">S^2</span></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>one 2-cavity</td>
+</tr>
+<tr class="even">
+<td>torus <span class="math inline">T^2</span></td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>meridian + longitude + enclosed volume</td>
+</tr>
+<tr class="odd">
+<td>two disjoint circles</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>two components, each with one loop</td>
+</tr>
+<tr class="even">
+<td>Klein bottle (over <span class="math inline">\mathbb{Z}_2</span>)</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>one 1-cycle (over <span class="math inline">\mathbb{Z}_2</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Homology groups are vector spaces (over a field, almost always <span class="math inline">\mathbb{Z}_2</span> in applied TDA). Their dimension is the <strong>Betti number</strong> <span class="math inline">\beta_k = \dim H_k</span>: the number of <strong>independent</strong> <span class="math inline">k</span>-dimensional features.</p>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What homology does not see
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Homology measures “shape in the topological sense” — what persists under continuous deformations — not metric geometry or embedding information. A tightly knotted circle and a round circle have the same <span class="math inline">H_1</span>. The sphere of radius <span class="math inline">1</span> and the sphere of radius <span class="math inline">100</span> are indistinguishable. The Möbius strip and the ordinary annulus both have <span class="math inline">\beta_1 = 1</span> over <span class="math inline">\mathbb{Z}_2</span>.</p>
+<p>Homology captures <em>connectivity and holes</em>, nothing finer. If your data analysis needs finer geometric information, you need a tool stronger than homology (knot invariants, curvature, cohomology ring structure, …).</p>
+</div>
+</div>
+</section>
+<section id="birth-death-persistence" class="level2">
+<h2 class="anchored" data-anchor-id="birth-death-persistence">Birth, death, persistence</h2>
+<p>Persistent homology tracks how homology groups change <em>across</em> a filtration. For each feature:</p>
+<ul>
+<li><strong>Birth time</strong> <span class="math inline">b</span> — the filtration parameter at which the feature first appears. For a component, this is when the vertex enters the complex. For a loop, this is when the last edge closing the cycle is added.</li>
+<li><strong>Death time</strong> <span class="math inline">d</span> — when the feature disappears. For a component, when it merges with an older component. For a loop, when a <span class="math inline">2</span>-simplex fills it in.</li>
+<li><strong>Persistence</strong> <span class="math inline">p = d - b</span> — the lifespan.</li>
+</ul>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Features with high persistence are signal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Features with high persistence represent robust structures in the data. Features with low persistence are usually noise. <strong>Persistence separates signal from noise</strong> — this is the practical core of TDA.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The elder rule
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When two connected components merge, the <strong>younger</strong> component (born later) dies. The oldest component (born at <span class="math inline">\varepsilon = 0</span>) never dies — assigned infinite persistence.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Plateau stability between events
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The filtration is <strong>piecewise-constant</strong> in <span class="math inline">\varepsilon</span>: new simplices enter at finitely many event values <span class="math inline">\varepsilon_1 &lt; \varepsilon_2 &lt; \cdots</span>, and between two consecutive events the complex is frozen. A feature born at <span class="math inline">\varepsilon_i</span> therefore persists unchanged across the entire plateau <span class="math inline">[\varepsilon_i, \varepsilon_{i+1})</span> until some subsequent event destroys it. This is what makes persistence a well-defined interval <span class="math inline">[b, d)</span> rather than a single instantaneous value.</p>
+</div>
+</div>
+</section>
+<section id="the-algorithm-one-paragraph" class="level2">
+<h2 class="anchored" data-anchor-id="the-algorithm-one-paragraph">The algorithm — one paragraph</h2>
+<p>Standard persistent-homology computation is <strong>matrix reduction</strong> on the boundary matrix:</p>
+<ol type="1">
+<li><strong>Order simplices by filtration value.</strong> Assign each simplex the <span class="math inline">\varepsilon</span> at which it enters; order them, breaking ties by dimension (lower first).</li>
+<li><strong>Build the boundary matrix <span class="math inline">D</span>.</strong> Entry <span class="math inline">D_{ij} = 1</span> (over <span class="math inline">\mathbb{Z}_2</span>) iff simplex <span class="math inline">i</span> is a face of simplex <span class="math inline">j</span>.</li>
+<li><strong>Column-reduce <span class="math inline">D</span></strong> (Gaussian-elimination variant). If column <span class="math inline">j</span> reduces to have its lowest nonzero entry in row <span class="math inline">i</span>, then the feature born when simplex <span class="math inline">i</span> was added dies when simplex <span class="math inline">j</span> is added.</li>
+<li><strong>Emit persistence pairs</strong> <span class="math inline">(b_i, d_i)</span> for each dimension.</li>
+</ol>
+<p>Worst-case complexity is <span class="math inline">O(n^3)</span> for <span class="math inline">n</span> simplices, but modern implementations (Ripser, GUDHI with twist + clearing + coefficient compression) run in seconds on datasets up to a few thousand points.</p>
+</section>
+<section id="worked-example-1-a-triangle" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-1-a-triangle">Worked example 1 · a triangle</h2>
+<p>Three points <span class="math inline">A = (0,0)</span>, <span class="math inline">B = (1,0)</span>, <span class="math inline">C = (1.375, 1.45)</span> with pairwise distances <span class="math inline">d(A,B) = 1</span>, <span class="math inline">d(B,C) = 1.5</span>, <span class="math inline">d(A,C) = 2</span>.</p>
+<div class="cell" data-layout-align="default">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    T1["ε = 0&lt;br/&gt;• • •&lt;br/&gt;β₀=3, β₁=0"] --&gt; T2["ε = 1&lt;br/&gt;•—• •&lt;br/&gt;β₀=2, β₁=0"]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    T2 --&gt; T3["ε = 1.5&lt;br/&gt;•—•—•&lt;br/&gt;β₀=1, β₁=0"]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    T3 --&gt; T4["ε = 2⁻&lt;br/&gt;△ (empty)&lt;br/&gt;β₀=1, β₁=1&lt;br/&gt;loop born"]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    T4 --&gt; T5["ε = 2&lt;br/&gt;▲ (filled)&lt;br/&gt;β₀=1, β₁=0&lt;br/&gt;loop dies"]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    style T1 fill:#F2EBD3,stroke:#1F2A18</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    style T2 fill:#F2EBD3,stroke:#1F2A18</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    style T3 fill:#F2EBD3,stroke:#1F2A18</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    style T4 fill:#E9DFBE,stroke:#C97A1F,stroke-width:2px</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    style T5 fill:#F2EBD3,stroke:#1F2A18</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-triangle-filtration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-triangle-filtration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-triangle-filtration">flowchart LR
+    T1["ε = 0&lt;br/&gt;• • •&lt;br/&gt;β₀=3, β₁=0"] --&gt; T2["ε = 1&lt;br/&gt;•—• •&lt;br/&gt;β₀=2, β₁=0"]
+    T2 --&gt; T3["ε = 1.5&lt;br/&gt;•—•—•&lt;br/&gt;β₀=1, β₁=0"]
+    T3 --&gt; T4["ε = 2⁻&lt;br/&gt;△ (empty)&lt;br/&gt;β₀=1, β₁=1&lt;br/&gt;loop born"]
+    T4 --&gt; T5["ε = 2&lt;br/&gt;▲ (filled)&lt;br/&gt;β₀=1, β₁=0&lt;br/&gt;loop dies"]
+    style T1 fill:#F2EBD3,stroke:#1F2A18
+    style T2 fill:#F2EBD3,stroke:#1F2A18
+    style T3 fill:#F2EBD3,stroke:#1F2A18
+    style T4 fill:#E9DFBE,stroke:#C97A1F,stroke-width:2px
+    style T5 fill:#F2EBD3,stroke:#1F2A18
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-triangle-filtration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Vietoris–Rips filtration of a 3-point configuration. Red = newly added, orange = already present. The 1-cycle A–B–C appears and dies at the same epsilon — persistence zero.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Event list:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\varepsilon</span></th>
+<th>Event</th>
+<th><span class="math inline">\beta_0</span></th>
+<th><span class="math inline">\beta_1</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>three isolated vertices</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>edge <span class="math inline">\{A,B\}</span> enters</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1.5</td>
+<td>edge <span class="math inline">\{B,C\}</span> enters</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">2^-</span></td>
+<td>edge <span class="math inline">\{A,C\}</span> enters — loop closes</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>triangle <span class="math inline">\{A,B,C\}</span> fills — loop dies</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Persistence diagram:</p>
+<ul>
+<li><span class="math inline">H_0</span>: three components born at <span class="math inline">\varepsilon = 0</span>. One dies at <span class="math inline">\varepsilon = 1</span> (merge via <span class="math inline">\{A,B\}</span>), one dies at <span class="math inline">\varepsilon = 1.5</span> (merge via <span class="math inline">\{B,C\}</span>), one lives forever (the oldest, by the elder rule). Diagram points: <span class="math inline">(0, 1)</span>, <span class="math inline">(0, 1.5)</span>, <span class="math inline">(0, \infty)</span>.</li>
+<li><span class="math inline">H_1</span>: one loop born at <span class="math inline">\varepsilon = 2</span>, dies at <span class="math inline">\varepsilon = 2</span>. <strong>Persistence <span class="math inline">0</span></strong> — never registers as a persistent feature. Correct, since a filled triangle has trivial topology.</li>
+</ul>
+<p>The take-away: the diagram <strong>always has three <span class="math inline">H_0</span>-points for a 3-point input</strong> (one per vertex), and the one <span class="math inline">H_1</span>-point has persistence zero. Nothing persistent in dimension 1 — the data is homologically trivial, which matches geometric intuition (three points in general position carry no loop).</p>
+</section>
+<section id="worked-example-2-a-unit-square-with-a-hole" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-2-a-unit-square-with-a-hole">Worked example 2 · a unit square (with a hole)</h2>
+<p>Four points at <span class="math inline">(0,0), (1,0), (1,1), (0,1)</span> forming the unit square. Side distances <span class="math inline">= 1</span>; diagonal distances <span class="math inline">= \sqrt{2}</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\varepsilon</span></th>
+<th>Event</th>
+<th><span class="math inline">\beta_0</span></th>
+<th><span class="math inline">\beta_1</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>four isolated vertices</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>four side edges enter simultaneously — the square closes</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\sqrt{2}^-</span></td>
+<td>still just the square outline</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\sqrt{2}</span></td>
+<td>two diagonals enter — both 2-simplices are then formed, which <strong>fills the square</strong></td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">H_0</span>-diagram: three points at <span class="math inline">(0, 1)</span> (one per younger component merging in) and one at <span class="math inline">(0, \infty)</span>.</p>
+<p><span class="math inline">H_1</span>-diagram: one point at <span class="math inline">(1, \sqrt{2}) \approx (1, 1.414)</span>.</p>
+<p>That single <span class="math inline">H_1</span>-point has persistence <span class="math inline">\sqrt{2} - 1 \approx 0.414</span>. Not huge, but non-zero — the dataset genuinely does carry a loop at intermediate scales, and persistent homology captures it.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Status
+<span class="screen-reader-only">Tip</span>Diagonal detail — why both diagonals matter
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>At <span class="math inline">\varepsilon = \sqrt{2}</span> both diagonals <span class="math inline">\{(0,0),(1,1)\}</span> and <span class="math inline">\{(1,0),(0,1)\}</span> have distance exactly <span class="math inline">\sqrt{2}</span>, so both edges enter. The vertex set <span class="math inline">\{(0,0),(1,0),(1,1),(0,1)\}</span> has all pairwise distances <span class="math inline">\le \sqrt{2}</span>, so the 3-simplex <span class="math inline">\{all four\}</span> and all four 2-simplices <span class="math inline">\{(0,0),(1,0),(1,1)\}</span>, etc. enter. The two 2-simplices alone are enough to fill the square’s interior, killing the single <span class="math inline">H_1</span> class born at <span class="math inline">\varepsilon = 1</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-persistence-diagram-definition" class="level2">
+<h2 class="anchored" data-anchor-id="the-persistence-diagram-definition">The persistence diagram — definition</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 3.2 · persistence diagram
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In-progress draft. Core definitions below are stable; numerical example coming.</p>
+<p>The <strong>persistence diagram</strong> of a filtration, in dimension <span class="math inline">k</span>, is the multiset of points <span class="math display">
+\mathrm{Dgm}_k = \bigl\{\, (b_i, d_i) : (b_i, d_i) \text{ is a persistence pair of a } k\text{-feature} \,\bigr\} \;\cup\; \Delta
+</span> where <span class="math inline">\Delta = \{(x, x) : x \in \mathbb{R}\}</span> is the diagonal (included for technical reasons in the stability theory).</p>
 </div>
 </div>
-<section id="the-intuition-first" class="level2">
-<h2 class="anchored" data-anchor-id="the-intuition-first">The intuition first</h2>
-<p>A persistent homology pipeline takes a filtration (growing simplicial complexes) and produces a <strong>persistence diagram</strong>: a set of points <span class="math inline">(b_i, d_i)</span> in the extended plane, one per topological feature. <span class="math inline">b_i</span> is the scale at which the feature <em>appeared</em> (birth); <span class="math inline">d_i</span> is the scale at which it <em>disappeared</em> (death). Points far from the diagonal are long-lived features (likely signal); points near the diagonal are short-lived (likely noise).</p>
+<p>By convention a diagram lives in the extended plane <span class="math inline">\mathbb{R} \cup \{\infty\}</span> — features that never die (like the oldest connected component) get a death coordinate of <span class="math inline">+\infty</span> and sit on the top edge of the plot.</p>
 </section>
-<section id="why-it-works" class="level2">
-<h2 class="anchored" data-anchor-id="why-it-works">Why it works</h2>
+<section id="visualising-diagrams-three-equivalent-summaries" class="level2">
+<h2 class="anchored" data-anchor-id="visualising-diagrams-three-equivalent-summaries">Visualising diagrams — three equivalent summaries</h2>
+<p>Three near-equivalent visual encodings of the same information:</p>
+<ol type="1">
+<li><strong>Persistence diagram.</strong> Scatter in the <span class="math inline">(\text{birth}, \text{death})</span> plane. Features above the diagonal; the further above, the more persistent.</li>
+<li><strong>Barcode.</strong> One horizontal bar per feature, from <span class="math inline">\varepsilon = b</span> to <span class="math inline">\varepsilon = d</span>. Long bars are persistent; short bars are noise.</li>
+<li><strong>Betti curve</strong> <span class="math inline">\beta_k(\varepsilon)</span>. For each <span class="math inline">\varepsilon</span>, count how many <span class="math inline">k</span>-features are alive. Step function with upward jumps at births and downward jumps at deaths.</li>
+</ol>
+<p>Lecture 4 will add <strong>persistence landscapes</strong> and <strong>persistence images</strong> — vectorisations suitable for ML pipelines.</p>
+</section>
+<section id="a-gudhi-example-you-can-run" class="level2">
+<h2 class="anchored" data-anchor-id="a-gudhi-example-you-can-run">A GUDHI example you can run</h2>
+<div id="07accede" class="cell">
+<details class="code-fold">
+<summary>Show the 30 lines of Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 80 points on a noisy circle.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.04</span>, size<span class="op">=</span>(<span class="dv">80</span>, <span class="dv">2</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Vietoris-Rips, max_edge_length = 2.5, dimension cap = 2 (so H_0 and H_1).</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.5</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>simplex_tree <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>diagram <span class="op">=</span> simplex_tree.persistence()</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate H_0 and H_1 features; report the top-3 most persistent H_1.</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>h0 <span class="op">=</span> [(b, d) <span class="cf">for</span> dim, (b, d) <span class="kw">in</span> diagram <span class="cf">if</span> dim <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> [(b, d) <span class="cf">for</span> dim, (b, d) <span class="kw">in</span> diagram <span class="cf">if</span> dim <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> d <span class="op">&lt;</span> <span class="bu">float</span>(<span class="st">"inf"</span>)]</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_0: </span><span class="sc">{</span><span class="bu">len</span>(h0)<span class="sc">}</span><span class="ss"> features (births + deaths of components)."</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_1: </span><span class="sc">{</span><span class="bu">len</span>(h1)<span class="sc">}</span><span class="ss"> features (loops)."</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>h1.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (b, d) <span class="kw">in</span> <span class="bu">enumerate</span>(h1[:<span class="dv">3</span>], <span class="dv">1</span>):</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    pers <span class="op">=</span> d <span class="op">-</span> b</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  H_1 #</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">:  born </span><span class="sc">{</span>b<span class="sc">:0.3f}</span><span class="ss">  died </span><span class="sc">{</span>d<span class="sc">:0.3f}</span><span class="ss">  persistence </span><span class="sc">{</span>pers<span class="sc">:0.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>H_0: 80 features (births + deaths of components).
+H_1: 17 features (loops).
+
+  H_1 #1:  born 0.075  died 1.954  persistence 1.879
+  H_1 #2:  born 0.125  died 0.153  persistence 0.028
+  H_1 #3:  born 0.141  died 0.164  persistence 0.023</code></pre>
+<p>One dominant loop with persistence <span class="math inline">\approx 1.9</span> — <strong>the circle</strong>. The remaining 16 loops are short-lived noise cycles (persistence &lt; <span class="math inline">0.05</span>) created by the irregular sampling. A noise-vs-signal threshold anywhere in <span class="math inline">(0.1, 1.5)</span> cleanly separates the one real feature from the sixteen artifacts. Picking that threshold robustly is a core exercise of the course.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2">
+<h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 3.1 · read a persistence diagram
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A diagram has points <span class="math inline">(0, \infty)</span>, <span class="math inline">(0, 0.7)</span>, <span class="math inline">(0, 0.9)</span>, <span class="math inline">(0.4, 0.42)</span>, <span class="math inline">(0.5, 2.1)</span> in dimensions 0, 0, 0, 1, 1 respectively. How many connected components does the final complex have, and how many <em>persistent</em> <span class="math inline">H_1</span>-features would you report (using a persistence threshold of 0.1)? Sketch the barcode.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 3.1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
-<li><span class="math inline">H_0</span> tracks <strong>connected components</strong>. Births at <span class="math inline">\varepsilon = 0</span> (every point is its own component); deaths when two components merge.</li>
-<li><span class="math inline">H_1</span> tracks <strong>loops</strong>. Births when an edge closes a loop; deaths when the loop is filled by a 2-simplex.</li>
-<li><span class="math inline">H_k</span> for <span class="math inline">k \ge 2</span> tracks higher-dimensional voids.</li>
+<li><span class="math inline">H_0</span>: three points total. The point <span class="math inline">(0, \infty)</span> is the surviving component (the oldest); the other two died at <span class="math inline">\varepsilon = 0.7</span> and <span class="math inline">\varepsilon = 0.9</span> through merges. So at <span class="math inline">\varepsilon \to \infty</span> the complex has <strong>one connected component</strong>, but the data initially had three.</li>
+<li><span class="math inline">H_1</span>: two points. <span class="math inline">(0.4, 0.42)</span> has persistence <span class="math inline">0.02</span> — below threshold, discard as noise. <span class="math inline">(0.5, 2.1)</span> has persistence <span class="math inline">1.6</span> — well above threshold, <strong>report as one persistent loop</strong>.</li>
 </ul>
-<p>The algorithm computes this efficiently by reducing a boundary matrix. See [Edelsbrunner &amp; Harer, Chapter VII] for the full account.</p>
-</section>
-<section id="the-stability-theorem-brief-statement" class="level2">
-<h2 class="anchored" data-anchor-id="the-stability-theorem-brief-statement">The stability theorem (brief statement)</h2>
-<p>Let <span class="math inline">f, g : X \to \mathbb{R}</span> be two filtration functions on the same complex <span class="math inline">X</span>. Then</p>
-<p><span class="math display">
-d_B(\text{Dgm}(f), \text{Dgm}(g)) \ \le \ \|f - g\|_\infty.
-</span></p>
-<p>In plain English: small perturbations of the input produce small perturbations of the persistence diagram (in bottleneck distance). This is the theorem that makes TDA usable on noisy data.</p>
+<p>Barcode:</p>
+<pre><code>H_0: ├──────────────────────── (∞)
+     ├────── (0 → 0.7)
+     ├──────── (0 → 0.9)
+H_1: ├─ (0.4 → 0.42, noise)
+     ├─────────────── (0.5 → 2.1, signal)</code></pre>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 3.2 · the elder rule in action
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Four points at <span class="math inline">(0,0), (0.3,0), (10,0), (10.3,0)</span>. Trace the Vietoris–Rips filtration of this cloud; write out the <span class="math inline">H_0</span>-persistence pairs; identify which pair has infinite death. Does this match the elder rule?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 3.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Four components born at <span class="math inline">\varepsilon = 0</span> (call them <span class="math inline">p_1, p_2, p_3, p_4</span> left-to-right). Events:</p>
+<ul>
+<li><span class="math inline">\varepsilon = 0.3</span>: edge <span class="math inline">\{p_1, p_2\}</span> enters — younger component <span class="math inline">p_2</span> merges into <span class="math inline">p_1</span>. Pair <span class="math inline">(0, 0.3)</span>.</li>
+<li><span class="math inline">\varepsilon = 0.3</span>: edge <span class="math inline">\{p_3, p_4\}</span> enters — younger <span class="math inline">p_4</span> merges into <span class="math inline">p_3</span>. Pair <span class="math inline">(0, 0.3)</span>.</li>
+<li><span class="math inline">\varepsilon = 10</span>: edges <span class="math inline">\{p_1, p_3\}</span>, <span class="math inline">\{p_2, p_3\}</span>, etc. enter — the right cluster merges into the left. Younger <span class="math inline">p_3</span> dies, oldest <span class="math inline">p_1</span> survives. Pair <span class="math inline">(0, 10)</span>.</li>
+</ul>
+<p><span class="math inline">H_0</span>-diagram: <span class="math inline">(0, 0.3)</span>, <span class="math inline">(0, 0.3)</span>, <span class="math inline">(0, 10)</span>, <span class="math inline">(0, \infty)</span>.</p>
+<p>The oldest component (the one born “first” in the ordering of same-time births, by convention <span class="math inline">p_1</span>) carries the <span class="math inline">(0, \infty)</span> marker. ✓ elder rule.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 3.3 · trace a rectangle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Four points at <span class="math inline">(0,0), (2,0), (2,1), (0,1)</span> — a long rectangle. Trace the Vietoris–Rips filtration. When does the single <span class="math inline">H_1</span>-loop appear? When does it die? What is its persistence? Compare to the square case above.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 3.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Side distances: horizontal <span class="math inline">= 2</span>, vertical <span class="math inline">= 1</span>. Diagonal <span class="math inline">= \sqrt{5} \approx 2.236</span>.</p>
+<ul>
+<li><span class="math inline">\varepsilon = 1</span>: the two vertical edges enter. Two separate line segments.</li>
+<li><span class="math inline">\varepsilon = 2</span>: the two horizontal edges enter. The rectangle outline closes — <strong>one <span class="math inline">H_1</span>-loop born</strong>.</li>
+<li><span class="math inline">\varepsilon = \sqrt{5} \approx 2.236</span>: diagonals enter and the rectangle is filled by 2-simplices. <strong>Loop dies.</strong></li>
+</ul>
+<p><span class="math inline">H_1</span>-persistence: <span class="math inline">\sqrt{5} - 2 \approx 0.236</span>.</p>
+<p>Compare the square: <span class="math inline">\sqrt{2} - 1 \approx 0.414</span>. The elongated rectangle has <em>shorter</em> persistence because the loop closes later (<span class="math inline">\varepsilon = 2</span> vs <span class="math inline">\varepsilon = 1</span>). Longer rectangles produce weaker persistent loops — eventually the rectangle’s <span class="math inline">H_1</span> feature is dominated by noise. Scale matters.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 3.4 · noise-vs-signal threshold
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A persistence diagram of a dataset has 200 <span class="math inline">H_1</span>-points. 196 have persistence &lt; 0.08. The remaining 4 have persistences 0.9, 1.2, 1.5, 1.8. State in one sentence what this tells you about the underlying shape, and name one thing you should check before trusting the “four persistent 1-cycles” reading.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 3.4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The data most likely carries <strong>four independent loops</strong> (persistences well separated from the noise floor of <span class="math inline">&lt; 0.1</span>).</p>
+<p>Things to check before trusting this reading:</p>
+<ol type="1">
+<li><strong>Does the gap between noise and signal survive subsampling?</strong> Bootstrap 80% of the points, recompute, and see whether the four persistent features remain.</li>
+<li><strong>Does the gap survive adding mild noise?</strong> Add Gaussian noise $$ half the signal persistence; check the stability theorem is effectively saturated.</li>
+<li><strong>Is the complex construction appropriate?</strong> Four loops in the Vietoris–Rips filtration <em>might</em> be two in the alpha filtration if VR is over-connecting. If the two give very different answers, trust alpha for geometric claims; trust VR for metric-only claims.</li>
+<li><strong>Null-model control.</strong> Compute the same diagram on a point cloud matched in sample size, sampling density, and bounding box but with topology killed (random uniform in a box) — are four features above 0.9 still produced? If yes, the threshold you chose is permissive.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="next" class="level2">
 <h2 class="anchored" data-anchor-id="next">Next</h2>
-<p>→ <a href="../labs/01-gudhi-intro.html">Lab 1 · GUDHI first contact</a> — compute a persistence diagram on a toy point cloud.</p>
+<p>→ <a href="../lectures/04-barcodes-and-stability.html">Lecture 4 · Barcodes, Betti curves, and the stability theorem</a></p>
 
 
 <!-- -->
@@ -1172,46 +1799,307 @@ d_B(\text{Dgm}(f), \text{Dgm}(g)) \ \le \ \|f - g\|_\infty.
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lectures/04-mapper.html" class="pagination-link" aria-label="4 · Mapper — a graph summary of a dataset">
-        <span class="nav-page-text">4 · Mapper — a graph summary of a dataset</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/04-barcodes-and-stability.html" class="pagination-link" aria-label="4 · Barcodes, Betti curves, and the stability theorem">
+        <span class="nav-page-text">4 · Barcodes, Betti curves, and the stability theorem</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "3 · Persistent homology and persistence diagrams"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Features that persist across scales — the central object of TDA"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">### Status</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>In-progress draft. Core definitions below are stable; numerical example coming.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## The intuition first</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>A persistent homology pipeline takes a filtration (growing simplicial complexes) and produces a **persistence diagram**: a set of points $(b_i, d_i)$ in the extended plane, one per topological feature. $b_i$ is the scale at which the feature *appeared* (birth); $d_i$ is the scale at which it *disappeared* (death). Points far from the diagonal are long-lived features (likely signal); points near the diagonal are short-lived (likely noise).</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why it works</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_0$ tracks **connected components**. Births at $\varepsilon = 0$ (every point is its own component); deaths when two components merge.</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_1$ tracks **loops**. Births when an edge closes a loop; deaths when the loop is filled by a 2-simplex.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_k$ for $k \ge 2$ tracks higher-dimensional voids.</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>The algorithm computes this efficiently by reducing a boundary matrix. See <span class="co">[</span><span class="ot">Edelsbrunner &amp; Harer, Chapter VII</span><span class="co">]</span> for the full account.</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## The stability theorem (brief statement)</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>Let $f, g : X \to \mathbb{R}$ be two filtration functions on the same complex $X$. Then</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>d_B(\text{Dgm}(f), \text{Dgm}(g)) \ \le \ <span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty.</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>In plain English: small perturbations of the input produce small perturbations of the persistence diagram (in bottleneck distance). This is the theorem that makes TDA usable on noisy data.</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lab 1 · GUDHI first contact</span><span class="co">](../labs/01-gudhi-intro.qmd)</span> — compute a persistence diagram on a toy point cloud.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "3 · Persistent homology"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Which topological features persist across scales, and which are noise?"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>Lecture 2 built the filtration $K_0 \subseteq K_1 \subseteq \cdots \subseteq K_n$ — a motion picture of a point cloud's combinatorial shape as scale grows. This lecture tells you what to *measure* about that motion picture. The answer is **persistent homology**: for each topological feature (component, loop, void), record the scale at which it was born and the scale at which it died. Features that live a long time are signal; features that die immediately are noise. That is the entire premise of applied TDA, made rigorous.</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Homology — what is being counted</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>Before persistence, the static version: **homology**, the algebra that formalises "a hole."</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 3.1 · topological feature</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>A **topological feature of dimension $k$** in a simplicial complex $K$ is a non-trivial class in the $k$-th homology group $H_k(K)$: a $k$-chain whose boundary is zero (a *$k$-cycle*), modulo those $k$-chains that are themselves boundaries of $(k{+}1)$-chains. Informally: a $k$-cycle that is **not filled in** by $(k{+}1)$-simplices.</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>The first dimensions have familiar geometric interpretations:</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_0$ — connected components.** Two points are equivalent if a path of edges joins them. The number of equivalence classes is $\beta_0$.</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_1$ — loops.** A cycle of edges that does *not* bound a filled 2-chain (a sum of triangles). The number of independent such cycles is $\beta_1$.</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_2$ — voids.** A closed surface of triangles that does *not* bound a filled 3-chain. The number of independent such cavities is $\beta_2$.</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_k$ for $k \ge 3$.** Same construction, one dimension at a time. Rare in applied TDA; standard in algebraic topology.</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Example 3.1 · a cheat sheet of Betti numbers</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Object <span class="pp">|</span> $\beta_0$ <span class="pp">|</span> $\beta_1$ <span class="pp">|</span> $\beta_2$ <span class="pp">|</span> Reading <span class="pp">|</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> single point <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> one component, nothing else <span class="pp">|</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> solid disk <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> connected, no hole <span class="pp">|</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> circle $S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> one loop <span class="pp">|</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> figure-eight $S^1 \vee S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 0 <span class="pp">|</span> two independent loops <span class="pp">|</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> hollow sphere $S^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 1 <span class="pp">|</span> one 2-cavity <span class="pp">|</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> torus $T^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 1 <span class="pp">|</span> meridian + longitude + enclosed volume <span class="pp">|</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> two disjoint circles <span class="pp">|</span> 2 <span class="pp">|</span> 2 <span class="pp">|</span> 0 <span class="pp">|</span> two components, each with one loop <span class="pp">|</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Klein bottle (over $\mathbb{Z}_2$) <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> one 1-cycle (over $\mathbb{Z}_2$) <span class="pp">|</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>Homology groups are vector spaces (over a field, almost always $\mathbb{Z}_2$ in applied TDA). Their dimension is the **Betti number** $\beta_k = \dim H_k$: the number of **independent** $k$-dimensional features.</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="fu">#### What homology does not see</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>Homology measures "shape in the topological sense" — what persists under continuous deformations — not metric geometry or embedding information. A tightly knotted circle and a round circle have the same $H_1$. The sphere of radius $1$ and the sphere of radius $100$ are indistinguishable. The Möbius strip and the ordinary annulus both have $\beta_1 = 1$ over $\mathbb{Z}_2$.</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>Homology captures *connectivity and holes*, nothing finer. If your data analysis needs finer geometric information, you need a tool stronger than homology (knot invariants, curvature, cohomology ring structure, …).</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Birth, death, persistence</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>Persistent homology tracks how homology groups change *across* a filtration. For each feature:</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Birth time** $b$ — the filtration parameter at which the feature first appears. For a component, this is when the vertex enters the complex. For a loop, this is when the last edge closing the cycle is added.</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Death time** $d$ — when the feature disappears. For a component, when it merges with an older component. For a loop, when a $2$-simplex fills it in.</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Persistence** $p = d - b$ — the lifespan.</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Features with high persistence are signal</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>Features with high persistence represent robust structures in the data. Features with low persistence are usually noise. **Persistence separates signal from noise** — this is the practical core of TDA.</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="fu">#### The elder rule</span></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>When two connected components merge, the **younger** component (born later) dies. The oldest component (born at $\varepsilon = 0$) never dies — assigned infinite persistence.</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Plateau stability between events</span></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>The filtration is **piecewise-constant** in $\varepsilon$: new simplices enter at finitely many event values $\varepsilon_1 &lt; \varepsilon_2 &lt; \cdots$, and between two consecutive events the complex is frozen. A feature born at $\varepsilon_i$ therefore persists unchanged across the entire plateau $[\varepsilon_i, \varepsilon_{i+1})$ until some subsequent event destroys it. This is what makes persistence a well-defined interval $[b, d)$ rather than a single instantaneous value.</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## The algorithm — one paragraph</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>Standard persistent-homology computation is **matrix reduction** on the boundary matrix:</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Order simplices by filtration value.** Assign each simplex the $\varepsilon$ at which it enters; order them, breaking ties by dimension (lower first).</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Build the boundary matrix $D$.** Entry $D_{ij} = 1$ (over $\mathbb{Z}_2$) iff simplex $i$ is a face of simplex $j$.</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Column-reduce $D$** (Gaussian-elimination variant). If column $j$ reduces to have its lowest nonzero entry in row $i$, then the feature born when simplex $i$ was added dies when simplex $j$ is added.</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Emit persistence pairs** $(b_i, d_i)$ for each dimension.</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>Worst-case complexity is $O(n^3)$ for $n$ simplices, but modern implementations (Ripser, GUDHI with twist + clearing + coefficient compression) run in seconds on datasets up to a few thousand points.</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example 1 · a triangle</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>Three points $A = (0,0)$, $B = (1,0)$, $C = (1.375, 1.45)$ with pairwise distances $d(A,B) = 1$, $d(B,C) = 1.5$, $d(A,C) = 2$.</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">Vietoris–Rips filtration of a 3-point configuration. Red = newly added, orange = already present. The 1-cycle A–B–C appears and dies at the same epsilon — persistence zero.</span><span class="ot">"</span></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>%%| label: fig-triangle-filtration</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>    T1[<span class="ot">"</span><span class="st">ε = 0&lt;br/&gt;• • •&lt;br/&gt;β₀=3, β₁=0</span><span class="ot">"</span>] --&gt; T2[<span class="ot">"</span><span class="st">ε = 1&lt;br/&gt;•—• •&lt;br/&gt;β₀=2, β₁=0</span><span class="ot">"</span>]</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>    T2 --&gt; T3[<span class="ot">"</span><span class="st">ε = 1.5&lt;br/&gt;•—•—•&lt;br/&gt;β₀=1, β₁=0</span><span class="ot">"</span>]</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>    T3 --&gt; T4[<span class="ot">"</span><span class="st">ε = 2⁻&lt;br/&gt;△ (empty)&lt;br/&gt;β₀=1, β₁=1&lt;br/&gt;loop born</span><span class="ot">"</span>]</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>    T4 --&gt; T5[<span class="ot">"</span><span class="st">ε = 2&lt;br/&gt;▲ (filled)&lt;br/&gt;β₀=1, β₁=0&lt;br/&gt;loop dies</span><span class="ot">"</span>]</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>    style T1 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>    style T2 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>    style T3 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>    style T4 fill:<span class="co">#E9DFBE,stroke:#C97A1F,stroke-width:2px</span></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>    style T5 fill:<span class="co">#F2EBD3,stroke:#1F2A18</span></span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>Event list:</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\varepsilon$ <span class="pp">|</span> Event <span class="pp">|</span> $\beta_0$ <span class="pp">|</span> $\beta_1$ <span class="pp">|</span></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 0 <span class="pp">|</span> three isolated vertices <span class="pp">|</span> 3 <span class="pp">|</span> 0 <span class="pp">|</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> edge $<span class="sc">\{</span>A,B<span class="sc">\}</span>$ enters <span class="pp">|</span> 2 <span class="pp">|</span> 0 <span class="pp">|</span></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1.5 <span class="pp">|</span> edge $<span class="sc">\{</span>B,C<span class="sc">\}</span>$ enters <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $2^-$ <span class="pp">|</span> edge $<span class="sc">\{</span>A,C<span class="sc">\}</span>$ enters — loop closes <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> triangle $<span class="sc">\{</span>A,B,C<span class="sc">\}</span>$ fills — loop dies <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>Persistence diagram:</span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_0$: three components born at $\varepsilon = 0$. One dies at $\varepsilon = 1$ (merge via $<span class="sc">\{</span>A,B<span class="sc">\}</span>$), one dies at $\varepsilon = 1.5$ (merge via $<span class="sc">\{</span>B,C<span class="sc">\}</span>$), one lives forever (the oldest, by the elder rule). Diagram points: $(0, 1)$, $(0, 1.5)$, $(0, \infty)$.</span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_1$: one loop born at $\varepsilon = 2$, dies at $\varepsilon = 2$. **Persistence $0$** — never registers as a persistent feature. Correct, since a filled triangle has trivial topology.</span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>The take-away: the diagram **always has three $H_0$-points for a 3-point input** (one per vertex), and the one $H_1$-point has persistence zero. Nothing persistent in dimension 1 — the data is homologically trivial, which matches geometric intuition (three points in general position carry no loop).</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example 2 · a unit square (with a hole)</span></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>Four points at $(0,0), (1,0), (1,1), (0,1)$ forming the unit square. Side distances $= 1$; diagonal distances $= \sqrt{2}$.</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\varepsilon$ <span class="pp">|</span> Event <span class="pp">|</span> $\beta_0$ <span class="pp">|</span> $\beta_1$ <span class="pp">|</span></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 0 <span class="pp">|</span> four isolated vertices <span class="pp">|</span> 4 <span class="pp">|</span> 0 <span class="pp">|</span></span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> four side edges enter simultaneously — the square closes <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\sqrt{2}^-$ <span class="pp">|</span> still just the square outline <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\sqrt{2}$ <span class="pp">|</span> two diagonals enter — both 2-simplices are then formed, which **fills the square** <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>$H_0$-diagram: three points at $(0, 1)$ (one per younger component merging in) and one at $(0, \infty)$.</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>$H_1$-diagram: one point at $(1, \sqrt{2}) \approx (1, 1.414)$.</span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>That single $H_1$-point has persistence $\sqrt{2} - 1 \approx 0.414$. Not huge, but non-zero — the dataset genuinely does carry a loop at intermediate scales, and persistent homology captures it.</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Diagonal detail — why both diagonals matter</span></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>At $\varepsilon = \sqrt{2}$ both diagonals $<span class="sc">\{</span>(0,0),(1,1)<span class="sc">\}</span>$ and $<span class="sc">\{</span>(1,0),(0,1)<span class="sc">\}</span>$ have distance exactly $\sqrt{2}$, so both edges enter. The vertex set $<span class="sc">\{</span>(0,0),(1,0),(1,1),(0,1)<span class="sc">\}</span>$ has all pairwise distances $\le \sqrt{2}$, so the 3-simplex $<span class="sc">\{</span>all four<span class="sc">\}</span>$ and all four 2-simplices $<span class="sc">\{</span>(0,0),(1,0),(1,1)<span class="sc">\}</span>$, etc. enter. The two 2-simplices alone are enough to fill the square's interior, killing the single $H_1$ class born at $\varepsilon = 1$.</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## The persistence diagram — definition</span></span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 3.2 · persistence diagram</span></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>The **persistence diagram** of a filtration, in dimension $k$, is the multiset of points</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>\mathrm{Dgm}_k = \bigl<span class="sc">\{</span>\, (b_i, d_i) : (b_i, d_i) \text{ is a persistence pair of a } k\text{-feature} \,\bigr<span class="sc">\}</span> \;\cup\; \Delta</span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>where $\Delta = <span class="sc">\{</span>(x, x) : x \in \mathbb{R}<span class="sc">\}</span>$ is the diagonal (included for technical reasons in the stability theory).</span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a>By convention a diagram lives in the extended plane $\mathbb{R} \cup <span class="sc">\{</span>\infty<span class="sc">\}</span>$ — features that never die (like the oldest connected component) get a death coordinate of $+\infty$ and sit on the top edge of the plot.</span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualising diagrams — three equivalent summaries</span></span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>Three near-equivalent visual encodings of the same information:</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Persistence diagram.** Scatter in the $(\text{birth}, \text{death})$ plane. Features above the diagonal; the further above, the more persistent.</span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Barcode.** One horizontal bar per feature, from $\varepsilon = b$ to $\varepsilon = d$. Long bars are persistent; short bars are noise.</span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Betti curve** $\beta_k(\varepsilon)$. For each $\varepsilon$, count how many $k$-features are alive. Step function with upward jumps at births and downward jumps at deaths.</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a>Lecture 4 will add **persistence landscapes** and **persistence images** — vectorisations suitable for ML pipelines.</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a><span class="fu">## A GUDHI example you can run</span></span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 30 lines of Python"</span></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 80 points on a noisy circle.</span></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.04</span>, size<span class="op">=</span>(<span class="dv">80</span>, <span class="dv">2</span>))</span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a><span class="co"># Vietoris-Rips, max_edge_length = 2.5, dimension cap = 2 (so H_0 and H_1).</span></span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.5</span>)</span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a>simplex_tree <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a>diagram <span class="op">=</span> simplex_tree.persistence()</span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate H_0 and H_1 features; report the top-3 most persistent H_1.</span></span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>h0 <span class="op">=</span> [(b, d) <span class="cf">for</span> dim, (b, d) <span class="kw">in</span> diagram <span class="cf">if</span> dim <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> [(b, d) <span class="cf">for</span> dim, (b, d) <span class="kw">in</span> diagram <span class="cf">if</span> dim <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> d <span class="op">&lt;</span> <span class="bu">float</span>(<span class="st">"inf"</span>)]</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_0: </span><span class="sc">{</span><span class="bu">len</span>(h0)<span class="sc">}</span><span class="ss"> features (births + deaths of components)."</span>)</span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_1: </span><span class="sc">{</span><span class="bu">len</span>(h1)<span class="sc">}</span><span class="ss"> features (loops)."</span>)</span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a>h1.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (b, d) <span class="kw">in</span> <span class="bu">enumerate</span>(h1[:<span class="dv">3</span>], <span class="dv">1</span>):</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a>    pers <span class="op">=</span> d <span class="op">-</span> b</span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  H_1 #</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">:  born </span><span class="sc">{</span>b<span class="sc">:0.3f}</span><span class="ss">  died </span><span class="sc">{</span>d<span class="sc">:0.3f}</span><span class="ss">  persistence </span><span class="sc">{</span>pers<span class="sc">:0.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output</span></span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a><span class="in">H_0: 80 features (births + deaths of components).</span></span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a><span class="in">H_1: 17 features (loops).</span></span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a><span class="in">  H_1 #1:  born 0.075  died 1.954  persistence 1.879</span></span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a><span class="in">  H_1 #2:  born 0.125  died 0.153  persistence 0.028</span></span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a><span class="in">  H_1 #3:  born 0.141  died 0.164  persistence 0.023</span></span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a>One dominant loop with persistence $\approx 1.9$ — **the circle**. The remaining 16 loops are short-lived noise cycles (persistence &lt; $0.05$) created by the irregular sampling. A noise-vs-signal threshold anywhere in $(0.1, 1.5)$ cleanly separates the one real feature from the sixteen artifacts. Picking that threshold robustly is a core exercise of the course.</span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 3.1 · read a persistence diagram</span></span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a>A diagram has points $(0, \infty)$, $(0, 0.7)$, $(0, 0.9)$, $(0.4, 0.42)$, $(0.5, 2.1)$ in dimensions 0, 0, 0, 1, 1 respectively. How many connected components does the final complex have, and how many *persistent* $H_1$-features would you report (using a persistence threshold of 0.1)? Sketch the barcode.</span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 3.1</span></span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_0$: three points total. The point $(0, \infty)$ is the surviving component (the oldest); the other two died at $\varepsilon = 0.7$ and $\varepsilon = 0.9$ through merges. So at $\varepsilon \to \infty$ the complex has **one connected component**, but the data initially had three.</span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_1$: two points. $(0.4, 0.42)$ has persistence $0.02$ — below threshold, discard as noise. $(0.5, 2.1)$ has persistence $1.6$ — well above threshold, **report as one persistent loop**.</span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a>Barcode:</span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a><span class="in">H_0: ├──────────────────────── (∞)</span></span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a><span class="in">     ├────── (0 → 0.7)</span></span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a><span class="in">     ├──────── (0 → 0.9)</span></span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a><span class="in">H_1: ├─ (0.4 → 0.42, noise)</span></span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a><span class="in">     ├─────────────── (0.5 → 2.1, signal)</span></span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 3.2 · the elder rule in action</span></span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a>Four points at $(0,0), (0.3,0), (10,0), (10.3,0)$. Trace the Vietoris–Rips filtration of this cloud; write out the $H_0$-persistence pairs; identify which pair has infinite death. Does this match the elder rule?</span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 3.2</span></span>
+<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a>Four components born at $\varepsilon = 0$ (call them $p_1, p_2, p_3, p_4$ left-to-right). Events:</span>
+<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 0.3$: edge $<span class="sc">\{</span>p_1, p_2<span class="sc">\}</span>$ enters — younger component $p_2$ merges into $p_1$. Pair $(0, 0.3)$.</span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 0.3$: edge $<span class="sc">\{</span>p_3, p_4<span class="sc">\}</span>$ enters — younger $p_4$ merges into $p_3$. Pair $(0, 0.3)$.</span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 10$: edges $<span class="sc">\{</span>p_1, p_3<span class="sc">\}</span>$, $<span class="sc">\{</span>p_2, p_3<span class="sc">\}</span>$, etc. enter — the right cluster merges into the left. Younger $p_3$ dies, oldest $p_1$ survives. Pair $(0, 10)$.</span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a>$H_0$-diagram: $(0, 0.3)$, $(0, 0.3)$, $(0, 10)$, $(0, \infty)$.</span>
+<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a>The oldest component (the one born "first" in the ordering of same-time births, by convention $p_1$) carries the $(0, \infty)$ marker. ✓ elder rule.</span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 3.3 · trace a rectangle</span></span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a>Four points at $(0,0), (2,0), (2,1), (0,1)$ — a long rectangle. Trace the Vietoris–Rips filtration. When does the single $H_1$-loop appear? When does it die? What is its persistence? Compare to the square case above.</span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 3.3</span></span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a>Side distances: horizontal $= 2$, vertical $= 1$. Diagonal $= \sqrt{5} \approx 2.236$.</span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 1$: the two vertical edges enter. Two separate line segments.</span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = 2$: the two horizontal edges enter. The rectangle outline closes — **one $H_1$-loop born**.</span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\varepsilon = \sqrt{5} \approx 2.236$: diagonals enter and the rectangle is filled by 2-simplices. **Loop dies.**</span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a>$H_1$-persistence: $\sqrt{5} - 2 \approx 0.236$.</span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a>Compare the square: $\sqrt{2} - 1 \approx 0.414$. The elongated rectangle has *shorter* persistence because the loop closes later ($\varepsilon = 2$ vs $\varepsilon = 1$). Longer rectangles produce weaker persistent loops — eventually the rectangle's $H_1$ feature is dominated by noise. Scale matters.</span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 3.4 · noise-vs-signal threshold</span></span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a>A persistence diagram of a dataset has 200 $H_1$-points. 196 have persistence &lt; 0.08. The remaining 4 have persistences 0.9, 1.2, 1.5, 1.8. State in one sentence what this tells you about the underlying shape, and name one thing you should check before trusting the "four persistent 1-cycles" reading.</span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 3.4</span></span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a>The data most likely carries **four independent loops** (persistences well separated from the noise floor of $&lt; 0.1$).</span>
+<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a>Things to check before trusting this reading:</span>
+<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Does the gap between noise and signal survive subsampling?** Bootstrap 80% of the points, recompute, and see whether the four persistent features remain.</span>
+<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Does the gap survive adding mild noise?** Add Gaussian noise $\sigma \approx $ half the signal persistence; check the stability theorem is effectively saturated.</span>
+<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Is the complex construction appropriate?** Four loops in the Vietoris–Rips filtration *might* be two in the alpha filtration if VR is over-connecting. If the two give very different answers, trust alpha for geometric claims; trust VR for metric-only claims.</span>
+<span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Null-model control.** Compute the same diagram on a point cloud matched in sample size, sampling density, and bounding box but with topology killed (random uniform in a box) — are four features above 0.9 still produced? If yes, the threshold you chose is permissive.</span>
+<span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 4 · Barcodes, Betti curves, and the stability theorem</span><span class="co">](04-barcodes-and-stability.qmd)</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

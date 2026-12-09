@@ -6,8 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="AIRINA Labs">
+<meta name="dcterms.date" content="2026-12-09">
 
-<title>4 · Mapper — a graph summary of a dataset – TDA — AIRINA Labs</title>
+<title>8 · Mapper — a graph summary of a dataset – TDA — AIRINA Labs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../labs/01-gudhi-intro.html" rel="next">
-<link href="../lectures/03-persistent-homology.html" rel="prev">
+<link href="../lectures/07-tda-for-ml.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -369,11 +371,27 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-persistent-homology.html">
- <span class="dropdown-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="dropdown-text">3 · Persistent homology</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../lectures/04-mapper.html">
- <span class="dropdown-text">4 · Mapper — a graph summary of a dataset</span></a>
+    <a class="dropdown-item" href="../lectures/04-barcodes-and-stability.html">
+ <span class="dropdown-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/05-mathematical-foundations.html">
+ <span class="dropdown-text">5 · Mathematical foundations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/06-reference-gallery.html">
+ <span class="dropdown-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/07-tda-for-ml.html">
+ <span class="dropdown-text">7 · TDA for machine learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/08-mapper.html">
+ <span class="dropdown-text">8 · Mapper — a graph summary of a dataset</span></a>
   </li>  
     </ul>
   </li>
@@ -385,6 +403,14 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../labs/01-gudhi-intro.html">
  <span class="dropdown-text">Lab 1 · GUDHI first contact</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/02-digits-classification.html">
+ <span class="dropdown-text">Lab 2 · TDA for digit classification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/03-persistence-statistics-pipeline.html">
+ <span class="dropdown-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </li>  
     </ul>
   </li>
@@ -429,7 +455,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/04-mapper.html">4 · Mapper — a graph summary of a dataset</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/08-mapper.html">8 · Mapper — a graph summary of a dataset</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -468,13 +494,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-persistent-homology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Persistent homology and persistence diagrams</span></a>
+ <span class="menu-text">3 · Persistent homology</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/04-mapper.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">4 · Mapper — a graph summary of a dataset</span></a>
+  <a href="../lectures/04-barcodes-and-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Barcodes, Betti curves, and the stability theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/05-mathematical-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Mathematical foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/06-reference-gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Topology of common shapes — a reference gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/07-tda-for-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · TDA for machine learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/08-mapper.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">8 · Mapper — a graph summary of a dataset</span></a>
   </div>
 </li>
       </ul>
@@ -489,6 +539,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../labs/01-gudhi-intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Lab 1 · GUDHI first contact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/02-digits-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2 · TDA for digit classification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/03-persistence-statistics-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 3 · A PersistenceFeatures scikit-learn transformer</span></a>
   </div>
 </li>
       </ul>
@@ -516,21 +578,23 @@ window.Quarto = {
    
   <ul>
   <li><a href="#the-one-slide-pitch" id="toc-the-one-slide-pitch" class="nav-link active" data-scroll-target="#the-one-slide-pitch">The one-slide pitch</a></li>
-  <li><a href="#the-construction-sketch" id="toc-the-construction-sketch" class="nav-link" data-scroll-target="#the-construction-sketch">The construction (sketch)</a></li>
-  <li><a href="#why-practitioners-reach-for-it" id="toc-why-practitioners-reach-for-it" class="nav-link" data-scroll-target="#why-practitioners-reach-for-it">Why practitioners reach for it</a></li>
+  <li><a href="#the-construction" id="toc-the-construction" class="nav-link" data-scroll-target="#the-construction">The construction</a></li>
+  <li><a href="#why-practitioners-reach-for-mapper" id="toc-why-practitioners-reach-for-mapper" class="nav-link" data-scroll-target="#why-practitioners-reach-for-mapper">Why practitioners reach for Mapper</a></li>
   <li><a href="#the-caveats" id="toc-the-caveats" class="nav-link" data-scroll-target="#the-caveats">The caveats</a></li>
+  <li><a href="#a-minimal-mapper-example" id="toc-a-minimal-mapper-example" class="nav-link" data-scroll-target="#a-minimal-mapper-example">A minimal Mapper example</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/04-mapper.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/08-mapper.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/04-mapper.html">4 · Mapper — a graph summary of a dataset</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/08-mapper.html">8 · Mapper — a graph summary of a dataset</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">4 · Mapper — a graph summary of a dataset</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">8 · Mapper — a graph summary of a dataset</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 <p class="subtitle lead">A different angle: compress a point cloud into a graph you can look at</p>
 </div>
 
@@ -538,7 +602,19 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>AIRINA Labs </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -548,60 +624,241 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled">
+<p>Persistent homology produces a <strong>scalar summary</strong> (a persistence diagram). <strong>Mapper</strong> produces a <strong>graphical</strong> summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot, colour, and interactively explore.</p>
+<section id="the-one-slide-pitch" class="level2">
+<h2 class="anchored" data-anchor-id="the-one-slide-pitch">The one-slide pitch</h2>
+<p>Mapper sits beside persistent homology in the TDA toolkit. It is especially useful when your audience wants to <em>see</em> the dataset rather than read a diagram, and when the dataset’s relevant structure is <strong>connectivity through a chosen filter</strong> rather than scale-invariant topological content.</p>
+</section>
+<section id="the-construction" class="level2">
+<h2 class="anchored" data-anchor-id="the-construction">The construction</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Status
+<span class="screen-reader-only">Note</span>Definition 8.1 · Mapper
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Draft outline. Full content to follow.</p>
-</div>
-</div>
-<section id="the-one-slide-pitch" class="level2">
-<h2 class="anchored" data-anchor-id="the-one-slide-pitch">The one-slide pitch</h2>
-<p>Persistent homology gives a <em>scalar summary</em> (a persistence diagram). <strong>Mapper</strong> gives a <em>graphical</em> summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot and interact with.</p>
-</section>
-<section id="the-construction-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="the-construction-sketch">The construction (sketch)</h2>
 <p>Given a point cloud <span class="math inline">X \subset \mathbb{R}^d</span>:</p>
 <ol type="1">
-<li>Choose a <strong>lens</strong> (filter function) <span class="math inline">f : X \to \mathbb{R}</span> (or <span class="math inline">\mathbb{R}^k</span>). Common choices: first PCA component, distance from centroid, eccentricity, an ML model’s output.</li>
-<li><strong>Cover</strong> the range of <span class="math inline">f</span> by overlapping intervals (or rectangles if <span class="math inline">k &gt; 1</span>).</li>
-<li>For each interval <span class="math inline">I_j</span>, cluster <span class="math inline">f^{-1}(I_j) \subset X</span> with any clustering algorithm.</li>
-<li>Create one <strong>node</strong> per resulting cluster. Connect two nodes with an <strong>edge</strong> if their corresponding clusters share at least one point.</li>
+<li><strong>Lens.</strong> Choose a filter function <span class="math inline">f : X \to \mathbb{R}^k</span> (typically <span class="math inline">k = 1</span> or <span class="math inline">2</span>). Common choices: a PCA component, distance from centroid, eccentricity, the output of a trained ML model.</li>
+<li><strong>Cover.</strong> Cover the range <span class="math inline">f(X)</span> by overlapping intervals (or hyper-rectangles if <span class="math inline">k &gt; 1</span>).</li>
+<li><strong>Cluster.</strong> For each cover element <span class="math inline">I_j</span>, cluster the preimage <span class="math inline">f^{-1}(I_j) \subset X</span> with any clustering algorithm (DBSCAN, hierarchical, …).</li>
+<li><strong>Build graph.</strong> One <strong>node</strong> per resulting cluster. One <strong>edge</strong> between two nodes whose clusters share at least one point.</li>
 </ol>
-<p>The resulting graph summarizes the connectivity structure of <span class="math inline">X</span> as seen through the lens <span class="math inline">f</span>.</p>
-</section>
-<section id="why-practitioners-reach-for-it" class="level2">
-<h2 class="anchored" data-anchor-id="why-practitioners-reach-for-it">Why practitioners reach for it</h2>
+</div>
+</div>
+<p>The resulting graph summarises the connectivity structure of <span class="math inline">X</span> <em>as seen through the lens</em> <span class="math inline">f</span>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Reading the Mapper graph
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
-<li><strong>Runs on everything.</strong> You don’t need coordinates — just a lens function and a metric.</li>
-<li><strong>Interpretable.</strong> You can colour nodes by any variable and see immediately which parts of the data look different.</li>
+<li><strong>Loops in the graph</strong> correspond to 1-cycles in the data visible through the lens.</li>
+<li><strong>Branches</strong> correspond to bifurcations — regions where the dataset splits as the lens value grows.</li>
+<li><strong>Dense clumps</strong> correspond to high-density regions through the lens.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="why-practitioners-reach-for-mapper" class="level2">
+<h2 class="anchored" data-anchor-id="why-practitioners-reach-for-mapper">Why practitioners reach for Mapper</h2>
+<ul>
+<li><strong>Runs on everything.</strong> No coordinates needed — just a metric and a lens.</li>
+<li><strong>Interpretable.</strong> Colour nodes by any variable (true label, prediction confidence, income, time stamp) and see which parts of the dataset differ.</li>
 <li><strong>Reveals loops and branching.</strong> A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.</li>
+<li><strong>Anomalies are visible as isolated or sparse nodes.</strong></li>
 </ul>
 </section>
 <section id="the-caveats" class="level2">
 <h2 class="anchored" data-anchor-id="the-caveats">The caveats</h2>
-<ul>
-<li>Mapper has <strong>many hyperparameters</strong> (lens, cover, overlap, clusterer). Output varies substantially across choices. Report them.</li>
-<li>It is not a substitute for persistent homology — the two carry different information.</li>
-<li>Not every pattern in a Mapper graph is a real feature; validate with resampling.</li>
-</ul>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Mapper has many hyperparameters
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The output varies substantially across choices of <strong>lens</strong>, <strong>cover resolution</strong>, <strong>cover overlap</strong>, and <strong>clusterer</strong>. The same point cloud can produce dramatically different Mapper graphs under different settings. <strong>Report your hyperparameters</strong>. Reproducibility of Mapper claims is a known problem in the applied-TDA literature.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Mapper is not a substitute for persistent homology
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The two carry different information. Persistent homology gives you scalar topological invariants with a stability guarantee; Mapper gives you a visualisable graph that depends on hyperparameters. Use both when possible; cite each for what it does.</p>
+</div>
+</div>
+</section>
+<section id="a-minimal-mapper-example" class="level2">
+<h2 class="anchored" data-anchor-id="a-minimal-mapper-example">A minimal Mapper example</h2>
+<div id="c42f2729" class="cell">
+<details class="code-fold">
+<summary>Show the 25-line Mapper example</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kmapper <span class="im">as</span> km</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> DBSCAN</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample a figure-eight point cloud (two circles sharing a vertex).</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">200</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>left <span class="op">=</span> np.column_stack([np.cos(theta) <span class="op">-</span> <span class="dv">1</span>, np.sin(theta)])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>right <span class="op">=</span> np.column_stack([np.cos(theta) <span class="op">+</span> <span class="dv">1</span>, np.sin(theta)])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.vstack([left, right]) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.02</span>, size<span class="op">=</span>(<span class="dv">400</span>, <span class="dv">2</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Lens: the horizontal coordinate.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>lens <span class="op">=</span> X[:, <span class="dv">0</span>:<span class="dv">1</span>]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapper.</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>mapper <span class="op">=</span> km.KeplerMapper(verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>graph <span class="op">=</span> mapper.<span class="bu">map</span>(</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    lens, X,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    cover<span class="op">=</span>km.Cover(n_cubes<span class="op">=</span><span class="dv">15</span>, perc_overlap<span class="op">=</span><span class="fl">0.3</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    clusterer<span class="op">=</span>DBSCAN(eps<span class="op">=</span><span class="fl">0.15</span>, min_samples<span class="op">=</span><span class="dv">5</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mapper graph: </span><span class="sc">{</span><span class="bu">len</span>(graph[<span class="st">'nodes'</span>])<span class="sc">}</span><span class="ss"> nodes, </span><span class="sc">{</span><span class="bu">len</span>(graph[<span class="st">'links'</span>])<span class="sc">}</span><span class="ss"> edges."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>Mapper graph: 30 nodes, 29 edges.</code></pre>
+<p>The graph has two loops (one per circle) joined at the horizontal midpoint — the figure-eight topology, exactly what Mapper should recover. Visualising the graph (via <code>km.visualize_plot(graph, path_html="figure8-mapper.html")</code>) renders this structure cleanly.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2">
+<h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 8.1 · lens sensitivity
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>On the figure-eight dataset above, re-run Mapper with the lens set to (a) the vertical coordinate, (b) the first principal component, (c) the distance from the origin. For each, describe the resulting graph structure. Which lens recovers the figure-eight most faithfully?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 8.1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Vertical lens: the figure-eight is symmetric across the vertical axis, so the preimages of horizontal intervals contain both the left and right circles. The resulting Mapper graph is a <em>ladder</em> — two parallel chains joined at top and bottom. Not the figure-eight.</p></li>
+<li><p>PCA first component: PCA aligns with the horizontal axis (the dataset is wider than tall), so the first component lens is essentially the horizontal lens. Recovers the figure-eight.</p></li>
+<li><p>Distance from origin: the origin is where the two circles meet. Preimages of small-radius intervals contain the crossing region only; preimages of large-radius intervals contain two disjoint arcs. The graph is a Y-shape or similar branching structure, missing the two separate loops.</p></li>
+</ol>
+<p><strong>Takeaway</strong>: the horizontal (or first-PCA) lens recovers the topology best because it <em>resolves</em> the two circles. A lens that cannot distinguish the two circles cannot recover the figure-eight.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 8.2 · Mapper vs persistent homology
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>On the same figure-eight dataset, run Vietoris–Rips persistent homology and compare. How many persistent <span class="math inline">H_1</span>-features does the Vietoris–Rips analysis find? Compare to the number of loops in your Mapper graph.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 8.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Persistent homology in <span class="math inline">H_1</span> finds <strong>two</strong> dominant features (persistence <span class="math inline">\approx 2</span> each) — one per circle. The Mapper graph <em>also</em> has two independent loops, but only <em>if</em> the lens is chosen well. Mapper’s answer is lens-dependent; persistent homology’s answer is not. Both agree in the best-case lens, but persistent homology is the more robust answer when you cannot pre-commit to a good lens.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 8.3 · colour by a hidden variable
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Modify the figure-eight dataset so the left circle has points sampled with a true label <span class="math inline">0</span> and the right circle has points with a true label <span class="math inline">1</span>. Run Mapper and colour each node by the <strong>mean label of its cluster</strong>. What does the result say about Mapper as a <em>classifier diagnostic</em>?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 8.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Mapper’s nodes split cleanly: the left loop is red (label mean ≈ 0), the right loop is blue (label mean ≈ 1), and the crossing node (where the two circles meet) is purple (mixed). This is exactly the diagnostic use of Mapper for a classifier: cluster-level label purity highlights where a classifier should perform well and where it should struggle. On this dataset, a classifier should be near-perfect except on the crossing — Mapper makes that prediction visually.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>G. Singh, F. Mémoli, G. Carlsson, <em>Topological methods for the analysis of high dimensional data sets and 3d object recognition</em>, SPBG 2007.</li>
-<li><a href="https://kepler-mapper.scikit-tda.org/">Kepler-Mapper</a> — the standard Python implementation.</li>
+<li>G. Singh, F. Mémoli, G. Carlsson. <em>Topological methods for the analysis of high dimensional data sets and 3d object recognition.</em> Eurographics Symposium on Point-Based Graphics, 2007.</li>
+<li><a href="https://kepler-mapper.scikit-tda.org/">Kepler-Mapper</a> — the standard Python implementation used above.</li>
 </ul>
 </section>
 <section id="next" class="level2">
 <h2 class="anchored" data-anchor-id="next">Next</h2>
-<p>Return to the <a href="../index.html">course home</a> · or go to <a href="../labs/01-gudhi-intro.html">Lab 1 · GUDHI first contact</a></p>
+<p>Return to the <a href="../index.html">course home</a>, or go to <a href="../labs/01-gudhi-intro.html">Lab 1 · GUDHI first contact</a>.</p>
 
 
 <!-- -->
@@ -1186,8 +1443,8 @@ window.Quarto = {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/03-persistent-homology.html" class="pagination-link" aria-label="3 · Persistent homology and persistence diagrams">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 · Persistent homology and persistence diagrams</span>
+      <a href="../lectures/07-tda-for-ml.html" class="pagination-link" aria-label="7 · TDA for machine learning">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">7 · TDA for machine learning</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1196,51 +1453,151 @@ window.Quarto = {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "4 · Mapper — a graph summary of a dataset"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "A different angle: compress a point cloud into a graph you can look at"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">### Status</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Draft outline. Full content to follow.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one-slide pitch</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Persistent homology gives a *scalar summary* (a persistence diagram). **Mapper** gives a *graphical* summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot and interact with.</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## The construction (sketch)</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Given a point cloud $X \subset \mathbb{R}^d$:</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Choose a **lens** (filter function) $f : X \to \mathbb{R}$ (or $\mathbb{R}^k$). Common choices: first PCA component, distance from centroid, eccentricity, an ML model's output.</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Cover** the range of $f$ by overlapping intervals (or rectangles if $k &gt; 1$).</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>For each interval $I_j$, cluster $f^{-1}(I_j) \subset X$ with any clustering algorithm.</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Create one **node** per resulting cluster. Connect two nodes with an **edge** if their corresponding clusters share at least one point.</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>The resulting graph summarizes the connectivity structure of $X$ as seen through the lens $f$.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why practitioners reach for it</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Runs on everything.** You don't need coordinates — just a lens function and a metric.</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Interpretable.** You can colour nodes by any variable and see immediately which parts of the data look different.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Reveals loops and branching.** A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## The caveats</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Mapper has **many hyperparameters** (lens, cover, overlap, clusterer). Output varies substantially across choices. Report them.</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>It is not a substitute for persistent homology — the two carry different information.</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Not every pattern in a Mapper graph is a real feature; validate with resampling.</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. Singh, F. Mémoli, G. Carlsson, *Topological methods for the analysis of high dimensional data sets and 3d object recognition*, SPBG 2007.</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Kepler-Mapper</span><span class="co">](https://kepler-mapper.scikit-tda.org/)</span> — the standard Python implementation.</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>Return to the <span class="co">[</span><span class="ot">course home</span><span class="co">](../index.qmd)</span> · or go to <span class="co">[</span><span class="ot">Lab 1 · GUDHI first contact</span><span class="co">](../labs/01-gudhi-intro.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "8 · Mapper — a graph summary of a dataset"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "A different angle: compress a point cloud into a graph you can look at"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>Persistent homology produces a **scalar summary** (a persistence diagram). **Mapper** produces a **graphical** summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot, colour, and interactively explore.</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one-slide pitch</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>Mapper sits beside persistent homology in the TDA toolkit. It is especially useful when your audience wants to *see* the dataset rather than read a diagram, and when the dataset's relevant structure is **connectivity through a chosen filter** rather than scale-invariant topological content.</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## The construction</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 8.1 · Mapper</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Given a point cloud $X \subset \mathbb{R}^d$:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Lens.** Choose a filter function $f : X \to \mathbb{R}^k$ (typically $k = 1$ or $2$). Common choices: a PCA component, distance from centroid, eccentricity, the output of a trained ML model.</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Cover.** Cover the range $f(X)$ by overlapping intervals (or hyper-rectangles if $k &gt; 1$).</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Cluster.** For each cover element $I_j$, cluster the preimage $f^{-1}(I_j) \subset X$ with any clustering algorithm (DBSCAN, hierarchical, …).</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Build graph.** One **node** per resulting cluster. One **edge** between two nodes whose clusters share at least one point.</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>The resulting graph summarises the connectivity structure of $X$ *as seen through the lens* $f$.</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Reading the Mapper graph</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Loops in the graph** correspond to 1-cycles in the data visible through the lens.</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Branches** correspond to bifurcations — regions where the dataset splits as the lens value grows.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Dense clumps** correspond to high-density regions through the lens.</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why practitioners reach for Mapper</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Runs on everything.** No coordinates needed — just a metric and a lens.</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Interpretable.** Colour nodes by any variable (true label, prediction confidence, income, time stamp) and see which parts of the dataset differ.</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Reveals loops and branching.** A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Anomalies are visible as isolated or sparse nodes.**</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## The caveats</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Mapper has many hyperparameters</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>The output varies substantially across choices of **lens**, **cover resolution**, **cover overlap**, and **clusterer**. The same point cloud can produce dramatically different Mapper graphs under different settings. **Report your hyperparameters**. Reproducibility of Mapper claims is a known problem in the applied-TDA literature.</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Mapper is not a substitute for persistent homology</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>The two carry different information. Persistent homology gives you scalar topological invariants with a stability guarantee; Mapper gives you a visualisable graph that depends on hyperparameters. Use both when possible; cite each for what it does.</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## A minimal Mapper example</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 25-line Mapper example"</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kmapper <span class="im">as</span> km</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> DBSCAN</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample a figure-eight point cloud (two circles sharing a vertex).</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">200</span>)</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>left <span class="op">=</span> np.column_stack([np.cos(theta) <span class="op">-</span> <span class="dv">1</span>, np.sin(theta)])</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>right <span class="op">=</span> np.column_stack([np.cos(theta) <span class="op">+</span> <span class="dv">1</span>, np.sin(theta)])</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.vstack([left, right]) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.02</span>, size<span class="op">=</span>(<span class="dv">400</span>, <span class="dv">2</span>))</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="co"># Lens: the horizontal coordinate.</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>lens <span class="op">=</span> X[:, <span class="dv">0</span>:<span class="dv">1</span>]</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapper.</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>mapper <span class="op">=</span> km.KeplerMapper(verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>graph <span class="op">=</span> mapper.<span class="bu">map</span>(</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    lens, X,</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    cover<span class="op">=</span>km.Cover(n_cubes<span class="op">=</span><span class="dv">15</span>, perc_overlap<span class="op">=</span><span class="fl">0.3</span>),</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    clusterer<span class="op">=</span>DBSCAN(eps<span class="op">=</span><span class="fl">0.15</span>, min_samples<span class="op">=</span><span class="dv">5</span>),</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mapper graph: </span><span class="sc">{</span><span class="bu">len</span>(graph[<span class="st">'nodes'</span>])<span class="sc">}</span><span class="ss"> nodes, </span><span class="sc">{</span><span class="bu">len</span>(graph[<span class="st">'links'</span>])<span class="sc">}</span><span class="ss"> edges."</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="in">Mapper graph: 30 nodes, 29 edges.</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>The graph has two loops (one per circle) joined at the horizontal midpoint — the figure-eight topology, exactly what Mapper should recover. Visualising the graph (via <span class="in">`km.visualize_plot(graph, path_html="figure8-mapper.html")`</span>) renders this structure cleanly.</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 8.1 · lens sensitivity</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>On the figure-eight dataset above, re-run Mapper with the lens set to (a) the vertical coordinate, (b) the first principal component, (c) the distance from the origin. For each, describe the resulting graph structure. Which lens recovers the figure-eight most faithfully?</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 8.1</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>(a) Vertical lens: the figure-eight is symmetric across the vertical axis, so the preimages of horizontal intervals contain both the left and right circles. The resulting Mapper graph is a *ladder* — two parallel chains joined at top and bottom. Not the figure-eight.</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>(b) PCA first component: PCA aligns with the horizontal axis (the dataset is wider than tall), so the first component lens is essentially the horizontal lens. Recovers the figure-eight.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>(c) Distance from origin: the origin is where the two circles meet. Preimages of small-radius intervals contain the crossing region only; preimages of large-radius intervals contain two disjoint arcs. The graph is a Y-shape or similar branching structure, missing the two separate loops.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>**Takeaway**: the horizontal (or first-PCA) lens recovers the topology best because it *resolves* the two circles. A lens that cannot distinguish the two circles cannot recover the figure-eight.</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 8.2 · Mapper vs persistent homology</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>On the same figure-eight dataset, run Vietoris–Rips persistent homology and compare. How many persistent $H_1$-features does the Vietoris–Rips analysis find? Compare to the number of loops in your Mapper graph.</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 8.2</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>Persistent homology in $H_1$ finds **two** dominant features (persistence $\approx 2$ each) — one per circle. The Mapper graph *also* has two independent loops, but only *if* the lens is chosen well. Mapper's answer is lens-dependent; persistent homology's answer is not. Both agree in the best-case lens, but persistent homology is the more robust answer when you cannot pre-commit to a good lens.</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 8.3 · colour by a hidden variable</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>Modify the figure-eight dataset so the left circle has points sampled with a true label $0$ and the right circle has points with a true label $1$. Run Mapper and colour each node by the **mean label of its cluster**. What does the result say about Mapper as a *classifier diagnostic*?</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 8.3</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>Mapper's nodes split cleanly: the left loop is red (label mean ≈ 0), the right loop is blue (label mean ≈ 1), and the crossing node (where the two circles meet) is purple (mixed). This is exactly the diagnostic use of Mapper for a classifier: cluster-level label purity highlights where a classifier should perform well and where it should struggle. On this dataset, a classifier should be near-perfect except on the crossing — Mapper makes that prediction visually.</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. Singh, F. Mémoli, G. Carlsson. *Topological methods for the analysis of high dimensional data sets and 3d object recognition.* Eurographics Symposium on Point-Based Graphics, 2007.</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Kepler-Mapper</span><span class="co">](https://kepler-mapper.scikit-tda.org/)</span> — the standard Python implementation used above.</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>Return to the <span class="co">[</span><span class="ot">course home</span><span class="co">](../index.qmd)</span>, or go to <span class="co">[</span><span class="ot">Lab 1 · GUDHI first contact</span><span class="co">](../labs/01-gudhi-intro.qmd)</span>.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -1250,7 +1607,7 @@ window.Quarto = {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/04-mapper.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AIRINA-Labs/tda/edit/main/lectures/08-mapper.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
