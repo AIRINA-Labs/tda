@@ -1,0 +1,588 @@
+[
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Tool\nWhat for\nLink\n\n\n\n\nGUDHI\nReference C++/Python library — complexes, persistence, Mapper, stability\nhttps://gudhi.inria.fr/\n\n\nRipser.py\nFast persistent homology for Vietoris–Rips\nhttps://ripser.scikit-tda.org/\n\n\ngiotto-tda\nML-focused TDA pipeline (scikit-learn interface)\nhttps://giotto-ai.github.io/\n\n\nKepler-Mapper\nMapper implementation in Python\nhttps://kepler-mapper.scikit-tda.org/\n\n\npersim\nPersistence diagram vectorization (landscapes, images, kernels)\nhttps://persim.scikit-tda.org/",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#software",
+    "href": "resources.html#software",
+    "title": "Resources",
+    "section": "",
+    "text": "Tool\nWhat for\nLink\n\n\n\n\nGUDHI\nReference C++/Python library — complexes, persistence, Mapper, stability\nhttps://gudhi.inria.fr/\n\n\nRipser.py\nFast persistent homology for Vietoris–Rips\nhttps://ripser.scikit-tda.org/\n\n\ngiotto-tda\nML-focused TDA pipeline (scikit-learn interface)\nhttps://giotto-ai.github.io/\n\n\nKepler-Mapper\nMapper implementation in Python\nhttps://kepler-mapper.scikit-tda.org/\n\n\npersim\nPersistence diagram vectorization (landscapes, images, kernels)\nhttps://persim.scikit-tda.org/",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#canonical-references",
+    "href": "resources.html#canonical-references",
+    "title": "Resources",
+    "section": "Canonical references",
+    "text": "Canonical references\n\nG. Carlsson, Topology and data, Bull. AMS 46 (2009), 255–308.\nH. Edelsbrunner, J. Harer, Computational Topology: An Introduction, AMS, 2010.\nT. K. Dey, Y. Wang, Computational Topology for Data Analysis, Cambridge, 2022.\nR. Ghrist, Barcodes: the persistent topology of data, Bull. AMS 45 (2008), 61–75.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#applied-ml-flavoured",
+    "href": "resources.html#applied-ml-flavoured",
+    "title": "Resources",
+    "section": "Applied / ML-flavoured",
+    "text": "Applied / ML-flavoured\n\nC. M. Farrelly, Y. U. Gaba, The Shape of Data: Geometry-Based Machine Learning and Data Analysis in R, No Starch Press, 2024. Publisher.\nG. Carlsson, M. Vejdemo-Johansson, Topological Data Analysis with Applications, Cambridge, 2021.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#related-courses-on-the-airina-catalogue",
+    "href": "resources.html#related-courses-on-the-airina-catalogue",
+    "title": "Resources",
+    "section": "Related courses on the AIRINA catalogue",
+    "text": "Related courses on the AIRINA catalogue\n\nAlgebraic topology — the mathematical backbone of persistent homology\nGeneral topology — needed for the stability theorem’s functional-analytic side\nAdvanced point-set topology — quasi-metrics and asymmetric generalisations",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#datasets-to-practice-on",
+    "href": "resources.html#datasets-to-practice-on",
+    "title": "Resources",
+    "section": "Datasets to practice on",
+    "text": "Datasets to practice on\n\nScikit-learn’s make_circles, make_moons: synthetic, forces you to confront what persistence actually measures.\nUMAP of MNIST: a real high-dimensional dataset where H_1 features correspond to digit-class loops.\nProtein structure point clouds (PDB): see biotite for loading.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#suggested-exercises",
+    "href": "resources.html#suggested-exercises",
+    "title": "Resources",
+    "section": "Suggested exercises",
+    "text": "Suggested exercises\n\nReproduce Lab 1 with different noise levels (noise = 0.02, 0.08, 0.2). At what noise level does the circle’s H_1 feature become indistinguishable from the diagonal?\nSwap Vietoris–Rips for Alpha complex. What changes in runtime? In the diagram?\nCompute persistence on a PCA projection of a tabular dataset of your choice (Kaggle or your own). Report the top-3 longest-lived features in H_0 and H_1.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html",
+    "href": "lectures/03-persistent-homology.html",
+    "title": "3 · Persistent homology and persistence diagrams",
+    "section": "",
+    "text": "WarningStatus\n\n\n\nIn-progress draft. Core definitions below are stable; numerical example coming.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology and persistence diagrams"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#the-intuition-first",
+    "href": "lectures/03-persistent-homology.html#the-intuition-first",
+    "title": "3 · Persistent homology and persistence diagrams",
+    "section": "The intuition first",
+    "text": "The intuition first\nA persistent homology pipeline takes a filtration (growing simplicial complexes) and produces a persistence diagram: a set of points (b_i, d_i) in the extended plane, one per topological feature. b_i is the scale at which the feature appeared (birth); d_i is the scale at which it disappeared (death). Points far from the diagonal are long-lived features (likely signal); points near the diagonal are short-lived (likely noise).",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology and persistence diagrams"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#why-it-works",
+    "href": "lectures/03-persistent-homology.html#why-it-works",
+    "title": "3 · Persistent homology and persistence diagrams",
+    "section": "Why it works",
+    "text": "Why it works\n\nH_0 tracks connected components. Births at \\varepsilon = 0 (every point is its own component); deaths when two components merge.\nH_1 tracks loops. Births when an edge closes a loop; deaths when the loop is filled by a 2-simplex.\nH_k for k \\ge 2 tracks higher-dimensional voids.\n\nThe algorithm computes this efficiently by reducing a boundary matrix. See [Edelsbrunner & Harer, Chapter VII] for the full account.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology and persistence diagrams"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#the-stability-theorem-brief-statement",
+    "href": "lectures/03-persistent-homology.html#the-stability-theorem-brief-statement",
+    "title": "3 · Persistent homology and persistence diagrams",
+    "section": "The stability theorem (brief statement)",
+    "text": "The stability theorem (brief statement)\nLet f, g : X \\to \\mathbb{R} be two filtration functions on the same complex X. Then\n\nd_B(\\text{Dgm}(f), \\text{Dgm}(g)) \\ \\le \\ \\|f - g\\|_\\infty.\n\nIn plain English: small perturbations of the input produce small perturbations of the persistence diagram (in bottleneck distance). This is the theorem that makes TDA usable on noisy data.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology and persistence diagrams"
+    ]
+  },
+  {
+    "objectID": "lectures/03-persistent-homology.html#next",
+    "href": "lectures/03-persistent-homology.html#next",
+    "title": "3 · Persistent homology and persistence diagrams",
+    "section": "Next",
+    "text": "Next\n→ Lab 1 · GUDHI first contact — compute a persistence diagram on a toy point cloud.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Persistent homology and persistence diagrams"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html",
+    "href": "lectures/01-intro.html",
+    "title": "1 · Why topology, for data?",
+    "section": "",
+    "text": "Topology is the geometry that survives continuous deformation. When your data is a point cloud in some ambient space — a transaction log in \\mathbb{R}^d, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#the-one-line-pitch",
+    "href": "lectures/01-intro.html#the-one-line-pitch",
+    "title": "1 · Why topology, for data?",
+    "section": "",
+    "text": "Topology is the geometry that survives continuous deformation. When your data is a point cloud in some ambient space — a transaction log in \\mathbb{R}^d, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#three-motivating-problems",
+    "href": "lectures/01-intro.html#three-motivating-problems",
+    "title": "1 · Why topology, for data?",
+    "section": "Three motivating problems",
+    "text": "Three motivating problems\n\nNoisy class separation. Two classes of points in \\mathbb{R}^d look linearly inseparable to any linear classifier, but one class forms a ring and the other fills its interior. A persistence diagram sees that the ring has a 1-dimensional hole; the filled class does not. One topological feature, perfect class separation.\nStability under perturbation. Add Gaussian noise of standard deviation \\varepsilon to each point. Persistence diagrams move by at most \\varepsilon in the bottleneck distance — the stability theorem. Few other data-analysis pipelines come with a theorem like that.\nNon-Euclidean data. A graph of financial correlations, a 3D mesh of a blood vessel, a point cloud sampled from a k-dimensional manifold embedded in \\mathbb{R}^{128}. All of these have a natural notion of neighborhood and no natural notion of coordinates. TDA pipelines run on all of them identically.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#where-were-going-course-arc",
+    "href": "lectures/01-intro.html#where-were-going-course-arc",
+    "title": "1 · Why topology, for data?",
+    "section": "Where we’re going (course arc)",
+    "text": "Where we’re going (course arc)\nFour lectures build the pipeline end-to-end:\n\n\n\n\n\n\n\n\n#\nLecture\nWhat you can do after\n\n\n\n\n1\nWhy topology, for data? (this page)\nArticulate when a TDA pipeline is worth trying\n\n\n2\nSimplicial complexes & filtrations\nConstruct a Vietoris-Rips complex on a point cloud\n\n\n3\nPersistent homology & diagrams\nCompute H₀ and H₁ with GUDHI, read the barcode\n\n\n4\nMapper\nBuild a graph summary of a dataset and interpret its loops\n\n\n\nEach lecture has one or two lab notebooks that run on your own data.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#further-reading",
+    "href": "lectures/01-intro.html#further-reading",
+    "title": "1 · Why topology, for data?",
+    "section": "Further reading",
+    "text": "Further reading\nThe canonical references, in increasing order of commitment:\n\nShort survey. G. Carlsson, Topology and data, Bull. AMS 46 (2009), 255–308. 50 pages, gives you the intuition.\nTextbook. H. Edelsbrunner & J. Harer, Computational Topology: An Introduction, AMS 2010. 240 pages, proofs included.\nApplied textbook. T. K. Dey & Y. Wang, Computational Topology for Data Analysis, Cambridge 2022. Current reference for the field.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "lectures/01-intro.html#next",
+    "href": "lectures/01-intro.html#next",
+    "title": "1 · Why topology, for data?",
+    "section": "Next",
+    "text": "Next\n→ Lecture 2 · Simplicial complexes and filtrations",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Why topology, for data?"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Topological Data Analysis",
+    "section": "",
+    "text": "Topological Data Analysis (TDA) studies the shape of data — properties that persist under continuous deformation, and therefore survive the kind of noise that smooths out point-cloud distributions. The techniques come from algebraic topology; the applications come from everywhere that geometric structure carries information: cybersecurity signal, biomedical imaging, financial markets, high-dimensional embedding spaces inside neural networks.\nThis course goes from the construction of simplicial complexes on a point cloud through persistent homology, the stability theorem, and the Mapper algorithm, with Python labs using GUDHI and Ripser. It is open access and assumes real analysis and linear algebra at the undergraduate level; prior topology is helpful but not required.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-course-is",
+    "href": "index.html#what-this-course-is",
+    "title": "Topological Data Analysis",
+    "section": "",
+    "text": "Topological Data Analysis (TDA) studies the shape of data — properties that persist under continuous deformation, and therefore survive the kind of noise that smooths out point-cloud distributions. The techniques come from algebraic topology; the applications come from everywhere that geometric structure carries information: cybersecurity signal, biomedical imaging, financial markets, high-dimensional embedding spaces inside neural networks.\nThis course goes from the construction of simplicial complexes on a point cloud through persistent homology, the stability theorem, and the Mapper algorithm, with Python labs using GUDHI and Ripser. It is open access and assumes real analysis and linear algebra at the undergraduate level; prior topology is helpful but not required.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-this-site",
+    "href": "index.html#how-to-use-this-site",
+    "title": "Topological Data Analysis",
+    "section": "How to use this site",
+    "text": "How to use this site\n\nLectures cover the mathematics with figures, proofs, and small illustrative computations.\nLabs are runnable Python notebooks — each lab builds a piece of a TDA pipeline you can re-use on your own data.\nResources collects standard references (books, software, course material on the broader catalogue).",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#lectures",
+    "href": "index.html#lectures",
+    "title": "Topological Data Analysis",
+    "section": "Lectures",
+    "text": "Lectures\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\n1 · Why topology, for data?\n\n\nThe shape of data and what survives noise\n\n\n\n\n\n\n2 · Simplicial complexes and filtrations\n\n\nFrom a point cloud to a combinatorial object you can reason about\n\n\n\n\n\n\n3 · Persistent homology and persistence diagrams\n\n\nFeatures that persist across scales — the central object of TDA\n\n\n\n\n\n\n4 · Mapper — a graph summary of a dataset\n\n\nA different angle: compress a point cloud into a graph you can look at\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#labs",
+    "href": "index.html#labs",
+    "title": "Topological Data Analysis",
+    "section": "Labs",
+    "text": "Labs\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\nLab 1 · GUDHI first contact\n\n\nCompute a persistence diagram on a toy point cloud\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#where-this-fits",
+    "href": "index.html#where-this-fits",
+    "title": "Topological Data Analysis",
+    "section": "Where this fits",
+    "text": "Where this fits\nThis site is the dedicated home of one course from the AIRINA Labs catalogue. For the full list of 43 courses (academic + applied tracks, bilingual FR/EN), see the catalogue.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About this course",
+    "section": "",
+    "text": "This is a graduate-level course on Topological Data Analysis, delivered open-access by AIRINA Labs. It sits in the catalogue’s applied track, alongside geometric deep learning, reinforcement learning, and MLOps — and it pulls directly on the academic track (general topology, algebraic topology) for its foundations.",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#scope-and-audience",
+    "href": "about.html#scope-and-audience",
+    "title": "About this course",
+    "section": "",
+    "text": "This is a graduate-level course on Topological Data Analysis, delivered open-access by AIRINA Labs. It sits in the catalogue’s applied track, alongside geometric deep learning, reinforcement learning, and MLOps — and it pulls directly on the academic track (general topology, algebraic topology) for its foundations.",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#prerequisites",
+    "href": "about.html#prerequisites",
+    "title": "About this course",
+    "section": "Prerequisites",
+    "text": "Prerequisites\n\n\n\n\n\n\n\nTopic\nLevel needed\n\n\n\n\nReal analysis\nUndergraduate, sequences/continuity\n\n\nLinear algebra\nUndergraduate, vector spaces + linear maps\n\n\nTopology\nHelpful (open sets, continuity, compactness) — not required\n\n\nPython\nEnough to read and modify a short script",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#software",
+    "href": "about.html#software",
+    "title": "About this course",
+    "section": "Software",
+    "text": "Software\nLabs use GUDHI, Ripser.py, and giotto-tda. The lab environment is pinned in environment.yml (to add) — install with conda env create -f environment.yml, then conda activate tda.",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#licence",
+    "href": "about.html#licence",
+    "title": "About this course",
+    "section": "Licence",
+    "text": "Licence\nContent (lectures + labs) is under Creative Commons BY 4.0. Code is MIT. Both allow reuse with attribution.",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#citation",
+    "href": "about.html#citation",
+    "title": "About this course",
+    "section": "Citation",
+    "text": "Citation\nIf you use material from this course in teaching or research, please cite as:\n@misc{airina2026tda,\n  title        = {Topological Data Analysis},\n  author       = {{AIRINA Labs}},\n  year         = {2026},\n  howpublished = {\\url{https://airina-labs.github.io/tda/}},\n  note         = {Open-access course site, continually updated}\n}",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#related-material",
+    "href": "about.html#related-material",
+    "title": "About this course",
+    "section": "Related material",
+    "text": "Related material\n\nFull AIRINA Labs course catalogue — 43 courses, bilingual FR/EN\nTDA lecture notes PDF (FR + EN) — the self-contained textbook companion to this site\nAIRINA Labs flagship — the research and training organization hosting this course",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html",
+    "href": "labs/01-gudhi-intro.html",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "",
+    "text": "Build a Vietoris–Rips filtration on a noisy circle in \\mathbb{R}^2 and read the persistence diagram. By the end, you should see one long-lived H_1 feature (the circle’s loop) stand far away from the diagonal — that’s TDA detecting the hole.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#goal",
+    "href": "labs/01-gudhi-intro.html#goal",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "",
+    "text": "Build a Vietoris–Rips filtration on a noisy circle in \\mathbb{R}^2 and read the persistence diagram. By the end, you should see one long-lived H_1 feature (the circle’s loop) stand far away from the diagonal — that’s TDA detecting the hole.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#setup",
+    "href": "labs/01-gudhi-intro.html#setup",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "Setup",
+    "text": "Setup\n# Install if needed:\n# pip install gudhi numpy matplotlib\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport gudhi",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#generate-a-noisy-circle",
+    "href": "labs/01-gudhi-intro.html#generate-a-noisy-circle",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "Generate a noisy circle",
+    "text": "Generate a noisy circle\nrng = np.random.default_rng(42)\nn = 120\ntheta = rng.uniform(0, 2 * np.pi, size=n)\nradius = 1.0\nnoise = 0.08\nX = np.stack(\n    [radius * np.cos(theta) + noise * rng.standard_normal(n),\n     radius * np.sin(theta) + noise * rng.standard_normal(n)],\n    axis=1,\n)\n\nfig, ax = plt.subplots(figsize=(5, 5))\nax.scatter(X[:, 0], X[:, 1], s=14, color=\"#2D6A4F\")\nax.set_aspect(\"equal\"); ax.set_title(\"Noisy circle — 120 points\"); ax.axis(\"off\")\nplt.show()",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#build-the-vietorisrips-complex-and-compute-persistence",
+    "href": "labs/01-gudhi-intro.html#build-the-vietorisrips-complex-and-compute-persistence",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "Build the Vietoris–Rips complex and compute persistence",
+    "text": "Build the Vietoris–Rips complex and compute persistence\nrips = gudhi.RipsComplex(points=X, max_edge_length=2.0)\nst = rips.create_simplex_tree(max_dimension=2)\ndiag = st.persistence()\n\n# Inspect: expect one long H_1 bar\nfor dim, (b, d) in diag[:15]:\n    print(f\"H_{dim}: birth={b:.3f}, death={'inf' if d == float('inf') else f'{d:.3f}'}\")",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#plot-the-persistence-diagram",
+    "href": "labs/01-gudhi-intro.html#plot-the-persistence-diagram",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "Plot the persistence diagram",
+    "text": "Plot the persistence diagram\ngudhi.plot_persistence_diagram(diag, legend=True)\nplt.title(\"Persistence diagram — noisy circle\")\nplt.show()\nYou should see one H_1 point sitting high above the diagonal (the loop), and many H_0 points dying near each other (the components merging as the scale grows).",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#why-this-matters",
+    "href": "labs/01-gudhi-intro.html#why-this-matters",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "Why this matters",
+    "text": "Why this matters\nThe same three-step pipeline (point cloud → filtration → persistence) works on any metric space. For a 10,000-point embedding from a transformer, swap in max_edge_length appropriate to the embedding scale and run on a subsample — Ripser.py handles that scale more efficiently than GUDHI.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "labs/01-gudhi-intro.html#next",
+    "href": "labs/01-gudhi-intro.html#next",
+    "title": "Lab 1 · GUDHI first contact",
+    "section": "Next",
+    "text": "Next\nTry the same pipeline on your own point cloud — PCA of a tabular dataset, UMAP of embeddings, a subsample from a time-series state-space reconstruction. Compare the persistence diagrams under resampling; the features that persist are the stable ones.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · GUDHI first contact"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html",
+    "href": "lectures/02-simplicial-complexes.html",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "",
+    "text": "A k-simplex is the convex hull of k+1 affinely independent points in \\mathbb{R}^d. The small cases:\n\n0-simplex: a vertex.\n1-simplex: an edge.\n2-simplex: a filled triangle.\n3-simplex: a solid tetrahedron.\n\nA simplicial complex K is a finite collection of simplices satisfying:\n\nIf \\sigma \\in K and \\tau is a face of \\sigma, then \\tau \\in K (closure under taking faces).\nThe intersection of any two simplices in K is either empty or a face of both.\n\n\n\n\n\n\n\nNoteWhy this is the right data structure\n\n\n\nA simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#simplices",
+    "href": "lectures/02-simplicial-complexes.html#simplices",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "",
+    "text": "A k-simplex is the convex hull of k+1 affinely independent points in \\mathbb{R}^d. The small cases:\n\n0-simplex: a vertex.\n1-simplex: an edge.\n2-simplex: a filled triangle.\n3-simplex: a solid tetrahedron.\n\nA simplicial complex K is a finite collection of simplices satisfying:\n\nIf \\sigma \\in K and \\tau is a face of \\sigma, then \\tau \\in K (closure under taking faces).\nThe intersection of any two simplices in K is either empty or a face of both.\n\n\n\n\n\n\n\nNoteWhy this is the right data structure\n\n\n\nA simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#the-vietorisrips-complex",
+    "href": "lectures/02-simplicial-complexes.html#the-vietorisrips-complex",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "The Vietoris–Rips complex",
+    "text": "The Vietoris–Rips complex\nGiven a point cloud X = \\{x_1, \\ldots, x_n\\} \\subset \\mathbb{R}^d and a scale \\varepsilon &gt; 0, the Vietoris–Rips complex \\text{VR}_\\varepsilon(X) has:\n\nOne 0-simplex per point x_i.\nOne k-simplex [x_{i_0}, \\ldots, x_{i_k}] for every subset of k+1 points whose pairwise distances are all \\le \\varepsilon.\n\nAs \\varepsilon grows from 0 to \\infty, we get a nested sequence of complexes:\n\n\\varnothing \\subset \\text{VR}_{\\varepsilon_1}(X) \\subset \\text{VR}_{\\varepsilon_2}(X) \\subset \\cdots\n\nThis nested sequence is called a filtration. The persistent homology machinery tracks how topological features (components, loops, voids) appear and disappear along this filtration.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#other-complexes",
+    "href": "lectures/02-simplicial-complexes.html#other-complexes",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "Other complexes",
+    "text": "Other complexes\n\n\n\n\n\n\n\n\nName\nIdea\nWhen to prefer\n\n\n\n\nČech complex C_\\varepsilon(X)\nk-simplex iff k+1 balls of radius \\varepsilon/2 have common intersection\nCaptures correct homotopy type (Nerve theorem) but expensive\n\n\nAlpha complex\nSubcomplex of the Delaunay triangulation\nSame guarantees as Čech, much cheaper in \\mathbb{R}^d, d small\n\n\nWitness complex\nBuilt on a landmark subset of X\nVery large point clouds\n\n\n\nPragmatically for ML-scale datasets: Vietoris–Rips is the default; Alpha if you need stronger theoretical guarantees and d \\le 3.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/02-simplicial-complexes.html#next",
+    "href": "lectures/02-simplicial-complexes.html#next",
+    "title": "2 · Simplicial complexes and filtrations",
+    "section": "Next",
+    "text": "Next\n→ Lecture 3 · Persistent homology and persistence diagrams",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · Simplicial complexes and filtrations"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html",
+    "href": "lectures/04-mapper.html",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "",
+    "text": "WarningStatus\n\n\n\nDraft outline. Full content to follow.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html#the-one-slide-pitch",
+    "href": "lectures/04-mapper.html#the-one-slide-pitch",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "The one-slide pitch",
+    "text": "The one-slide pitch\nPersistent homology gives a scalar summary (a persistence diagram). Mapper gives a graphical summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot and interact with.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html#the-construction-sketch",
+    "href": "lectures/04-mapper.html#the-construction-sketch",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "The construction (sketch)",
+    "text": "The construction (sketch)\nGiven a point cloud X \\subset \\mathbb{R}^d:\n\nChoose a lens (filter function) f : X \\to \\mathbb{R} (or \\mathbb{R}^k). Common choices: first PCA component, distance from centroid, eccentricity, an ML model’s output.\nCover the range of f by overlapping intervals (or rectangles if k &gt; 1).\nFor each interval I_j, cluster f^{-1}(I_j) \\subset X with any clustering algorithm.\nCreate one node per resulting cluster. Connect two nodes with an edge if their corresponding clusters share at least one point.\n\nThe resulting graph summarizes the connectivity structure of X as seen through the lens f.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html#why-practitioners-reach-for-it",
+    "href": "lectures/04-mapper.html#why-practitioners-reach-for-it",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "Why practitioners reach for it",
+    "text": "Why practitioners reach for it\n\nRuns on everything. You don’t need coordinates — just a lens function and a metric.\nInterpretable. You can colour nodes by any variable and see immediately which parts of the data look different.\nReveals loops and branching. A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html#the-caveats",
+    "href": "lectures/04-mapper.html#the-caveats",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "The caveats",
+    "text": "The caveats\n\nMapper has many hyperparameters (lens, cover, overlap, clusterer). Output varies substantially across choices. Report them.\nIt is not a substitute for persistent homology — the two carry different information.\nNot every pattern in a Mapper graph is a real feature; validate with resampling.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html#references",
+    "href": "lectures/04-mapper.html#references",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "References",
+    "text": "References\n\nG. Singh, F. Mémoli, G. Carlsson, Topological methods for the analysis of high dimensional data sets and 3d object recognition, SPBG 2007.\nKepler-Mapper — the standard Python implementation.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  },
+  {
+    "objectID": "lectures/04-mapper.html#next",
+    "href": "lectures/04-mapper.html#next",
+    "title": "4 · Mapper — a graph summary of a dataset",
+    "section": "Next",
+    "text": "Next\nReturn to the course home · or go to Lab 1 · GUDHI first contact",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Mapper — a graph summary of a dataset"
+    ]
+  }
+]
