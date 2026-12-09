@@ -1,0 +1,43 @@
+---
+title: "Resources"
+---
+
+## Software
+
+| Tool | What for | Link |
+|---|---|---|
+| **GUDHI** | Reference C++/Python library — complexes, persistence, Mapper, stability | <https://gudhi.inria.fr/> |
+| **Ripser.py** | Fast persistent homology for Vietoris–Rips | <https://ripser.scikit-tda.org/> |
+| **giotto-tda** | ML-focused TDA pipeline (scikit-learn interface) | <https://giotto-ai.github.io/> |
+| **Kepler-Mapper** | Mapper implementation in Python | <https://kepler-mapper.scikit-tda.org/> |
+| **persim** | Persistence diagram vectorization (landscapes, images, kernels) | <https://persim.scikit-tda.org/> |
+
+## Canonical references
+
+- G. Carlsson, *Topology and data*, **Bull. AMS 46** (2009), 255–308.
+- H. Edelsbrunner, J. Harer, *Computational Topology: An Introduction*, AMS, 2010.
+- T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge, 2022.
+- R. Ghrist, *Barcodes: the persistent topology of data*, Bull. AMS 45 (2008), 61–75.
+
+## Applied / ML-flavoured
+
+- C. M. Farrelly, Y. U. Gaba, *The Shape of Data: Geometry-Based Machine Learning and Data Analysis in R*, No Starch Press, 2024. [Publisher](https://nostarch.com/shapeofdata).
+- G. Carlsson, M. Vejdemo-Johansson, *Topological Data Analysis with Applications*, Cambridge, 2021.
+
+## Related courses on the AIRINA catalogue
+
+- [Algebraic topology](https://airina-labs.github.io/courses/academic/topologie-algebrique/) — the mathematical backbone of persistent homology
+- [General topology](https://airina-labs.github.io/courses/academic/topologie-generale/) — needed for the stability theorem's functional-analytic side
+- [Advanced point-set topology](https://airina-labs.github.io/courses/academic/topologie-ponctuelle-avancee/) — quasi-metrics and asymmetric generalisations
+
+## Datasets to practice on
+
+- **Scikit-learn's `make_circles`, `make_moons`**: synthetic, forces you to confront what persistence actually measures.
+- **UMAP of MNIST**: a real high-dimensional dataset where $H_1$ features correspond to digit-class loops.
+- **Protein structure point clouds** (PDB): see `biotite` for loading.
+
+## Suggested exercises
+
+1. Reproduce Lab 1 with different noise levels (`noise = 0.02, 0.08, 0.2`). At what noise level does the circle's $H_1$ feature become indistinguishable from the diagonal?
+2. Swap Vietoris–Rips for Alpha complex. What changes in runtime? In the diagram?
+3. Compute persistence on a PCA projection of a tabular dataset of your choice (Kaggle or your own). Report the top-3 longest-lived features in $H_0$ and $H_1$.

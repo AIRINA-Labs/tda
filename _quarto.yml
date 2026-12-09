@@ -1,0 +1,98 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!references/"
+    - "!drafts/"
+
+website:
+  title: "TDA — AIRINA Labs"
+  description: "Topological Data Analysis — a Quarto-based course by AIRINA Labs. Lectures on simplicial complexes, persistent homology, stability, Mapper — paired with runnable Python/GUDHI labs."
+  site-url: https://airina-labs.github.io/tda/
+  repo-url: https://github.com/AIRINA-Labs/tda
+  repo-actions: [edit, issue]
+  reader-mode: true
+  back-to-top-navigation: true
+  page-navigation: true
+  bread-crumbs: true
+
+  navbar:
+    background: primary
+    foreground: light
+    search: true
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Lectures"
+        menu:
+          - lectures/01-intro.qmd
+          - lectures/02-simplicial-complexes.qmd
+          - lectures/03-persistent-homology.qmd
+          - lectures/04-mapper.qmd
+      - text: "Labs"
+        menu:
+          - labs/01-gudhi-intro.qmd
+      - text: "Resources"
+        href: resources.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - text: "Catalogue"
+        href: https://airina-labs.github.io/courses/
+      - text: "AIRINA Labs"
+        href: https://airina-labs.github.io/AIRINA-Labs/
+      - icon: github
+        href: https://github.com/AIRINA-Labs/tda
+        aria-label: GitHub
+
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - text: "Overview"
+        href: index.qmd
+      - section: "Lectures"
+        contents:
+          - lectures/01-intro.qmd
+          - lectures/02-simplicial-complexes.qmd
+          - lectures/03-persistent-homology.qmd
+          - lectures/04-mapper.qmd
+      - section: "Labs"
+        contents:
+          - labs/01-gudhi-intro.qmd
+      - text: "Resources"
+        href: resources.qmd
+      - text: "About"
+        href: about.qmd
+
+  page-footer:
+    background: light
+    left: "Topological Data Analysis — a course by AIRINA Labs. Open-access, CC BY 4.0."
+    right:
+      - text: "Catalogue"
+        href: https://airina-labs.github.io/courses/
+      - icon: github
+        href: https://github.com/AIRINA-Labs/tda
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/styles.css
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    code-fold: false
+    code-tools: true
+    smooth-scroll: true
+    anchor-sections: true
+    html-math-method: katex
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false

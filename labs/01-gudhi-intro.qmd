@@ -1,0 +1,68 @@
+---
+title: "Lab 1 · GUDHI first contact"
+subtitle: "Compute a persistence diagram on a toy point cloud"
+---
+
+## Goal
+
+Build a Vietoris–Rips filtration on a noisy circle in $\mathbb{R}^2$ and read the persistence diagram. By the end, you should see **one long-lived $H_1$ feature** (the circle's loop) stand far away from the diagonal — that's TDA detecting the hole.
+
+## Setup
+
+```python
+# Install if needed:
+# pip install gudhi numpy matplotlib
+import numpy as np
+import matplotlib.pyplot as plt
+import gudhi
+```
+
+## Generate a noisy circle
+
+```python
+rng = np.random.default_rng(42)
+n = 120
+theta = rng.uniform(0, 2 * np.pi, size=n)
+radius = 1.0
+noise = 0.08
+X = np.stack(
+    [radius * np.cos(theta) + noise * rng.standard_normal(n),
+     radius * np.sin(theta) + noise * rng.standard_normal(n)],
+    axis=1,
+)
+
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.scatter(X[:, 0], X[:, 1], s=14, color="#2D6A4F")
+ax.set_aspect("equal"); ax.set_title("Noisy circle — 120 points"); ax.axis("off")
+plt.show()
+```
+
+## Build the Vietoris–Rips complex and compute persistence
+
+```python
+rips = gudhi.RipsComplex(points=X, max_edge_length=2.0)
+st = rips.create_simplex_tree(max_dimension=2)
+diag = st.persistence()
+
+# Inspect: expect one long H_1 bar
+for dim, (b, d) in diag[:15]:
+    print(f"H_{dim}: birth={b:.3f}, death={'inf' if d == float('inf') else f'{d:.3f}'}")
+```
+
+## Plot the persistence diagram
+
+```python
+gudhi.plot_persistence_diagram(diag, legend=True)
+plt.title("Persistence diagram — noisy circle")
+plt.show()
+```
+
+You should see one $H_1$ point sitting high above the diagonal (the loop), and many $H_0$ points dying near each other (the components merging as the scale grows).
+
+## Why this matters
+
+The same three-step pipeline (point cloud → filtration → persistence) works on any metric space. For a 10,000-point embedding from a transformer, swap in `max_edge_length` appropriate to the embedding scale and run on a subsample — Ripser.py handles that scale more efficiently than GUDHI.
+
+## Next
+
+Try the same pipeline on your own point cloud — PCA of a tabular dataset, UMAP of embeddings, a subsample from a time-series state-space reconstruction. Compare the persistence diagrams under resampling; the features that persist are the stable ones.

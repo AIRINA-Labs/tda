@@ -1,0 +1,52 @@
+---
+title: "2 · Simplicial complexes and filtrations"
+subtitle: "From a point cloud to a combinatorial object you can reason about"
+---
+
+## Simplices
+
+A *$k$-simplex* is the convex hull of $k+1$ affinely independent points in $\mathbb{R}^d$. The small cases:
+
+- 0-simplex: a vertex.
+- 1-simplex: an edge.
+- 2-simplex: a filled triangle.
+- 3-simplex: a solid tetrahedron.
+
+A **simplicial complex** $K$ is a finite collection of simplices satisfying:
+
+1. If $\sigma \in K$ and $\tau$ is a face of $\sigma$, then $\tau \in K$ (closure under taking faces).
+2. The intersection of any two simplices in $K$ is either empty or a face of both.
+
+::: {.callout-note}
+### Why this is the right data structure
+A simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.
+:::
+
+## The Vietoris–Rips complex
+
+Given a point cloud $X = \{x_1, \ldots, x_n\} \subset \mathbb{R}^d$ and a scale $\varepsilon > 0$, the **Vietoris–Rips complex** $\text{VR}_\varepsilon(X)$ has:
+
+- One $0$-simplex per point $x_i$.
+- One $k$-simplex $[x_{i_0}, \ldots, x_{i_k}]$ for every subset of $k+1$ points whose pairwise distances are all $\le \varepsilon$.
+
+As $\varepsilon$ grows from $0$ to $\infty$, we get a nested sequence of complexes:
+
+$$
+\varnothing \subset \text{VR}_{\varepsilon_1}(X) \subset \text{VR}_{\varepsilon_2}(X) \subset \cdots
+$$
+
+This nested sequence is called a **filtration**. The persistent homology machinery tracks how topological features (components, loops, voids) appear and disappear along this filtration.
+
+## Other complexes
+
+| Name | Idea | When to prefer |
+|---|---|---|
+| Čech complex $C_\varepsilon(X)$ | $k$-simplex iff $k+1$ balls of radius $\varepsilon/2$ have common intersection | Captures correct homotopy type (Nerve theorem) but expensive |
+| Alpha complex | Subcomplex of the Delaunay triangulation | Same guarantees as Čech, much cheaper in $\mathbb{R}^d$, $d$ small |
+| Witness complex | Built on a *landmark* subset of $X$ | Very large point clouds |
+
+Pragmatically for ML-scale datasets: **Vietoris–Rips** is the default; **Alpha** if you need stronger theoretical guarantees and $d \le 3$.
+
+## Next
+
+→ [Lecture 3 · Persistent homology and persistence diagrams](03-persistent-homology.qmd)

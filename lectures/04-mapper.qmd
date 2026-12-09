@@ -1,0 +1,45 @@
+---
+title: "4 · Mapper — a graph summary of a dataset"
+subtitle: "A different angle: compress a point cloud into a graph you can look at"
+---
+
+::: {.callout-warning}
+### Status
+Draft outline. Full content to follow.
+:::
+
+## The one-slide pitch
+
+Persistent homology gives a *scalar summary* (a persistence diagram). **Mapper** gives a *graphical* summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot and interact with.
+
+## The construction (sketch)
+
+Given a point cloud $X \subset \mathbb{R}^d$:
+
+1. Choose a **lens** (filter function) $f : X \to \mathbb{R}$ (or $\mathbb{R}^k$). Common choices: first PCA component, distance from centroid, eccentricity, an ML model's output.
+2. **Cover** the range of $f$ by overlapping intervals (or rectangles if $k > 1$).
+3. For each interval $I_j$, cluster $f^{-1}(I_j) \subset X$ with any clustering algorithm.
+4. Create one **node** per resulting cluster. Connect two nodes with an **edge** if their corresponding clusters share at least one point.
+
+The resulting graph summarizes the connectivity structure of $X$ as seen through the lens $f$.
+
+## Why practitioners reach for it
+
+- **Runs on everything.** You don't need coordinates — just a lens function and a metric.
+- **Interpretable.** You can colour nodes by any variable and see immediately which parts of the data look different.
+- **Reveals loops and branching.** A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.
+
+## The caveats
+
+- Mapper has **many hyperparameters** (lens, cover, overlap, clusterer). Output varies substantially across choices. Report them.
+- It is not a substitute for persistent homology — the two carry different information.
+- Not every pattern in a Mapper graph is a real feature; validate with resampling.
+
+## References
+
+- G. Singh, F. Mémoli, G. Carlsson, *Topological methods for the analysis of high dimensional data sets and 3d object recognition*, SPBG 2007.
+- [Kepler-Mapper](https://kepler-mapper.scikit-tda.org/) — the standard Python implementation.
+
+## Next
+
+Return to the [course home](../index.qmd) · or go to [Lab 1 · GUDHI first contact](../labs/01-gudhi-intro.qmd)

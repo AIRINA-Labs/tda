@@ -1,0 +1,35 @@
+---
+title: "3 · Persistent homology and persistence diagrams"
+subtitle: "Features that persist across scales — the central object of TDA"
+---
+
+::: {.callout-warning}
+### Status
+In-progress draft. Core definitions below are stable; numerical example coming.
+:::
+
+## The intuition first
+
+A persistent homology pipeline takes a filtration (growing simplicial complexes) and produces a **persistence diagram**: a set of points $(b_i, d_i)$ in the extended plane, one per topological feature. $b_i$ is the scale at which the feature *appeared* (birth); $d_i$ is the scale at which it *disappeared* (death). Points far from the diagonal are long-lived features (likely signal); points near the diagonal are short-lived (likely noise).
+
+## Why it works
+
+- $H_0$ tracks **connected components**. Births at $\varepsilon = 0$ (every point is its own component); deaths when two components merge.
+- $H_1$ tracks **loops**. Births when an edge closes a loop; deaths when the loop is filled by a 2-simplex.
+- $H_k$ for $k \ge 2$ tracks higher-dimensional voids.
+
+The algorithm computes this efficiently by reducing a boundary matrix. See [Edelsbrunner & Harer, Chapter VII] for the full account.
+
+## The stability theorem (brief statement)
+
+Let $f, g : X \to \mathbb{R}$ be two filtration functions on the same complex $X$. Then
+
+$$
+d_B(\text{Dgm}(f), \text{Dgm}(g)) \ \le \ \|f - g\|_\infty.
+$$
+
+In plain English: small perturbations of the input produce small perturbations of the persistence diagram (in bottleneck distance). This is the theorem that makes TDA usable on noisy data.
+
+## Next
+
+→ [Lab 1 · GUDHI first contact](../labs/01-gudhi-intro.qmd) — compute a persistence diagram on a toy point cloud.

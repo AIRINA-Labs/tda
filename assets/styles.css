@@ -1,0 +1,36 @@
+/* AIRINA Labs — TDA course site · light brand touches on top of the cosmo theme */
+
+:root {
+  --airina-forest: #2D6A4F;
+  --airina-orange: #C97A1F;
+  --airina-cream:  #F2EBD3;
+}
+
+/* Brand the primary nav */
+.navbar.bg-primary, .navbar-dark.bg-primary {
+  background-color: var(--airina-forest) !important;
+}
+
+/* Section headers get a subtle left border in forest */
+.quarto-section-identifier { display: none; }
+h2 {
+  border-left: 3px solid var(--airina-forest);
+  padding-left: 0.6rem;
+  margin-top: 2.2rem;
+}
+
+/* Callouts: warm the accent slightly toward orange */
+.callout-note { border-left-color: var(--airina-forest); }
+.callout-warning { border-left-color: var(--airina-orange); }
+
+/* Table of contents in forest instead of grey */
+#TOC a.active, #TOC a:hover { color: var(--airina-forest); }
+
+/* Code copy button in orange on hover */
+.code-copy-button:hover { color: var(--airina-orange); }
+
+/* Footer: cream background, small-caps */
+.page-footer {
+  background: var(--airina-cream) !important;
+  font-family: system-ui, -apple-system, sans-serif;
+}

@@ -1,0 +1,53 @@
+---
+title: "Topological Data Analysis"
+subtitle: "A course by AIRINA Labs — lectures + runnable Python/GUDHI labs"
+author: "AIRINA Labs"
+date: last-modified
+listing:
+  - id: lectures-list
+    contents:
+      - lectures/*.qmd
+    type: table
+    fields: [title, subtitle]
+    sort: "filename"
+    sort-ui: false
+    filter-ui: false
+  - id: labs-list
+    contents:
+      - labs/*.qmd
+    type: table
+    fields: [title, subtitle]
+    sort: "filename"
+    sort-ui: false
+    filter-ui: false
+format:
+  html:
+    toc: false
+    page-layout: full
+---
+
+## What this course is
+
+Topological Data Analysis (TDA) studies the **shape of data** — properties that persist under continuous deformation, and therefore survive the kind of noise that smooths out point-cloud distributions. The techniques come from algebraic topology; the applications come from everywhere that geometric structure carries information: cybersecurity signal, biomedical imaging, financial markets, high-dimensional embedding spaces inside neural networks.
+
+This course goes from the construction of simplicial complexes on a point cloud through **persistent homology**, the **stability theorem**, and the **Mapper algorithm**, with Python labs using GUDHI and Ripser. It is open access and assumes real analysis and linear algebra at the undergraduate level; prior topology is helpful but not required.
+
+## How to use this site
+
+- **Lectures** cover the mathematics with figures, proofs, and small illustrative computations.
+- **Labs** are runnable Python notebooks — each lab builds a piece of a TDA pipeline you can re-use on your own data.
+- **Resources** collects standard references (books, software, course material on the broader catalogue).
+
+## Lectures
+
+::: {#lectures-list}
+:::
+
+## Labs
+
+::: {#labs-list}
+:::
+
+## Where this fits
+
+This site is the dedicated home of one course from the [AIRINA Labs catalogue](https://airina-labs.github.io/courses/). For the full list of 43 courses (academic + applied tracks, bilingual FR/EN), see the catalogue.

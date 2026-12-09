@@ -1,0 +1,44 @@
+---
+title: "About this course"
+---
+
+## Scope and audience
+
+This is a graduate-level course on **Topological Data Analysis**, delivered open-access by [AIRINA Labs](https://airina-labs.github.io/AIRINA-Labs/). It sits in the catalogue's *applied* track, alongside geometric deep learning, reinforcement learning, and MLOps — and it pulls directly on the *academic* track (general topology, algebraic topology) for its foundations.
+
+## Prerequisites
+
+| Topic | Level needed |
+|---|---|
+| Real analysis | Undergraduate, sequences/continuity |
+| Linear algebra | Undergraduate, vector spaces + linear maps |
+| Topology | Helpful (open sets, continuity, compactness) — not required |
+| Python | Enough to read and modify a short script |
+
+## Software
+
+Labs use [GUDHI](https://gudhi.inria.fr/), [Ripser.py](https://ripser.scikit-tda.org/), and [giotto-tda](https://giotto-ai.github.io/). The lab environment is pinned in [`environment.yml`](https://github.com/AIRINA-Labs/tda/blob/main/environment.yml) (to add) — install with `conda env create -f environment.yml`, then `conda activate tda`.
+
+## Licence
+
+Content (lectures + labs) is under **Creative Commons BY 4.0**. Code is **MIT**. Both allow reuse with attribution.
+
+## Citation
+
+If you use material from this course in teaching or research, please cite as:
+
+```bibtex
+@misc{airina2026tda,
+  title        = {Topological Data Analysis},
+  author       = {{AIRINA Labs}},
+  year         = {2026},
+  howpublished = {\url{https://airina-labs.github.io/tda/}},
+  note         = {Open-access course site, continually updated}
+}
+```
+
+## Related material
+
+- [Full AIRINA Labs course catalogue](https://airina-labs.github.io/courses/) — 43 courses, bilingual FR/EN
+- [TDA lecture notes PDF (FR + EN)](https://airina-labs.github.io/courses/applied/tda/) — the self-contained textbook companion to this site
+- [AIRINA Labs flagship](https://airina-labs.github.io/AIRINA-Labs/) — the research and training organization hosting this course

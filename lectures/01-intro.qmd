@@ -1,0 +1,41 @@
+---
+title: "1 · Why topology, for data?"
+subtitle: "The shape of data and what survives noise"
+---
+
+## The one-line pitch
+
+**Topology is the geometry that survives continuous deformation.** When your data is a point cloud in some ambient space — a transaction log in $\mathbb{R}^d$, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.
+
+## Three motivating problems
+
+1. **Noisy class separation.** Two classes of points in $\mathbb{R}^d$ look linearly inseparable to any linear classifier, but one class forms a ring and the other fills its interior. A persistence diagram sees that the ring has a 1-dimensional hole; the filled class does not. One topological feature, perfect class separation.
+
+2. **Stability under perturbation.** Add Gaussian noise of standard deviation $\varepsilon$ to each point. Persistence diagrams move by at most $\varepsilon$ in the bottleneck distance — the **stability theorem**. Few other data-analysis pipelines come with a theorem like that.
+
+3. **Non-Euclidean data.** A graph of financial correlations, a 3D mesh of a blood vessel, a point cloud sampled from a $k$-dimensional manifold embedded in $\mathbb{R}^{128}$. All of these have a natural notion of neighborhood and no natural notion of coordinates. TDA pipelines run on all of them identically.
+
+## Where we're going (course arc)
+
+Four lectures build the pipeline end-to-end:
+
+| # | Lecture | What you can do after |
+|---|---|---|
+| 1 | *Why topology, for data?* (this page) | Articulate when a TDA pipeline is worth trying |
+| 2 | Simplicial complexes & filtrations | Construct a Vietoris-Rips complex on a point cloud |
+| 3 | Persistent homology & diagrams | Compute H₀ and H₁ with GUDHI, read the barcode |
+| 4 | Mapper | Build a graph summary of a dataset and interpret its loops |
+
+Each lecture has one or two lab notebooks that run on your own data.
+
+## Further reading
+
+The canonical references, in increasing order of commitment:
+
+- **Short survey.** G. Carlsson, *Topology and data*, Bull. AMS 46 (2009), 255–308. 50 pages, gives you the intuition.
+- **Textbook.** H. Edelsbrunner & J. Harer, *Computational Topology: An Introduction*, AMS 2010. 240 pages, proofs included.
+- **Applied textbook.** T. K. Dey & Y. Wang, *Computational Topology for Data Analysis*, Cambridge 2022. Current reference for the field.
+
+## Next
+
+→ [Lecture 2 · Simplicial complexes and filtrations](02-simplicial-complexes.qmd)
