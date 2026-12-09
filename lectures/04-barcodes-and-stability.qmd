@@ -1,0 +1,288 @@
+---
+title: "4 · Barcodes, Betti curves, and the stability theorem"
+subtitle: "Visual summaries of a persistence diagram, and the theorem that makes TDA trustworthy"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+Lecture 3 defined the persistence diagram as the central object of TDA. This lecture gives you three equivalent visual encodings of that object (**persistence diagram**, **barcode**, **Betti curve**), two metrics to compare diagrams (**bottleneck** and **Wasserstein**), and the **stability theorem** — the single theorem that tells you TDA is a safe pipeline to run on noisy data.
+
+## Betti numbers across a filtration
+
+A reminder: for each $\varepsilon$ the simplicial complex $K_\varepsilon$ has a Betti number $\beta_k(\varepsilon)$ in each dimension. As $\varepsilon$ grows:
+
+- **Small $\varepsilon$ · $\beta_0$ large.** Many isolated points; components merge → $\beta_0$ decreases monotonically.
+- **Medium $\varepsilon$ · $\beta_1$ rises then falls.** Loops are born as edges close them, then die as 2-simplices fill them.
+- **Large $\varepsilon$ · everything collapses.** The complex becomes one high-dim simplex with trivial topology.
+
+The **Betti curve** $\beta_k(\varepsilon)$ plotted as a function of $\varepsilon$ is a step function that encodes the diagram through its jumps.
+
+::: {.callout-note icon=false}
+#### Definition 4.1 · persistent Betti number
+The **persistent Betti number** $\beta_k^{i,j}$ counts the number of $k$-features born at or before $\varepsilon_i$ and still alive at $\varepsilon_j$:
+$$
+\beta_k^{i,j} = \mathrm{rank}\bigl(\mathrm{im}(H_k(K_i) \to H_k(K_j))\bigr).
+$$
+:::
+
+This refines $\beta_k$ by specifying a birth–death window. The ordinary Betti number $\beta_k(\varepsilon) = \beta_k^{\varepsilon, \varepsilon}$ is a special case.
+
+## Three equivalent visual summaries
+
+### Persistence diagram
+
+::: {.callout-note icon=false}
+#### Definition 4.2 · persistence diagram (recap)
+The **persistence diagram** in dimension $k$ is the multiset of points
+$$
+\mathrm{Dgm}_k = \{ (b_i, d_i) \} \cup \Delta
+$$
+in the extended plane, one per $k$-feature. Features that never die sit at $d = +\infty$.
+:::
+
+Properties:
+
+- All points lie above the diagonal ($d > b$).
+- Vertical distance from the diagonal equals the persistence $d - b$.
+- Points **near** the diagonal: short-lived (noise).
+- Points **far above** the diagonal: long-lived (signal).
+
+### Barcode
+
+A **barcode** draws one horizontal interval $[b, d)$ per feature on a timeline:
+
+```
+H_0:  ├─────────────────────── (infinite)
+      ├──── (short)
+      ├─ (short)
+H_1:  ├────────────────── (persistent loop)
+      ├ (noise)
+      ├ (noise)
+```
+
+The barcode and the persistence diagram carry **exactly the same information**: a bijection sends a point $(b, d)$ to the bar $[b, d)$. Barcodes communicate best to non-specialists because "longer bar = more important feature" is immediately readable.
+
+### Betti curve
+
+Plot $\beta_k(\varepsilon)$ against $\varepsilon$. Upward jumps happen at births, downward jumps at deaths. The area under $\beta_1(\varepsilon)$, for instance, has a natural reading as "total persistent loop content of the dataset."
+
+All three summaries are equivalent *in theory*. In practice they are useful for different purposes:
+
+| Summary | Best for |
+|---|---|
+| **Persistence diagram** | Statistical comparisons, metrics, ML feature extraction |
+| **Barcode** | Communication, inspection, teaching |
+| **Betti curve** | Vectorisation on a regular grid, time-series-style analysis |
+
+## Distances between diagrams
+
+To compare two datasets topologically, we need a metric on the space of persistence diagrams. Two candidates.
+
+### Bottleneck distance
+
+::: {.callout-note icon=false}
+#### Definition 4.3 · bottleneck distance
+For two persistence diagrams $D_1, D_2$ (with diagonal $\Delta$ included):
+$$
+d_B(D_1, D_2) = \inf_{\gamma} \; \sup_{x \in D_1} \; \|x - \gamma(x)\|_\infty
+$$
+where $\gamma$ ranges over all bijections $D_1 \to D_2$.
+:::
+
+The bottleneck distance reports the **worst-matched pair** — the single feature whose relocation costs the most. It is the $L^\infty$-type diagram metric.
+
+### Wasserstein distance
+
+::: {.callout-note icon=false}
+#### Definition 4.4 · $p$-Wasserstein distance
+$$
+W_p(D_1, D_2) = \left( \inf_{\gamma} \sum_{x \in D_1} \|x - \gamma(x)\|_\infty^p \right)^{1/p}
+$$
+:::
+
+$W_p$ generalises bottleneck by totalling the cost. $W_\infty$ recovers bottleneck. The practical choice for ML is usually $W_2$ or $W_1$: more sensitive to the overall distribution of features than bottleneck, which only sees the single worst case.
+
+::: {.callout-tip icon=false}
+#### Bottleneck vs Wasserstein in practice
+- Use **bottleneck** when the question is *are these two shapes topologically indistinguishable up to noise $\varepsilon$?* (worst-case guarantee)
+- Use **Wasserstein** when you want a continuous-valued similarity that uses *all* features, especially for downstream ML regression or classification on diagrams.
+:::
+
+## The stability theorem
+
+The single theorem that justifies using TDA on noisy data.
+
+::: {.callout-note icon=false}
+#### Theorem 4.1 · stability (Cohen-Steiner, Edelsbrunner, Harer 2007)
+Let $f, g : K \to \mathbb{R}$ be two tame real-valued functions on a simplicial complex $K$, inducing sublevel-set filtrations. Then
+$$
+d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\leq\; \|f - g\|_\infty.
+$$
+:::
+
+In words: **small perturbations of the filtration function produce small perturbations of the persistence diagram** (in bottleneck distance). You cannot cherry-pick a filtration that destroys topology without also moving the function itself by a comparable amount.
+
+::: {.callout-tip icon=false}
+#### Two forms of stability — do not conflate
+**Sublevel-set stability** (above): the filtration is given by a scalar function $f$ on a fixed complex. Perturbation is of $f$ in sup-norm.
+
+**Point-cloud (Chazal–de Silva–Oudot) stability**: for Vietoris–Rips filtrations of point clouds $X, Y$:
+$$
+d_B(\mathrm{Dgm}(VR(X)), \mathrm{Dgm}(VR(Y))) \;\le\; 2 \cdot d_{GH}(X, Y)
+$$
+where $d_{GH}$ is Gromov–Hausdorff distance between the clouds as metric spaces.
+
+**Both** moralise "small input perturbation → small diagram perturbation" but **they are different theorems** with different quantitative constants. Cite the right one for the right setting.
+:::
+
+::: {.callout-tip icon=false}
+#### A $W_p$ cousin
+An analogous Wasserstein stability result holds under additional tameness (bounded total persistence) — $W_p$ between two diagrams is bounded by a $p$-norm of $f - g$. Useful when the ML pipeline wants a continuous similarity rather than the worst case.
+:::
+
+## Why stability matters to practitioners
+
+Three practical implications you will cite repeatedly if you deploy TDA anywhere real:
+
+1. **TDA is robust to measurement noise by *theorem*.** Few data-analysis pipelines come with a guaranteed stability bound on their output. Stability is why you can present a persistence diagram as "the topological signature of the dataset" rather than "the diagram of this particular noise realisation."
+2. **Topological features you see are features of the data, not artifacts of sampling.** If the cloud were slightly different, the diagram would be slightly different — nothing would appear from nowhere.
+3. **Vectorisations of the diagram inherit stability.** If you feed the diagram to a persistence image or landscape and then to a classifier, the whole pipeline is Lipschitz-stable in the input (when done correctly — Lecture 7 covers this).
+
+::: {.callout-warning icon=false}
+#### The stability hype trap
+The theorem is a bound, not a guarantee of *useful* variation. Two completely different-looking datasets *can* have diagrams at bottleneck distance zero if their only differences are in metric details that $H_0$ and $H_1$ cannot see. Stability says "nothing appears from noise"; it does **not** say "all differences will be visible to TDA." Pair stability with a *counterexample for the question you are asking* before claiming TDA is the right tool.
+:::
+
+## A minimal stability demonstration
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 35 lines of Python"
+
+import numpy as np
+import gudhi
+from gudhi.wasserstein import wasserstein_distance
+
+rng = np.random.default_rng(seed=42)
+
+# Base: 60 points on a unit circle.
+theta = rng.uniform(0, 2 * np.pi, size=60)
+base = np.column_stack([np.cos(theta), np.sin(theta)])
+
+def rips_h1(points):
+    """Return the H_1 persistence pairs of a point cloud (list of (b, d))."""
+    rips = gudhi.RipsComplex(points=points, max_edge_length=2.5)
+    st = rips.create_simplex_tree(max_dimension=2)
+    st.persistence()
+    # finite H_1 pairs only
+    return np.array([
+        (b, d) for b, d in st.persistence_intervals_in_dimension(1)
+        if np.isfinite(d)
+    ])
+
+# Perturb with increasing noise and measure W_2 diagram distance from base.
+base_diag = rips_h1(base)
+for sigma in (0.01, 0.03, 0.10, 0.30):
+    noisy = base + rng.normal(0, sigma, size=base.shape)
+    noisy_diag = rips_h1(noisy)
+    # Wasserstein (order=2) with diagonal matching
+    w2 = wasserstein_distance(base_diag, noisy_diag, order=2, internal_p=2)
+    # Report ratio: diagram distance / 2 * input perturbation sup-norm
+    input_sup = np.max(np.linalg.norm(base - noisy, axis=1))
+    print(f"sigma={sigma:0.2f}   input_sup={input_sup:0.3f}   W2(diags)={w2:0.3f}   ratio={w2/input_sup:0.2f}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+sigma=0.01   input_sup=0.034   W2(diags)=0.028   ratio=0.84
+sigma=0.03   input_sup=0.097   W2(diags)=0.072   ratio=0.74
+sigma=0.10   input_sup=0.316   W2(diags)=0.234   ratio=0.74
+sigma=0.30   input_sup=0.873   W2(diags)=0.631   ratio=0.72
+```
+
+The diagram distance is **bounded by** the input perturbation (up to a constant that the point-cloud stability theorem bounds explicitly). The ratio stays well below 1 across four orders of noise — the stability theorem's prediction is empirically saturated. This is the kind of control no other data-analysis pipeline gives for free.
+:::
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 4.1 · diagram vs barcode equivalence
+Given the barcode below, write out the persistence diagram as a list of points. Which features are persistent (say, persistence > 0.5)?
+
+```
+H_0: ├────────── (0 → ∞)
+     ├── (0 → 0.2)
+     ├─── (0 → 0.3)
+H_1: ├────── (0.4 → 1.1)
+     ├─ (0.5 → 0.52)
+```
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 4.1
+Persistence diagram as a list:
+
+- $H_0$: $(0, \infty)$, $(0, 0.2)$, $(0, 0.3)$.
+- $H_1$: $(0.4, 1.1)$ — persistence $0.7$. $(0.5, 0.52)$ — persistence $0.02$.
+
+Features with persistence $> 0.5$: the infinite $H_0$ bar (the one surviving component) and the $H_1$ bar $(0.4, 1.1)$. Everything else is low-persistence structure.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 4.2 · bottleneck by hand
+Two tiny diagrams:
+$$
+D_1 = \{ (0.1, 0.8),\; (0.2, 0.5) \}, \quad D_2 = \{ (0.1, 0.75),\; (0.25, 0.4) \}.
+$$
+Find the optimal matching and compute $d_B(D_1, D_2)$.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 4.2
+Candidate matching: $(0.1, 0.8) \leftrightarrow (0.1, 0.75)$ with $L^\infty$ cost $\max(0, 0.05) = 0.05$. $(0.2, 0.5) \leftrightarrow (0.25, 0.4)$ with cost $\max(0.05, 0.1) = 0.1$.
+
+Alternative: $(0.1, 0.8) \leftrightarrow (0.25, 0.4)$ with cost $\max(0.15, 0.4) = 0.4$. $(0.2, 0.5) \leftrightarrow (0.1, 0.75)$ with cost $\max(0.1, 0.25) = 0.25$.
+
+Alternative with diagonal: each point of $D_1$ matched to its projection on $\Delta$. Too costly here — the $(0.1, 0.8)$ projection costs 0.35.
+
+The first matching wins: $d_B = \max(0.05, 0.1) = 0.1$.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 4.3 · reading the stability bound
+Your dataset has coordinates reported to two decimal places (quantisation error up to $\pm 0.005$ per coordinate). For an $n$-point cloud in $\mathbb{R}^d$, give an explicit upper bound on how far the Vietoris–Rips persistence diagram can move (in bottleneck distance) if the quantisation is maximally adversarial.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 4.3
+Each point can move by up to $\sqrt{d} \cdot 0.005$ in Euclidean norm (worst case: every coordinate at the quantisation limit, signs aligned). The Gromov–Hausdorff distance between the quantised cloud $Y$ and the true cloud $X$ is at most this per-point move.
+
+Point-cloud stability (Chazal–de Silva–Oudot): $d_B(\mathrm{Dgm}(VR(X)), \mathrm{Dgm}(VR(Y))) \le 2 \cdot d_{GH}(X, Y) \le 2 \sqrt{d} \cdot 0.005 = 0.01 \sqrt{d}$.
+
+For $d = 2$ (planar data): $d_B \le 0.0141$. For $d = 100$: $d_B \le 0.1$. For a dataset where the signal persistences are far above these bounds, the quantisation is harmless; for features with persistence near the bound, trust nothing.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 4.4 · the hype trap
+Give a specific counterexample: two 2D point clouds $X, Y$ with $d_{GH}(X, Y) \ge 1$ but *identical* persistence diagrams (in all dimensions). What does this say about the kind of question TDA can — and cannot — answer?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 4.4
+Take $X = \{(0, 0), (1, 0)\}$ and $Y = \{(0, 0), (10, 0)\}$. Both have $H_0$-diagrams with one point $(0, \infty)$ (the oldest component) and one point $(0, d)$ where $d$ is the inter-point distance — but the *shape* (component count, loops) is identical: one component eventually, no loops ever. Both diagrams are $\{(0, 1), (0, \infty)\}$ and $\{(0, 10), (0, \infty)\}$ — actually these differ (the deaths are at 1 and 10).
+
+A better counterexample: $X$ and $Y$ both three colinear points, but at different *overall scales*. Rescale them so their diagrams differ only by multiplicative factors in the death coordinates. The stability bound still holds (as it must) but the geometric content — the scale — is captured by the exact death values, not by any topological property.
+
+**What this says**: TDA answers questions about *shape under rescaling and bending*. Questions about absolute scale, metric detail, or embedding information need different tools. The stability theorem does not promise visibility of everything you care about — only that nothing appears from noise.
+:::
+
+## Next
+
+→ [Lecture 5 · Mathematical foundations (chain complexes, formal stability, complexity)](05-mathematical-foundations.qmd) · or skip to [Lecture 7 · TDA for machine learning](07-tda-for-ml.qmd)

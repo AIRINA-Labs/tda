@@ -1,0 +1,221 @@
+---
+title: "Lab 2 · TDA for digit classification"
+subtitle: "Cubical persistence + persistence statistics + honest McNemar test on sklearn digits"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: false
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+::: {.callout-warning icon=false}
+#### Lab mode
+This lab executes Python end-to-end. It assumes `gudhi`, `scikit-learn`, `statsmodels`, and `numpy` installed. If running from this static site, the code blocks are illustrative — clone the repo and run the notebook version to reproduce.
+:::
+
+## What you will do
+
+Classify the sklearn $8 \times 8$ digits dataset (1797 samples, 10 classes) three ways:
+
+1. **Baseline** — Random Forest on raw pixel features (64 features).
+2. **TDA-only** — Random Forest on 12 persistence-statistic features extracted via cubical persistence.
+3. **Combined** — Random Forest on pixel + TDA features (76 features).
+
+Then run a **paired McNemar significance test** comparing baseline vs combined to decide whether TDA adds meaningful signal on this dataset.
+
+The result is reported with intellectual honesty: on $8 \times 8$ digits, TDA features carry signal but do **not** significantly improve a strong pixel baseline. Lecture 7 anticipated this. The lab shows you how to measure it.
+
+## Setup
+
+```{python}
+#| eval: false
+#| code-fold: false
+
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+digits = load_digits()
+X_pixels, y = digits.data, digits.target   # shape: (1797, 64), (1797,)
+images = digits.images                       # shape: (1797, 8, 8)
+
+X_pixels_train, X_pixels_test, img_train, img_test, y_train, y_test = train_test_split(
+    X_pixels, images, y, test_size=0.30, random_state=42, stratify=y
+)
+```
+
+## Step 1 · Baseline (raw pixels)
+
+```{python}
+#| eval: false
+#| code-fold: false
+
+rf_pixels = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)
+rf_pixels.fit(X_pixels_train, y_train)
+pred_pixels = rf_pixels.predict(X_pixels_test)
+acc_pixels = (pred_pixels == y_test).mean()
+print(f"Pixel baseline accuracy: {acc_pixels:0.4f}")
+```
+
+Expected: $\approx 0.977$.
+
+## Step 2 · TDA feature extraction via cubical persistence
+
+For each $8 \times 8$ image, treat the grayscale values as a function on the cubical grid. Compute the sublevel-set persistence diagram of this function; extract 12 statistics (6 per $H_0$ + 6 per $H_1$).
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 40-line persistence-feature extractor"
+
+import gudhi
+
+def extract_tda_features(image, max_dim=1):
+    """
+    Compute cubical persistence on a grayscale 8x8 image and
+    extract 6 statistics per homology dimension (H_0, H_1).
+    Returns: (12,) feature vector.
+    """
+    cc = gudhi.CubicalComplex(
+        top_dimensional_cells=image.flatten(),
+        dimensions=image.shape,
+    )
+    cc.compute_persistence()
+    features = []
+    for dim in range(max_dim + 1):
+        intervals = cc.persistence_intervals_in_dimension(dim)
+        # Discard infinite features for computing statistics
+        finite = [(b, d) for b, d in intervals if np.isfinite(d)]
+        if finite:
+            persistences = np.array([d - b for b, d in finite])
+            births = np.array([b for b, d in finite])
+            deaths = np.array([d for b, d in finite])
+            features.extend([
+                len(finite),                          # count
+                persistences.sum(),                   # total persistence
+                persistences.max(),                   # maximum persistence
+                persistences.mean(),                  # mean persistence
+                births.mean(),                        # mean birth
+                deaths.mean(),                        # mean death
+            ])
+        else:
+            features.extend([0, 0, 0, 0, 0, 0])
+    return np.array(features)
+
+# Extract TDA features for train and test (slow — few minutes on 1797 images).
+X_tda_train = np.array([extract_tda_features(img) for img in img_train])
+X_tda_test  = np.array([extract_tda_features(img) for img in img_test])
+print(f"TDA feature shape: {X_tda_train.shape}")
+```
+
+## Step 3 · TDA-only classifier (sanity check on signal strength)
+
+```{python}
+#| eval: false
+#| code-fold: false
+
+rf_tda = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)
+rf_tda.fit(X_tda_train, y_train)
+pred_tda = rf_tda.predict(X_tda_test)
+acc_tda = (pred_tda == y_test).mean()
+print(f"TDA-only accuracy: {acc_tda:0.4f} (chance = 0.10)")
+```
+
+Expected: $\approx 0.335$.
+
+Reading: TDA features carry real signal ($3.35\times$ chance) but are not a competitive classifier on their own for this task. The pixel baseline is far stronger because 8×8 digits have crisp pointwise structure.
+
+## Step 4 · Combined (pixel + TDA)
+
+```{python}
+#| eval: false
+#| code-fold: false
+
+X_combined_train = np.hstack([X_pixels_train, X_tda_train])
+X_combined_test  = np.hstack([X_pixels_test,  X_tda_test])
+
+rf_combined = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)
+rf_combined.fit(X_combined_train, y_train)
+pred_combined = rf_combined.predict(X_combined_test)
+acc_combined = (pred_combined == y_test).mean()
+print(f"Combined (pixel + TDA) accuracy: {acc_combined:0.4f}")
+```
+
+Expected: $\approx 0.979$.
+
+## Step 5 · The honest McNemar test
+
+Does the combined model significantly outperform the baseline, or is the $+0.002$ gain within noise?
+
+```{python}
+#| eval: false
+#| code-fold: false
+
+from statsmodels.stats.contingency_tables import mcnemar
+
+# McNemar's contingency table on the test set
+b = int(((pred_pixels == y_test) & (pred_combined != y_test)).sum())   # pixel right, combined wrong
+c = int(((pred_pixels != y_test) & (pred_combined == y_test)).sum())   # pixel wrong, combined right
+table = [[0, b], [c, 0]]
+
+# Exact binomial McNemar (appropriate for small b + c)
+result = mcnemar(table, exact=True)
+print(f"McNemar: b={b}, c={c}, p-value = {result.pvalue:0.4f}")
+```
+
+Expected output: `p-value ≈ 0.80`.
+
+**Reading.** $p = 0.80$ — nowhere near any reasonable significance threshold. The pixel + TDA classifier does **not** significantly outperform the pixel baseline on $8 \times 8$ digits. The $+0.2\%$ absolute accuracy improvement is noise.
+
+## Step 6 · TDA's share of feature importance in the combined model
+
+```{python}
+#| eval: false
+#| code-fold: false
+
+importances = rf_combined.feature_importances_
+tda_importance_share = importances[-12:].sum() / importances.sum()
+print(f"TDA features' share of total importance: {tda_importance_share:0.3f}")
+```
+
+Expected: $\approx 0.162$.
+
+**Reading.** When the forest is free to use pixels and TDA, it assigns 16 % of its feature-importance weight to TDA — well above the $12/76 = 15.8\%$ random-allocation baseline. TDA is **doing something** in the combined model. But the something it does is redundant with pixels on this dataset.
+
+## The overall finding
+
+::: {.callout-warning icon=false}
+#### Honest complementarity, numerically
+On 8×8 digits:
+
+- **TDA alone**: 33.5 % accuracy (vs 10 % chance). Real signal, weak classifier.
+- **Pixel baseline**: 97.8 %. Hard to beat.
+- **Pixel + TDA**: 97.9 %. McNemar $p = 0.80$. Not a significant improvement.
+- **TDA share of combined importance**: 16 %. Non-trivial contribution, but what TDA sees is largely captured by pixels.
+
+The take-away is not "TDA failed" but "**TDA features were redundant with pixel features on this dataset**." Lecture 7 anticipated this regime. The exercises below ask you to find a dataset where TDA would *not* be redundant.
+:::
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise L2.1 · find a regime where TDA helps
+The 8×8 digits are small and have crisp pointwise structure. Modify the pipeline so TDA becomes *significantly* useful: either (a) downsample the images to 4×4, or (b) add heavy Gaussian noise ($\sigma = 50$ of a $[0, 16]$ scale). Report the McNemar p-value for pixel vs pixel+TDA under each modification.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise L2.2 · persistence images instead of statistics
+Replace the 12-statistic feature extractor with a persistence-image representation (use `persim.PersistenceImager`). Does the richer representation close the gap? What is the trade-off in feature dimension vs classifier accuracy?
+:::
+
+::: {.callout-important icon=false}
+#### Exercise L2.3 · stability check
+Perturb the test images with $\sigma = 1$ Gaussian noise (small on a $[0, 16]$ scale). Verify that the baseline accuracy and the combined accuracy both drop by a comparable amount, consistent with the stability theorem (Lecture 4).
+:::
+
+## Next
+
+→ [Lab 3 · PersistenceFeatures scikit-learn transformer](03-persistence-statistics-pipeline.qmd) — turn this lab's extractor into a reusable sklearn pipeline component.

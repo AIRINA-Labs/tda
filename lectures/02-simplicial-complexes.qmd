@@ -1,51 +1,308 @@
 ---
 title: "2 · Simplicial complexes and filtrations"
-subtitle: "From a point cloud to a combinatorial object you can reason about"
+subtitle: "From a point cloud to a combinatorial object we can compute on"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
 ---
+
+Lecture 1 promised a pipeline: raw data $\to$ **combinatorial representation** $\to$ persistence diagram $\to$ feature vector $\to$ ML. This lecture builds the first arrow. By the end you can take a point cloud in $\mathbb{R}^d$, construct a Vietoris–Rips complex at a scale $\varepsilon$ of your choosing, grow $\varepsilon$ to obtain a filtration, and name the Euler characteristic of the result.
+
+## The topology we actually need
+
+**Topology** is the branch of mathematics that studies properties of spaces preserved under continuous deformations — stretching, bending, twisting, but *not* tearing or gluing. The famous illustration: to a topologist, a coffee mug and a donut are the same because one deforms continuously into the other. A sphere is topologically different — no hole.
+
+The four topological properties that matter for data:
+
+| Invariant | What it counts | Notation |
+|---|---|---|
+| **Connected components** | separate "pieces" of the space | $\beta_0$ |
+| **Loops / tunnels** | independent non-contractible 1-cycles | $\beta_1$ |
+| **Voids / cavities** | enclosed hollow 2-cavities | $\beta_2$ |
+| **Higher $k$-holes** | $k$-cycles not bounding $(k+1)$-chains | $\beta_k$ |
+
+These numbers — **Betti numbers** — are topological invariants: they do not change under continuous deformations. TDA estimates them from finite, noisy data samples.
 
 ## Simplices
 
-A *$k$-simplex* is the convex hull of $k+1$ affinely independent points in $\mathbb{R}^d$. The small cases:
-
-- 0-simplex: a vertex.
-- 1-simplex: an edge.
-- 2-simplex: a filled triangle.
-- 3-simplex: a solid tetrahedron.
-
-A **simplicial complex** $K$ is a finite collection of simplices satisfying:
-
-1. If $\sigma \in K$ and $\tau$ is a face of $\sigma$, then $\tau \in K$ (closure under taking faces).
-2. The intersection of any two simplices in $K$ is either empty or a face of both.
-
-::: {.callout-note}
-### Why this is the right data structure
-A simplicial complex is combinatorial — you can store it as a list — yet rich enough to carry topological information about the space it approximates. All downstream TDA computations (homology, persistence) run on simplicial complexes.
+::: {.callout-note icon=false}
+#### Definition 2.1 · $k$-simplex
+A **$k$-simplex** $\sigma$ is the convex hull of $k+1$ affinely independent points $\{v_0, v_1, \ldots, v_k\}$ in $\mathbb{R}^n$:
+$$
+\sigma = \left\{ \sum_{i=0}^{k} \lambda_i v_i \;\middle|\; \lambda_i \geq 0,\; \sum_{i=0}^{k} \lambda_i = 1 \right\}.
+$$
+The points $v_0, \ldots, v_k$ are the **vertices** of $\sigma$; $k$ is the **dimension** of $\sigma$.
 :::
 
-## The Vietoris–Rips complex
+Progressive examples:
 
-Given a point cloud $X = \{x_1, \ldots, x_n\} \subset \mathbb{R}^d$ and a scale $\varepsilon > 0$, the **Vietoris–Rips complex** $\text{VR}_\varepsilon(X)$ has:
+- A **0-simplex** is a single point (vertex). No boundary.
+- A **1-simplex** is a line segment (edge). Boundary: two 0-simplices.
+- A **2-simplex** is a filled triangle. Boundary: three 1-simplices.
+- A **3-simplex** is a filled tetrahedron. Boundary: four 2-simplices.
 
-- One $0$-simplex per point $x_i$.
-- One $k$-simplex $[x_{i_0}, \ldots, x_{i_k}]$ for every subset of $k+1$ points whose pairwise distances are all $\le \varepsilon$.
+In general, a $k$-simplex has $\binom{k+1}{j+1}$ faces of dimension $j$. Each face of a simplex is itself a simplex (obtained by dropping one or more vertices).
 
-As $\varepsilon$ grows from $0$ to $\infty$, we get a nested sequence of complexes:
+```{mermaid}
+%%| fig-cap: "Simplices of dimension 0 through 3."
+%%| label: fig-simplices
+flowchart LR
+    S0["• <br/><b>0-simplex</b><br/>vertex"] --> S1["•—•<br/><b>1-simplex</b><br/>edge"]
+    S1 --> S2["△<br/><b>2-simplex</b><br/>triangle"]
+    S2 --> S3["⟨tet⟩<br/><b>3-simplex</b><br/>tetrahedron"]
+    style S0 fill:#F2EBD3,stroke:#1F2A18
+    style S1 fill:#F2EBD3,stroke:#1F2A18
+    style S2 fill:#F2EBD3,stroke:#1F2A18
+    style S3 fill:#F2EBD3,stroke:#1F2A18,color:#1F2A18
+```
 
+::: {.callout-tip collapse="true"}
+#### Why faces matter
+The face property below is not cosmetic — it is what makes *homology* a coherent algebraic object. The boundary map $\partial_k$ takes a $k$-simplex to the signed sum of its $(k{-}1)$-faces. If a simplex is in the complex but some of its faces are not, $\partial_k$ is ill-defined on that simplex and the whole homology computation falls apart.
+:::
+
+## Simplicial complexes
+
+::: {.callout-note icon=false}
+#### Definition 2.2 · simplicial complex
+A **simplicial complex** $K$ is a finite collection of simplices satisfying:
+
+1. **Face property.** If $\sigma \in K$, then every face of $\sigma$ is also in $K$.
+2. **Intersection property.** The intersection of any two simplices in $K$ is either empty or a common face of both.
+:::
+
+These two properties ensure the simplices fit together into a coherent geometric object. Simplicial complexes serve as **discrete approximations of continuous spaces**, allowing computational methods to study topological properties.
+
+::: {.callout-tip icon=false}
+#### Example 2.1 · a triangle with a tail
 $$
-\varnothing \subset \text{VR}_{\varepsilon_1}(X) \subset \text{VR}_{\varepsilon_2}(X) \subset \cdots
+K = \bigl\{\, \{a\}, \{b\}, \{c\}, \{d\},\; \{a,b\}, \{b,c\}, \{a,c\}, \{c,d\},\; \{a,b,c\} \,\bigr\}
 $$
+This is a valid simplicial complex. The 2-simplex $\{a,b,c\}$ (filled triangle) is present and all its faces are present. Vertex $\{d\}$ is connected to $\{c\}$ via an edge, extending a tail from the triangle. Betti numbers: $\beta_0 = 1$ (one connected component), $\beta_1 = 0$ (no loops — the triangle is *filled*).
+:::
 
-This nested sequence is called a **filtration**. The persistent homology machinery tracks how topological features (components, loops, voids) appear and disappear along this filtration.
+## From a point cloud to a simplicial complex
 
-## Other complexes
+In practice, data comes as a **point cloud** — a finite set of points in some metric space (typically $\mathbb{R}^n$). Three standard constructions turn a point cloud into a simplicial complex.
 
-| Name | Idea | When to prefer |
+::: {.callout-note icon=false}
+#### Definition 2.3 · Vietoris–Rips complex
+Given a point cloud $X$ and a distance threshold $\varepsilon > 0$, the **Vietoris–Rips complex** $VR(X, \varepsilon)$ is the simplicial complex where:
+
+- All points in $X$ are 0-simplices (vertices).
+- A $k$-simplex $\{x_0, \ldots, x_k\}$ is included iff $d(x_i, x_j) \leq \varepsilon$ for *all* pairs $i, j$.
+:::
+
+Vietoris–Rips is the standard choice in TDA because it depends only on pairwise distances and is relatively efficient to compute. At $\varepsilon = 0$ each point is isolated; as $\varepsilon$ grows, edges form between nearby points, triangles fill in, and eventually the complex becomes one high-dimensional simplex.
+
+**Čech complex.** The Čech complex $\check{C}(X, \varepsilon)$ includes a $k$-simplex for every $(k{+}1)$ points whose $\varepsilon/2$-balls have a common intersection. More geometrically faithful than Vietoris–Rips (it satisfies the **Nerve Theorem**, giving homotopy equivalence to the union of balls), but more expensive to compute. Always $\check{C}(X, \varepsilon) \subseteq VR(X, \varepsilon)$.
+
+**Alpha complex.** A subcomplex of the Delaunay triangulation; more refined geometric approximation, lower cost in low ambient dimension ($d \leq 3$). The default in GUDHI.
+
+| Complex | Depends on | Cost | Geometric fidelity |
+|---|---|---|---|
+| **Vietoris–Rips** | pairwise distances only | moderate | approximate |
+| **Čech** | ball intersections | expensive | exact (Nerve Theorem) |
+| **Alpha** | Delaunay triangulation | low in $d \leq 3$ | excellent in low $d$ |
+
+::: {.callout-warning icon=false}
+#### Choose consciously
+The choice of construction can change the topological features detected, particularly for small datasets or in high ambient dimension. Default to Vietoris–Rips in applied ML; move to alpha complex when $d \leq 3$ and geometric faithfulness matters; move to Čech only when you need the Nerve Theorem guarantee for an argument.
+:::
+
+## A first topological invariant: the Euler characteristic
+
+Before we move to filtrations, a single-number summary that is free to compute and surprisingly informative.
+
+::: {.callout-note icon=false}
+#### Definition 2.4 · Euler characteristic
+For a simplicial complex $K$ with $f_k$ simplices of dimension $k$:
+$$
+\chi(K) = \sum_{k=0}^{\dim(K)} (-1)^k f_k = f_0 - f_1 + f_2 - f_3 + \cdots
+$$
+Equivalently, in Betti numbers:
+$$
+\chi(K) = \sum_{k=0}^{\dim(K)} (-1)^k \beta_k = \beta_0 - \beta_1 + \beta_2 - \cdots
+$$
+:::
+
+::: {.callout-tip icon=false}
+#### Example 2.2 · Euler characteristic of familiar shapes
+
+| Shape | Counting simplices | Via Betti numbers |
 |---|---|---|
-| Čech complex $C_\varepsilon(X)$ | $k$-simplex iff $k+1$ balls of radius $\varepsilon/2$ have common intersection | Captures correct homotopy type (Nerve theorem) but expensive |
-| Alpha complex | Subcomplex of the Delaunay triangulation | Same guarantees as Čech, much cheaper in $\mathbb{R}^d$, $d$ small |
-| Witness complex | Built on a *landmark* subset of $X$ | Very large point clouds |
+| single vertex | $\chi = 1$ | $1 - 0 = 1$ |
+| line segment | $\chi = 2 - 1 = 1$ | $1 - 0 = 1$ |
+| triangle boundary | $\chi = 3 - 3 = 0$ | $1 - 1 = 0$ |
+| filled triangle | $\chi = 3 - 3 + 1 = 1$ | $1 - 0 = 1$ |
+| sphere $S^2$ | $\chi = 2$ (any triangulation) | $1 - 0 + 1 = 2$ |
+| torus $T^2$ | $\chi = 0$ | $1 - 2 + 1 = 0$ |
+:::
 
-Pragmatically for ML-scale datasets: **Vietoris–Rips** is the default; **Alpha** if you need stronger theoretical guarantees and $d \le 3$.
+Euler characteristic is cheap (counting) and gives a useful sanity check. It is also coarse: two very different spaces can share the same $\chi$. For finer discrimination we need persistent homology, which Lecture 3 builds.
+
+## Filtrations — the key idea
+
+A single $VR(X, \varepsilon)$ for a single $\varepsilon$ is a snapshot. The multi-scale information lives in the **sequence** of snapshots as $\varepsilon$ grows.
+
+::: {.callout-note icon=false}
+#### Definition 2.5 · filtration
+A **filtration** of a simplicial complex $K$ is a nested sequence
+$$
+\varnothing = K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots \subseteq K_n = K
+$$
+where each $K_i$ is a simplicial complex obtained from $K_{i-1}$ by adding one or more simplices.
+:::
+
+For a point cloud $X$, the **Vietoris–Rips filtration** is the sequence obtained by increasing $\varepsilon$:
+$$
+VR(X, 0) \subseteq VR(X, \varepsilon_1) \subseteq VR(X, \varepsilon_2) \subseteq \cdots \subseteq VR(X, \varepsilon_n).
+$$
+
+### The growing-balls intuition
+
+Think of each data point as the centre of a ball whose radius grows from zero:
+
+1. **Birth of components** ($\varepsilon = 0$). Each point is its own isolated connected component. There are $n$ components for $n$ points.
+2. **Merging components** (small $\varepsilon$). Balls grow; nearby points connect via edges; the number of connected components drops as clusters merge.
+3. **Formation of loops** (medium $\varepsilon$). Edges begin to enclose empty regions, forming 1-cycles. These are the loops.
+4. **Filling voids** (large $\varepsilon$). Higher simplices appear, destroying loops and forming/filling higher-dimensional cavities.
+5. **Collapse** (very large $\varepsilon$). Every pair of points is within $\varepsilon$; the complex becomes one high-dimensional simplex with trivial topology.
+
+This whole process is a *motion picture* of the point cloud's topology at every scale. Persistent homology (Lecture 3) will record **when** each feature is born and **when** it dies, as a persistence diagram.
+
+### Other filtrations
+
+The Vietoris–Rips filtration is not the only option. Two other families come up in practice:
+
+- **Sublevel-set filtration of a function.** Given $f : X \to \mathbb{R}$, define $K_t = \{x : f(x) \le t\}$. As $t$ grows, more of the space is "flooded." This is the natural choice when the data comes with a scalar function (grayscale image, loss landscape, function on a mesh).
+- **Lower-star filtration on a mesh/graph.** A combinatorial variant of sublevel-set on a triangulated space.
+- **Weighted / density-based filtrations.** Points with higher local density enter earlier.
+
+All three induce a sequence $K_0 \subseteq K_1 \subseteq \cdots$ that persistent homology processes identically. The theory does not depend on where the filtration came from, only that it exists.
+
+## A 90-second computational glimpse
+
+Here is Vietoris–Rips on a 30-point noisy circle, at two scales, using GUDHI.
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 25 lines of Python"
+
+import numpy as np
+import gudhi
+
+# Sample 30 points on a noisy unit circle.
+rng = np.random.default_rng(seed=7)
+theta = rng.uniform(0, 2 * np.pi, size=30)
+noise = rng.normal(0, 0.03, size=(30, 2))
+points = np.column_stack([np.cos(theta), np.sin(theta)]) + noise
+
+# Build Vietoris-Rips up to max_edge_length = 2.5 (full diameter of the circle).
+rips = gudhi.RipsComplex(points=points, max_edge_length=2.5)
+simplex_tree = rips.create_simplex_tree(max_dimension=2)
+
+# Count simplices at two scales by filtering the simplex tree by filtration value.
+def count_at(epsilon):
+    counts = [0, 0, 0]  # 0-, 1-, 2-simplices
+    for simplex, fval in simplex_tree.get_filtration():
+        if fval <= epsilon:
+            counts[len(simplex) - 1] += 1
+    return counts
+
+for eps in (0.3, 1.0):
+    f0, f1, f2 = count_at(eps)
+    chi = f0 - f1 + f2
+    print(f"epsilon = {eps:0.2f}:  f0={f0}  f1={f1}  f2={f2}  chi = {chi}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+epsilon = 0.30:  f0=30  f1=48   f2=4     chi = -14
+epsilon = 1.00:  f0=30  f1=331  f2=1420  chi = 1119
+```
+
+At $\varepsilon = 0.30$, the complex has 30 isolated-ish vertices and a handful of short edges and triangles. The negative Euler characteristic tells you there are many 1-cycles (incipient loops) but very few 2-simplices to fill them. At $\varepsilon = 1.00$, the complex is nearly the complete flag complex: 30 vertices, 331 edges, 1420 triangles, and $\chi$ positive and large. The *interesting* $\varepsilon$ is somewhere in between — small enough to still "see" the circle's single 1-cycle, large enough to have formed it. Persistent homology (next lecture) finds that $\varepsilon$ automatically.
+:::
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 2.1 · hand-compute the face list
+Write out all faces of the 3-simplex $\{a, b, c, d\}$. How many $j$-faces are there for each $j \in \{0, 1, 2, 3\}$? Verify the count against $\binom{4}{j+1}$.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 2.1
+Faces of $\{a,b,c,d\}$, grouped by dimension:
+
+- $j=0$: $\{a\}, \{b\}, \{c\}, \{d\}$ — four 0-faces. $\binom{4}{1} = 4$. ✓
+- $j=1$: $\{a,b\}, \{a,c\}, \{a,d\}, \{b,c\}, \{b,d\}, \{c,d\}$ — six 1-faces. $\binom{4}{2} = 6$. ✓
+- $j=2$: $\{a,b,c\}, \{a,b,d\}, \{a,c,d\}, \{b,c,d\}$ — four 2-faces. $\binom{4}{3} = 4$. ✓
+- $j=3$: $\{a,b,c,d\}$ itself — one 3-face. $\binom{4}{4} = 1$. ✓
+
+Total simplices (including the top one): $4 + 6 + 4 + 1 = 15 = 2^4 - 1$ — one for every non-empty subset.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 2.2 · spot the invalid "complex"
+Which of the following collections fail to be simplicial complexes, and why?
+
+(a) $\{\{a\}, \{a,b\}\}$
+(b) $\{\{a\}, \{b\}, \{c\}, \{a,b\}, \{a,b,c\}\}$
+(c) $\{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}$
+(d) $\{\{a\}, \{b\}, \{c\}, \{d\}, \{a,b,c\}, \{a,b,d\}\}$
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 2.2
+(a) **Invalid.** The edge $\{a,b\}$ is present but $\{b\}$ is not — fails the face property.
+(b) **Invalid.** $\{a,b,c\}$ is present but $\{b,c\}$ and $\{a,c\}$ are not — fails the face property.
+(c) **Valid.** All faces of the 2-simplex $\{a,b,c\}$ are present.
+(d) **Invalid.** Both 2-simplices $\{a,b,c\}$ and $\{a,b,d\}$ are present but their face $\{a,b\}$ is not — fails the face property.
+
+Rule of thumb: if a $k$-simplex is in your complex, every subset of its vertex set must also be in the complex.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 2.3 · Vietoris–Rips by hand
+Four points in $\mathbb{R}^2$: $p_1 = (0,0)$, $p_2 = (1,0)$, $p_3 = (0,1)$, $p_4 = (3,3)$. Describe the Vietoris–Rips complex $VR(X, \varepsilon)$ at $\varepsilon = 0.5$, $\varepsilon = 1.0$, $\varepsilon = 1.5$, and $\varepsilon = 5$. For each, state $\beta_0$ and $\beta_1$.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 2.3
+Pairwise distances:
+$d(p_1,p_2) = 1$, $d(p_1,p_3) = 1$, $d(p_2,p_3) = \sqrt{2} \approx 1.414$, $d(p_1,p_4) \approx 4.243$, $d(p_2,p_4) \approx 3.606$, $d(p_3,p_4) \approx 3.606$.
+
+- $\varepsilon = 0.5$: only the 4 vertices, no edges. $\beta_0 = 4$, $\beta_1 = 0$.
+- $\varepsilon = 1.0$: edges $\{p_1,p_2\}$ and $\{p_1,p_3\}$ appear (distance exactly $1$). $\beta_0 = 2$ (the $\{p_1,p_2,p_3\}$ component plus $p_4$), $\beta_1 = 0$.
+- $\varepsilon = 1.5$: edge $\{p_2,p_3\}$ added (distance $\approx 1.414$). All three pairwise distances among $p_1,p_2,p_3$ are $\le 1.5$, so the 2-simplex $\{p_1,p_2,p_3\}$ is also included. $p_4$ still isolated. $\beta_0 = 2$, $\beta_1 = 0$ (the triangle is filled, so no loop).
+- $\varepsilon = 5$: all pairwise distances $< 5$. All 2-simplices and the one 3-simplex $\{p_1,p_2,p_3,p_4\}$ are included. $\beta_0 = 1$, $\beta_1 = 0$.
+
+Note: at $\varepsilon = 1.5$ the triangle is filled *because* Vietoris–Rips includes a $k$-simplex whenever all pairwise distances are $\le \varepsilon$. If we had used Čech at the same $\varepsilon$ the triangle might not be filled.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 2.4 · Euler characteristic of a triangulation
+A triangulation of a torus has $f_0 = 7$ vertices, $f_1 = 21$ edges, and $f_2 = 14$ triangles. Compute $\chi$ and verify it matches the Betti-number formula for the torus.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 2.4
+$\chi = f_0 - f_1 + f_2 = 7 - 21 + 14 = 0$.
+
+For the torus $T^2$: $\beta_0 = 1$ (connected), $\beta_1 = 2$ (two independent loops — the meridian and the longitude), $\beta_2 = 1$ (one enclosed 2-dimensional void).
+
+$\chi = \beta_0 - \beta_1 + \beta_2 = 1 - 2 + 1 = 0$. ✓
+
+This is the smallest known triangulation of the torus (the Möbius–Kantor triangulation). The matching $\chi$ is a consistency check: if you had botched the triangulation, the Euler characteristic would betray you.
+:::
 
 ## Next
 

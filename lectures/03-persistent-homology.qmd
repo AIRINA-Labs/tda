@@ -1,35 +1,295 @@
 ---
-title: "3 · Persistent homology and persistence diagrams"
-subtitle: "Features that persist across scales — the central object of TDA"
+title: "3 · Persistent homology"
+subtitle: "Which topological features persist across scales, and which are noise?"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
 ---
 
-::: {.callout-warning}
-### Status
-In-progress draft. Core definitions below are stable; numerical example coming.
+Lecture 2 built the filtration $K_0 \subseteq K_1 \subseteq \cdots \subseteq K_n$ — a motion picture of a point cloud's combinatorial shape as scale grows. This lecture tells you what to *measure* about that motion picture. The answer is **persistent homology**: for each topological feature (component, loop, void), record the scale at which it was born and the scale at which it died. Features that live a long time are signal; features that die immediately are noise. That is the entire premise of applied TDA, made rigorous.
+
+## Homology — what is being counted
+
+Before persistence, the static version: **homology**, the algebra that formalises "a hole."
+
+::: {.callout-note icon=false}
+#### Definition 3.1 · topological feature
+A **topological feature of dimension $k$** in a simplicial complex $K$ is a non-trivial class in the $k$-th homology group $H_k(K)$: a $k$-chain whose boundary is zero (a *$k$-cycle*), modulo those $k$-chains that are themselves boundaries of $(k{+}1)$-chains. Informally: a $k$-cycle that is **not filled in** by $(k{+}1)$-simplices.
 :::
 
-## The intuition first
+The first dimensions have familiar geometric interpretations:
 
-A persistent homology pipeline takes a filtration (growing simplicial complexes) and produces a **persistence diagram**: a set of points $(b_i, d_i)$ in the extended plane, one per topological feature. $b_i$ is the scale at which the feature *appeared* (birth); $d_i$ is the scale at which it *disappeared* (death). Points far from the diagonal are long-lived features (likely signal); points near the diagonal are short-lived (likely noise).
+- **$H_0$ — connected components.** Two points are equivalent if a path of edges joins them. The number of equivalence classes is $\beta_0$.
+- **$H_1$ — loops.** A cycle of edges that does *not* bound a filled 2-chain (a sum of triangles). The number of independent such cycles is $\beta_1$.
+- **$H_2$ — voids.** A closed surface of triangles that does *not* bound a filled 3-chain. The number of independent such cavities is $\beta_2$.
+- **$H_k$ for $k \ge 3$.** Same construction, one dimension at a time. Rare in applied TDA; standard in algebraic topology.
 
-## Why it works
+::: {.callout-tip icon=false}
+#### Example 3.1 · a cheat sheet of Betti numbers
 
-- $H_0$ tracks **connected components**. Births at $\varepsilon = 0$ (every point is its own component); deaths when two components merge.
-- $H_1$ tracks **loops**. Births when an edge closes a loop; deaths when the loop is filled by a 2-simplex.
-- $H_k$ for $k \ge 2$ tracks higher-dimensional voids.
+| Object | $\beta_0$ | $\beta_1$ | $\beta_2$ | Reading |
+|---|---|---|---|---|
+| single point | 1 | 0 | 0 | one component, nothing else |
+| solid disk | 1 | 0 | 0 | connected, no hole |
+| circle $S^1$ | 1 | 1 | 0 | one loop |
+| figure-eight $S^1 \vee S^1$ | 1 | 2 | 0 | two independent loops |
+| hollow sphere $S^2$ | 1 | 0 | 1 | one 2-cavity |
+| torus $T^2$ | 1 | 2 | 1 | meridian + longitude + enclosed volume |
+| two disjoint circles | 2 | 2 | 0 | two components, each with one loop |
+| Klein bottle (over $\mathbb{Z}_2$) | 1 | 1 | 0 | one 1-cycle (over $\mathbb{Z}_2$) |
+:::
 
-The algorithm computes this efficiently by reducing a boundary matrix. See [Edelsbrunner & Harer, Chapter VII] for the full account.
+Homology groups are vector spaces (over a field, almost always $\mathbb{Z}_2$ in applied TDA). Their dimension is the **Betti number** $\beta_k = \dim H_k$: the number of **independent** $k$-dimensional features.
 
-## The stability theorem (brief statement)
+::: {.callout-warning icon=false}
+#### What homology does not see
+Homology measures "shape in the topological sense" — what persists under continuous deformations — not metric geometry or embedding information. A tightly knotted circle and a round circle have the same $H_1$. The sphere of radius $1$ and the sphere of radius $100$ are indistinguishable. The Möbius strip and the ordinary annulus both have $\beta_1 = 1$ over $\mathbb{Z}_2$.
 
-Let $f, g : X \to \mathbb{R}$ be two filtration functions on the same complex $X$. Then
+Homology captures *connectivity and holes*, nothing finer. If your data analysis needs finer geometric information, you need a tool stronger than homology (knot invariants, curvature, cohomology ring structure, …).
+:::
 
+## Birth, death, persistence
+
+Persistent homology tracks how homology groups change *across* a filtration. For each feature:
+
+- **Birth time** $b$ — the filtration parameter at which the feature first appears. For a component, this is when the vertex enters the complex. For a loop, this is when the last edge closing the cycle is added.
+- **Death time** $d$ — when the feature disappears. For a component, when it merges with an older component. For a loop, when a $2$-simplex fills it in.
+- **Persistence** $p = d - b$ — the lifespan.
+
+::: {.callout-warning icon=false}
+#### Features with high persistence are signal
+Features with high persistence represent robust structures in the data. Features with low persistence are usually noise. **Persistence separates signal from noise** — this is the practical core of TDA.
+:::
+
+::: {.callout-tip icon=false}
+#### The elder rule
+When two connected components merge, the **younger** component (born later) dies. The oldest component (born at $\varepsilon = 0$) never dies — assigned infinite persistence.
+:::
+
+::: {.callout-tip icon=false}
+#### Plateau stability between events
+The filtration is **piecewise-constant** in $\varepsilon$: new simplices enter at finitely many event values $\varepsilon_1 < \varepsilon_2 < \cdots$, and between two consecutive events the complex is frozen. A feature born at $\varepsilon_i$ therefore persists unchanged across the entire plateau $[\varepsilon_i, \varepsilon_{i+1})$ until some subsequent event destroys it. This is what makes persistence a well-defined interval $[b, d)$ rather than a single instantaneous value.
+:::
+
+## The algorithm — one paragraph
+
+Standard persistent-homology computation is **matrix reduction** on the boundary matrix:
+
+1. **Order simplices by filtration value.** Assign each simplex the $\varepsilon$ at which it enters; order them, breaking ties by dimension (lower first).
+2. **Build the boundary matrix $D$.** Entry $D_{ij} = 1$ (over $\mathbb{Z}_2$) iff simplex $i$ is a face of simplex $j$.
+3. **Column-reduce $D$** (Gaussian-elimination variant). If column $j$ reduces to have its lowest nonzero entry in row $i$, then the feature born when simplex $i$ was added dies when simplex $j$ is added.
+4. **Emit persistence pairs** $(b_i, d_i)$ for each dimension.
+
+Worst-case complexity is $O(n^3)$ for $n$ simplices, but modern implementations (Ripser, GUDHI with twist + clearing + coefficient compression) run in seconds on datasets up to a few thousand points.
+
+## Worked example 1 · a triangle
+
+Three points $A = (0,0)$, $B = (1,0)$, $C = (1.375, 1.45)$ with pairwise distances $d(A,B) = 1$, $d(B,C) = 1.5$, $d(A,C) = 2$.
+
+```{mermaid}
+%%| fig-cap: "Vietoris–Rips filtration of a 3-point configuration. Red = newly added, orange = already present. The 1-cycle A–B–C appears and dies at the same epsilon — persistence zero."
+%%| label: fig-triangle-filtration
+flowchart LR
+    T1["ε = 0<br/>• • •<br/>β₀=3, β₁=0"] --> T2["ε = 1<br/>•—• •<br/>β₀=2, β₁=0"]
+    T2 --> T3["ε = 1.5<br/>•—•—•<br/>β₀=1, β₁=0"]
+    T3 --> T4["ε = 2⁻<br/>△ (empty)<br/>β₀=1, β₁=1<br/>loop born"]
+    T4 --> T5["ε = 2<br/>▲ (filled)<br/>β₀=1, β₁=0<br/>loop dies"]
+    style T1 fill:#F2EBD3,stroke:#1F2A18
+    style T2 fill:#F2EBD3,stroke:#1F2A18
+    style T3 fill:#F2EBD3,stroke:#1F2A18
+    style T4 fill:#E9DFBE,stroke:#C97A1F,stroke-width:2px
+    style T5 fill:#F2EBD3,stroke:#1F2A18
+```
+
+Event list:
+
+| $\varepsilon$ | Event | $\beta_0$ | $\beta_1$ |
+|---|---|---|---|
+| 0 | three isolated vertices | 3 | 0 |
+| 1 | edge $\{A,B\}$ enters | 2 | 0 |
+| 1.5 | edge $\{B,C\}$ enters | 1 | 0 |
+| $2^-$ | edge $\{A,C\}$ enters — loop closes | 1 | 1 |
+| 2 | triangle $\{A,B,C\}$ fills — loop dies | 1 | 0 |
+
+Persistence diagram:
+
+- $H_0$: three components born at $\varepsilon = 0$. One dies at $\varepsilon = 1$ (merge via $\{A,B\}$), one dies at $\varepsilon = 1.5$ (merge via $\{B,C\}$), one lives forever (the oldest, by the elder rule). Diagram points: $(0, 1)$, $(0, 1.5)$, $(0, \infty)$.
+- $H_1$: one loop born at $\varepsilon = 2$, dies at $\varepsilon = 2$. **Persistence $0$** — never registers as a persistent feature. Correct, since a filled triangle has trivial topology.
+
+The take-away: the diagram **always has three $H_0$-points for a 3-point input** (one per vertex), and the one $H_1$-point has persistence zero. Nothing persistent in dimension 1 — the data is homologically trivial, which matches geometric intuition (three points in general position carry no loop).
+
+## Worked example 2 · a unit square (with a hole)
+
+Four points at $(0,0), (1,0), (1,1), (0,1)$ forming the unit square. Side distances $= 1$; diagonal distances $= \sqrt{2}$.
+
+| $\varepsilon$ | Event | $\beta_0$ | $\beta_1$ |
+|---|---|---|---|
+| 0 | four isolated vertices | 4 | 0 |
+| 1 | four side edges enter simultaneously — the square closes | 1 | 1 |
+| $\sqrt{2}^-$ | still just the square outline | 1 | 1 |
+| $\sqrt{2}$ | two diagonals enter — both 2-simplices are then formed, which **fills the square** | 1 | 0 |
+
+$H_0$-diagram: three points at $(0, 1)$ (one per younger component merging in) and one at $(0, \infty)$.
+
+$H_1$-diagram: one point at $(1, \sqrt{2}) \approx (1, 1.414)$.
+
+That single $H_1$-point has persistence $\sqrt{2} - 1 \approx 0.414$. Not huge, but non-zero — the dataset genuinely does carry a loop at intermediate scales, and persistent homology captures it.
+
+::: {.callout-tip collapse="true"}
+#### Diagonal detail — why both diagonals matter
+At $\varepsilon = \sqrt{2}$ both diagonals $\{(0,0),(1,1)\}$ and $\{(1,0),(0,1)\}$ have distance exactly $\sqrt{2}$, so both edges enter. The vertex set $\{(0,0),(1,0),(1,1),(0,1)\}$ has all pairwise distances $\le \sqrt{2}$, so the 3-simplex $\{all four\}$ and all four 2-simplices $\{(0,0),(1,0),(1,1)\}$, etc. enter. The two 2-simplices alone are enough to fill the square's interior, killing the single $H_1$ class born at $\varepsilon = 1$.
+:::
+
+## The persistence diagram — definition
+
+::: {.callout-note icon=false}
+#### Definition 3.2 · persistence diagram
+The **persistence diagram** of a filtration, in dimension $k$, is the multiset of points
 $$
-d_B(\text{Dgm}(f), \text{Dgm}(g)) \ \le \ \|f - g\|_\infty.
+\mathrm{Dgm}_k = \bigl\{\, (b_i, d_i) : (b_i, d_i) \text{ is a persistence pair of a } k\text{-feature} \,\bigr\} \;\cup\; \Delta
 $$
+where $\Delta = \{(x, x) : x \in \mathbb{R}\}$ is the diagonal (included for technical reasons in the stability theory).
+:::
 
-In plain English: small perturbations of the input produce small perturbations of the persistence diagram (in bottleneck distance). This is the theorem that makes TDA usable on noisy data.
+By convention a diagram lives in the extended plane $\mathbb{R} \cup \{\infty\}$ — features that never die (like the oldest connected component) get a death coordinate of $+\infty$ and sit on the top edge of the plot.
+
+## Visualising diagrams — three equivalent summaries
+
+Three near-equivalent visual encodings of the same information:
+
+1. **Persistence diagram.** Scatter in the $(\text{birth}, \text{death})$ plane. Features above the diagonal; the further above, the more persistent.
+2. **Barcode.** One horizontal bar per feature, from $\varepsilon = b$ to $\varepsilon = d$. Long bars are persistent; short bars are noise.
+3. **Betti curve** $\beta_k(\varepsilon)$. For each $\varepsilon$, count how many $k$-features are alive. Step function with upward jumps at births and downward jumps at deaths.
+
+Lecture 4 will add **persistence landscapes** and **persistence images** — vectorisations suitable for ML pipelines.
+
+## A GUDHI example you can run
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 30 lines of Python"
+
+import numpy as np
+import gudhi
+
+# Sample 80 points on a noisy circle.
+rng = np.random.default_rng(seed=11)
+theta = rng.uniform(0, 2 * np.pi, size=80)
+noise = rng.normal(0, 0.04, size=(80, 2))
+points = np.column_stack([np.cos(theta), np.sin(theta)]) + noise
+
+# Vietoris-Rips, max_edge_length = 2.5, dimension cap = 2 (so H_0 and H_1).
+rips = gudhi.RipsComplex(points=points, max_edge_length=2.5)
+simplex_tree = rips.create_simplex_tree(max_dimension=2)
+diagram = simplex_tree.persistence()
+
+# Separate H_0 and H_1 features; report the top-3 most persistent H_1.
+h0 = [(b, d) for dim, (b, d) in diagram if dim == 0]
+h1 = [(b, d) for dim, (b, d) in diagram if dim == 1 and d < float("inf")]
+
+print(f"H_0: {len(h0)} features (births + deaths of components).")
+print(f"H_1: {len(h1)} features (loops).")
+print()
+h1.sort(key=lambda bd: bd[1] - bd[0], reverse=True)
+for i, (b, d) in enumerate(h1[:3], 1):
+    pers = d - b
+    print(f"  H_1 #{i}:  born {b:0.3f}  died {d:0.3f}  persistence {pers:0.3f}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+H_0: 80 features (births + deaths of components).
+H_1: 17 features (loops).
+
+  H_1 #1:  born 0.075  died 1.954  persistence 1.879
+  H_1 #2:  born 0.125  died 0.153  persistence 0.028
+  H_1 #3:  born 0.141  died 0.164  persistence 0.023
+```
+
+One dominant loop with persistence $\approx 1.9$ — **the circle**. The remaining 16 loops are short-lived noise cycles (persistence < $0.05$) created by the irregular sampling. A noise-vs-signal threshold anywhere in $(0.1, 1.5)$ cleanly separates the one real feature from the sixteen artifacts. Picking that threshold robustly is a core exercise of the course.
+:::
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 3.1 · read a persistence diagram
+A diagram has points $(0, \infty)$, $(0, 0.7)$, $(0, 0.9)$, $(0.4, 0.42)$, $(0.5, 2.1)$ in dimensions 0, 0, 0, 1, 1 respectively. How many connected components does the final complex have, and how many *persistent* $H_1$-features would you report (using a persistence threshold of 0.1)? Sketch the barcode.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 3.1
+- $H_0$: three points total. The point $(0, \infty)$ is the surviving component (the oldest); the other two died at $\varepsilon = 0.7$ and $\varepsilon = 0.9$ through merges. So at $\varepsilon \to \infty$ the complex has **one connected component**, but the data initially had three.
+- $H_1$: two points. $(0.4, 0.42)$ has persistence $0.02$ — below threshold, discard as noise. $(0.5, 2.1)$ has persistence $1.6$ — well above threshold, **report as one persistent loop**.
+
+Barcode:
+```
+H_0: ├──────────────────────── (∞)
+     ├────── (0 → 0.7)
+     ├──────── (0 → 0.9)
+H_1: ├─ (0.4 → 0.42, noise)
+     ├─────────────── (0.5 → 2.1, signal)
+```
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 3.2 · the elder rule in action
+Four points at $(0,0), (0.3,0), (10,0), (10.3,0)$. Trace the Vietoris–Rips filtration of this cloud; write out the $H_0$-persistence pairs; identify which pair has infinite death. Does this match the elder rule?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 3.2
+Four components born at $\varepsilon = 0$ (call them $p_1, p_2, p_3, p_4$ left-to-right). Events:
+
+- $\varepsilon = 0.3$: edge $\{p_1, p_2\}$ enters — younger component $p_2$ merges into $p_1$. Pair $(0, 0.3)$.
+- $\varepsilon = 0.3$: edge $\{p_3, p_4\}$ enters — younger $p_4$ merges into $p_3$. Pair $(0, 0.3)$.
+- $\varepsilon = 10$: edges $\{p_1, p_3\}$, $\{p_2, p_3\}$, etc. enter — the right cluster merges into the left. Younger $p_3$ dies, oldest $p_1$ survives. Pair $(0, 10)$.
+
+$H_0$-diagram: $(0, 0.3)$, $(0, 0.3)$, $(0, 10)$, $(0, \infty)$.
+
+The oldest component (the one born "first" in the ordering of same-time births, by convention $p_1$) carries the $(0, \infty)$ marker. ✓ elder rule.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 3.3 · trace a rectangle
+Four points at $(0,0), (2,0), (2,1), (0,1)$ — a long rectangle. Trace the Vietoris–Rips filtration. When does the single $H_1$-loop appear? When does it die? What is its persistence? Compare to the square case above.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 3.3
+Side distances: horizontal $= 2$, vertical $= 1$. Diagonal $= \sqrt{5} \approx 2.236$.
+
+- $\varepsilon = 1$: the two vertical edges enter. Two separate line segments.
+- $\varepsilon = 2$: the two horizontal edges enter. The rectangle outline closes — **one $H_1$-loop born**.
+- $\varepsilon = \sqrt{5} \approx 2.236$: diagonals enter and the rectangle is filled by 2-simplices. **Loop dies.**
+
+$H_1$-persistence: $\sqrt{5} - 2 \approx 0.236$.
+
+Compare the square: $\sqrt{2} - 1 \approx 0.414$. The elongated rectangle has *shorter* persistence because the loop closes later ($\varepsilon = 2$ vs $\varepsilon = 1$). Longer rectangles produce weaker persistent loops — eventually the rectangle's $H_1$ feature is dominated by noise. Scale matters.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 3.4 · noise-vs-signal threshold
+A persistence diagram of a dataset has 200 $H_1$-points. 196 have persistence < 0.08. The remaining 4 have persistences 0.9, 1.2, 1.5, 1.8. State in one sentence what this tells you about the underlying shape, and name one thing you should check before trusting the "four persistent 1-cycles" reading.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 3.4
+The data most likely carries **four independent loops** (persistences well separated from the noise floor of $< 0.1$).
+
+Things to check before trusting this reading:
+
+1. **Does the gap between noise and signal survive subsampling?** Bootstrap 80% of the points, recompute, and see whether the four persistent features remain.
+2. **Does the gap survive adding mild noise?** Add Gaussian noise $\sigma \approx $ half the signal persistence; check the stability theorem is effectively saturated.
+3. **Is the complex construction appropriate?** Four loops in the Vietoris–Rips filtration *might* be two in the alpha filtration if VR is over-connecting. If the two give very different answers, trust alpha for geometric claims; trust VR for metric-only claims.
+4. **Null-model control.** Compute the same diagram on a point cloud matched in sample size, sampling density, and bounding box but with topology killed (random uniform in a box) — are four features above 0.9 still produced? If yes, the threshold you chose is permissive.
+:::
 
 ## Next
 
-→ [Lab 1 · GUDHI first contact](../labs/01-gudhi-intro.qmd) — compute a persistence diagram on a toy point cloud.
+→ [Lecture 4 · Barcodes, Betti curves, and the stability theorem](04-barcodes-and-stability.qmd)

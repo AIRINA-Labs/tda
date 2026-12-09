@@ -1,0 +1,68 @@
+---
+title: "Lab 3 · A PersistenceFeatures scikit-learn transformer"
+subtitle: "Package Lab 2's feature extractor as a reusable sklearn transformer"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: false
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+::: {.callout-warning icon=false}
+#### Status — scaffolded
+This lab is scaffolded. Full working notebook coming. Below is the target structure.
+:::
+
+## What you will build
+
+A reusable `PersistenceFeatures` transformer compatible with the scikit-learn API:
+
+```python
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+from airina_tda import PersistenceFeatures
+
+pipe = Pipeline([
+    ("tda", PersistenceFeatures(max_dim=1, representation="statistics", n_bins=20)),
+    ("rf",  RandomForestClassifier(n_estimators=500, random_state=42)),
+])
+pipe.fit(X_train, y_train)
+pred = pipe.predict(X_test)
+```
+
+By the end of this lab:
+
+- You can `fit`, `transform`, `fit_transform` on grayscale image arrays or point-cloud lists.
+- You can switch between **statistics**, **landscapes**, **persistence images**, and **Betti curves** via the `representation` constructor argument.
+- You can `set_params` and use the transformer in `GridSearchCV`.
+- You have unit tests for stability, API conformance, and output shape.
+
+## Target structure
+
+1. **`PersistenceFeatures.__init__`** — accept `max_dim`, `representation`, `n_bins`, `kernel_bandwidth`, `max_edge_length`.
+2. **`fit`** — a no-op on sklearn-style transformers, but set up `self.n_features_in_`.
+3. **`transform`** — dispatch to `_transform_statistics`, `_transform_landscape`, `_transform_image`, `_transform_betti_curve`.
+4. **`_build_diagram`** — internal helper that constructs the Vietoris–Rips (point cloud) or cubical (image) diagram.
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise L3.1 · API conformance
+Write a test that `PersistenceFeatures` passes `sklearn.utils.estimator_checks.check_estimator`. Fix any API deviations the test exposes.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise L3.2 · representation comparison
+On the digits dataset from Lab 2, compare the four representations (`statistics`, `landscapes`, `images`, `betti`) at the same final classifier. Report accuracy, feature dimension, and training time for each. Which is Pareto-optimal?
+:::
+
+::: {.callout-important icon=false}
+#### Exercise L3.3 · stability test
+Write a unit test that verifies, for a batch of randomly generated point clouds, that moving one point by $\delta$ changes the feature vector by at most $L \cdot \delta$ (for some empirically-determined Lipschitz constant $L$). This is a numerical version of the stability theorem.
+:::
+
+## Next
+
+Return to the [course home](../index.qmd), or revisit [Lecture 7 — TDA for ML](../lectures/07-tda-for-ml.qmd) for the vectorisation theory.

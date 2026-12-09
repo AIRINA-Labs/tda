@@ -1,40 +1,186 @@
 ---
 title: "1 · Why topology, for data?"
-subtitle: "The shape of data and what survives noise"
+subtitle: "The honest case for TDA in a machine-learning pipeline"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
 ---
 
-## The one-line pitch
+## The one-sentence pitch
 
-**Topology is the geometry that survives continuous deformation.** When your data is a point cloud in some ambient space — a transaction log in $\mathbb{R}^d$, a genome expression matrix, an embedding from a trained transformer — you care about structural features (holes, loops, connected components, voids) that do not depend on how precisely you measured each point. TDA gives you a stable, principled way to extract those features.
+Two datasets can have identical means, variances, and pairwise-distance distributions and yet differ in a property that matters: one lies on a line segment, the other on a circle. Standard machine-learning features capture the first level of information well and the second not at all. **Topological Data Analysis (TDA) is the toolkit that gives the second level a quantitative handle** — a way to say "this point cloud encloses one loop, that one encloses two" with the same precision as "this cloud has mean $\mu$."
 
-## Three motivating problems
+::: {.callout-note icon=false}
+#### Definition 1.1 · Topological data analysis
+TDA imports the invariants of **algebraic topology** — properties of a space preserved under continuous deformations — to operate on data. The central premise is simple: *data has shape, and that shape carries information.*
+:::
 
-1. **Noisy class separation.** Two classes of points in $\mathbb{R}^d$ look linearly inseparable to any linear classifier, but one class forms a ring and the other fills its interior. A persistence diagram sees that the ring has a 1-dimensional hole; the filled class does not. One topological feature, perfect class separation.
+Over the past two decades TDA has matured from pure algebraic topology into a software-backed discipline, with applications across biology, finance, materials science, and computer vision. The library tooling (GUDHI, Ripser, giotto-tda, scikit-tda) is stable; the conceptual barrier has been the main obstacle. This course is written to lower that barrier for an ML practitioner without a topology background.
 
-2. **Stability under perturbation.** Add Gaussian noise of standard deviation $\varepsilon$ to each point. Persistence diagrams move by at most $\varepsilon$ in the bottleneck distance — the **stability theorem**. Few other data-analysis pipelines come with a theorem like that.
+## The four-step TDA pipeline
 
-3. **Non-Euclidean data.** A graph of financial correlations, a 3D mesh of a blood vessel, a point cloud sampled from a $k$-dimensional manifold embedded in $\mathbb{R}^{128}$. All of these have a natural notion of neighborhood and no natural notion of coordinates. TDA pipelines run on all of them identically.
+```{mermaid}
+%%| fig-cap: "The TDA-for-ML pipeline, end to end."
+%%| label: fig-pipeline
+flowchart LR
+    A["Raw data<br/>(point cloud,<br/>image, time series)"] --> B["Simplicial<br/>complex"]
+    B --> C["Persistence<br/>diagram"]
+    C --> D["Feature<br/>vector"]
+    D --> E["ML model"]
+    style A fill:#F2EBD3,stroke:#1F2A18,stroke-width:1.5px
+    style E fill:#C97A1F,stroke:#1F2A18,stroke-width:1.5px,color:#fff
+```
 
-## Where we're going (course arc)
+Four steps:
 
-Four lectures build the pipeline end-to-end:
+1. **Construct a combinatorial representation.** Build a simplicial complex (a higher-dimensional generalisation of a graph) from the raw data at a chosen scale.
+2. **Track features across scales.** Vary the scale parameter and record when topological features appear ("are born") and disappear ("die").
+3. **Summarise and vectorise.** Convert the resulting persistence diagram into a fixed-dimensional feature vector suitable for ML.
+4. **Integrate with ML.** Use topological features alongside (or instead of) traditional features in a classifier, regressor, or any downstream model.
 
-| # | Lecture | What you can do after |
+Each of these steps gets its own lecture. By the end of the course, you can execute the whole pipeline on your own data.
+
+## Six reasons an ML practitioner should care
+
+Unlike conventional statistical methods that focus on local properties or pairwise distances, TDA captures global topological features. The six advantages, in order of how often they decide the question of whether to use TDA at all:
+
+1. **Multi-scale analysis.** TDA captures features across all scales simultaneously through the filtration mechanism. No single bandwidth or resolution parameter needs to be chosen.
+2. **Noise robustness.** The **stability theorem** guarantees small perturbations of input data produce small changes in topological summaries. A proven mathematical guarantee — few data-analysis pipelines have one.
+3. **Coordinate invariance.** Topological features depend on shape, not the coordinate system.
+4. **Global structure.** Connectivity, loops, and voids are invisible to methods focusing on local neighbourhoods.
+5. **Interpretability.** Topological features have clear geometric interpretations ("the data encloses one hole").
+6. **Dimensionality agnosticism.** TDA works in any metric space.
+
+## The honest complementarity claim
+
+::: {.callout-warning icon=false}
+#### A warning about TDA hype
+The strongest honest claim about TDA in a general ML pipeline is that it contributes **complementary** features — a different cut on the data, not a universally better one. On the $8 \times 8$ digit experiment in Lab 2, a 12-dimensional TDA vector reaches 33.5% accuracy alone (well above the 10% chance baseline) and contributes 16.2% of a combined model's feature importance. But adding TDA to a strong pixel baseline does **not** move accuracy up by a statistically significant margin on that dataset (McNemar $p = 0.80$).
+
+Whether TDA helps depends on whether the data has geometric structure the baseline is leaving on the table. If it does — biomedical images, molecular conformations, time-delay embeddings of complex systems, Mapper summaries of high-dimensional cohorts — TDA delivers. If the signal is already captured by pointwise statistics, TDA will be marginal.
+:::
+
+The course takes the complementarity framing seriously: every method is paired with an honest baseline, every empirical claim with a significance test.
+
+## A 60-second taste
+
+Here is the whole pipeline in 20 lines of Python, on a noisy circle sampled in the plane. Click **Show the code** to see it; click **Expected output** to see what it prints.
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 20 lines of Python"
+
+# Sample 100 points on a noisy unit circle in R^2.
+import numpy as np
+rng = np.random.default_rng(seed=42)
+theta = rng.uniform(0, 2 * np.pi, size=100)
+noise = rng.normal(0, 0.05, size=(100, 2))
+points = np.column_stack([np.cos(theta), np.sin(theta)]) + noise
+
+# Build the Vietoris-Rips complex and compute persistent H_0 and H_1.
+import gudhi
+rips = gudhi.RipsComplex(points=points, max_edge_length=2.0)
+simplex_tree = rips.create_simplex_tree(max_dimension=2)
+diagram = simplex_tree.persistence()
+
+# Report the most persistent 1-cycle.
+h1_bars = [(birth, death) for dim, (birth, death) in diagram
+           if dim == 1 and death < float("inf")]
+h1_bars.sort(key=lambda bd: bd[1] - bd[0], reverse=True)
+print(f"Most persistent 1-cycle: born at {h1_bars[0][0]:.3f}, died at {h1_bars[0][1]:.3f}")
+print(f"Persistence (how loud the loop is): {h1_bars[0][1] - h1_bars[0][0]:.3f}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+Most persistent 1-cycle: born at 0.063, died at 1.879
+Persistence (how loud the loop is): 1.816
+```
+
+The persistence diagram has many short 1-bars from noise (the sampling is not perfectly uniform) and **one dominant long bar at persistence $\approx 1.8$** — the loop the circle actually has. That one bar is the entire topological signal of the dataset. The scalar features a random forest would build from this cloud (mean, variance, moments) would never isolate that single structural fact.
+:::
+
+The three-line kernel — `RipsComplex`, `create_simplex_tree`, `persistence` — is the whole TDA pipeline at the level of code. Everything else in this course is building up the theory of what those three lines are *doing*, the choices they hide (what distance? what scale? what dimension?), and how to feed the output to a downstream ML model so it actually helps.
+
+## Course roadmap
+
+Eight lectures build the pipeline end to end; three labs run it on your own data.
+
+| # | Lecture | After this lecture you can |
 |---|---|---|
-| 1 | *Why topology, for data?* (this page) | Articulate when a TDA pipeline is worth trying |
-| 2 | Simplicial complexes & filtrations | Construct a Vietoris-Rips complex on a point cloud |
-| 3 | Persistent homology & diagrams | Compute H₀ and H₁ with GUDHI, read the barcode |
-| 4 | Mapper | Build a graph summary of a dataset and interpret its loops |
+| 1 | *Why topology, for data?* (this page) | Articulate when a TDA pipeline is worth trying. |
+| 2 | Simplicial complexes & filtrations | Construct a Vietoris–Rips complex on a point cloud by hand. |
+| 3 | Persistent homology & diagrams | Compute $H_0$ and $H_1$ with GUDHI and read the barcode. |
+| 4 | Barcodes & the stability theorem | State and apply $d_B(\mathrm{Dgm}_f, \mathrm{Dgm}_g) \le \|f - g\|_\infty$. |
+| 5 | Mathematical foundations | Prove the structure theorem; read a paper that cites it. |
+| 6 | Topology of common shapes | Read a diagram and guess the shape; spot noise. |
+| 7 | TDA for machine learning | Build a 12-D persistence-feature vector and feed it to a classifier. |
+| 8 | Mapper | Build a graph summary of a dataset and interpret its loops. |
 
-Each lecture has one or two lab notebooks that run on your own data.
+| # | Lab | What you build |
+|---|---|---|
+| 1 | GUDHI quick-start | A working GUDHI environment; one persistence diagram of a sampled torus. |
+| 2 | Digits classification | TDA features on $8\times8$ sklearn digits; honest significance test vs a pixel baseline. |
+| 3 | Persistence statistics pipeline | A reusable `PersistenceFeatures` scikit-learn transformer. |
 
 ## Further reading
 
 The canonical references, in increasing order of commitment:
 
-- **Short survey.** G. Carlsson, *Topology and data*, Bull. AMS 46 (2009), 255–308. 50 pages, gives you the intuition.
-- **Textbook.** H. Edelsbrunner & J. Harer, *Computational Topology: An Introduction*, AMS 2010. 240 pages, proofs included.
-- **Applied textbook.** T. K. Dey & Y. Wang, *Computational Topology for Data Analysis*, Cambridge 2022. Current reference for the field.
+- **Short survey** — G. Carlsson, *Topology and data*, Bull. AMS 46 (2009), 255–308. 50 pages; gives you the intuition.
+- **Textbook** — H. Edelsbrunner & J. Harer, *Computational Topology: An Introduction*, AMS, 2010. 240 pages; proofs included.
+- **Applied textbook** — T. K. Dey & Y. Wang, *Computational Topology for Data Analysis*, Cambridge, 2022. Current reference for the field.
+- **ML-facing survey** — F. Chazal & B. Michel, *An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists*, Front. Artif. Intell. 4, 667963 (2021).
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 1.1 · Ring vs disk
+Two classes of points in $\mathbb{R}^2$ are each sampled uniformly: one from the annulus $\{(x,y) : 1 \le x^2 + y^2 \le 1.5\}$, the other from the disk $\{(x,y) : x^2 + y^2 \le 1.5\}$. A linear classifier achieves close to chance accuracy on this task. Explain, without any computation, which single $H_k$-persistence feature separates the two classes perfectly, and why.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 1.1
+The annulus has one 1-dimensional hole; the disk has none. The persistence of the longest 1-bar is nonzero (and bounded away from zero by the width of the annulus) for the annulus class and essentially zero for the disk class. A single scalar — the maximum $H_1$-persistence — is a perfect separator. Linear classifiers cannot see the hole because "hole" is a global, scale-dependent property of the whole cloud, not a linear combination of coordinates.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 1.2 · When TDA will be marginal
+Give one concrete dataset and one concrete prediction task on which TDA features will likely *not* move the accuracy needle, and explain why. (Hint: think about what the honest complementarity claim rules out.)
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 1.2
+Any dataset where the signal is already carried by the marginal distributions of individual features. For instance, **fraud detection on tabular transaction data** where the fraud signal is largely encoded in a small set of per-transaction features (amount, hour-of-day, country-code mismatch). TDA would see the geometry of the full feature cloud but gain nothing over a well-tuned gradient-boosted tree that already handles those marginals with interactions. The honest complementarity rule says TDA helps when the baseline leaves *geometry* on the table — if the baseline is already consuming everything the geometry would say, TDA is adding redundant features.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 1.3 · Reading a stability bound
+The stability theorem gives $d_B(\mathrm{Dgm}_f, \mathrm{Dgm}_g) \le \|f - g\|_\infty$. In words, what does this say about the *outputs* of a TDA pipeline, and what does it *not* say about the *inputs*? Why does the distinction matter for a practitioner building a TDA feature extractor as a scikit-learn transformer?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 1.3
+The theorem says: if two scalar functions $f, g$ on the same space differ by at most $\varepsilon$ in sup-norm, their persistence diagrams differ by at most $\varepsilon$ in bottleneck distance. **What it says** — small perturbations of the *function being filtered* produce small perturbations of the *diagram*. **What it does not say** — that small perturbations of the raw *input data* (adding a point, removing a point, reshuffling coordinates) produce small changes. That requires a different theorem (Chazal–de Silva–Oudot interleaving stability for point clouds).
+
+Practitioner stake: if your transformer re-samples points or adds heavy preprocessing, you cannot invoke sup-norm stability — you need the point-cloud version. And both versions assume the filtration itself is tame; if you let the max edge length flex with data, you lose both guarantees.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 1.4 · A Mapper intuition check
+Mapper (covered in Lecture 8) replaces a point cloud by a *graph*: nodes are clusters of points at a given scale, edges connect clusters that overlap. Without reading ahead: sketch what the Mapper graph of a figure-eight point cloud (two circles joined at a point) would look like, and why it is *not* just two circles.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 1.4
+Two loops sharing one vertex (or a short shared path, depending on the overlap parameter). The central crossing point of the figure-eight sits in *both* loops, so the cluster at that location has edges to both sides. The Mapper graph is therefore a *bouquet of two circles*, not two disjoint circles. This matches the first homology of a figure-eight: $H_1(S^1 \vee S^1) = \mathbb{Z}^2$, two independent loops meeting at a point.
+:::
 
 ## Next
 

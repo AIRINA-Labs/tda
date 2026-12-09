@@ -1,0 +1,150 @@
+---
+title: "7 · TDA for machine learning"
+subtitle: "From a persistence diagram to a feature vector a classifier can eat"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+Lectures 2–4 built the persistence pipeline up through the diagram. This lecture bridges to **machine learning**: turn a persistence diagram — a multiset of points in a non-Euclidean space — into a feature vector of fixed dimension that a scikit-learn classifier, a gradient boosting model, or a neural network can consume.
+
+## Why we need vectorisation
+
+A persistence diagram has no fixed dimension. Different datasets produce different numbers of persistence pairs. Diagram space is a **metric space** (via bottleneck / Wasserstein) but not a **vector space** — you cannot add two diagrams coordinate-wise in any natural way.
+
+To use the diagram as an ML feature, we need a map
+$$
+\Phi : \mathrm{Dgm} \longrightarrow \mathbb{R}^d
+$$
+that is **stable**: $\|\Phi(D_1) - \Phi(D_2)\|_2 \le L \cdot d_B(D_1, D_2)$ for some constant $L$. Stability of $\Phi$ composed with stability of $\mathrm{Dgm}$ gives a Lipschitz pipeline from raw data to feature vector — a rare guarantee in ML.
+
+## Three standard vectorisations
+
+### 7.1 · Persistence statistics
+
+The simplest approach: extract scalar summaries of the diagram.
+
+| Statistic | Formula |
+|---|---|
+| Number of features | $\#\mathrm{Dgm}_k$ |
+| Total persistence | $\sum_i (d_i - b_i)$ |
+| Maximum persistence | $\max_i (d_i - b_i)$ |
+| Persistent entropy | $-\sum_i p_i \log p_i$ where $p_i = (d_i - b_i) / \text{total}$ |
+| Average birth | $\frac{1}{n}\sum b_i$ |
+| Average death | $\frac{1}{n}\sum d_i$ |
+
+Stack these across dimensions $k = 0, 1, (2)$ and you have a compact ~10–20-dimensional feature vector per sample. This is the vector the digits-classification lab uses.
+
+### 7.2 · Persistence landscapes
+
+::: {.callout-note icon=false}
+#### Definition 7.1 · persistence landscape (Bubenik 2015)
+For a persistence diagram $D = \{(b_i, d_i)\}$, define the **tent function** for point $(b_i, d_i)$ as
+$$
+f_i(t) = \max\bigl(0, \min(t - b_i, d_i - t)\bigr).
+$$
+The **$k$-th landscape function** is
+$$
+\lambda_k(t) = \operatorname{kmax}_i f_i(t) \quad \text{(the $k$-th largest value of } f_i(t) \text{ over all } i).
+$$
+:::
+
+Each $\lambda_k$ is a real-valued function on $\mathbb{R}$. Discretising at a fixed grid gives a vector. Landscapes are **stable** (Lipschitz constant 1 in the $L^\infty$ landscape distance vs bottleneck distance of diagrams), invertible on well-conditioned diagrams, and additive (the landscape of a union of diagrams is the sum).
+
+*To be written: worked landscape computation on the triangle and square from Lecture 3.*
+
+### 7.3 · Persistence images
+
+::: {.callout-note icon=false}
+#### Definition 7.2 · persistence image (Adams et al. 2017)
+Transform each diagram point $(b, d)$ to $(b, d - b)$ (birth, persistence). Place a 2D Gaussian kernel centred at each transformed point, weighted by a function of persistence. Rasterise the resulting sum onto a fixed grid.
+:::
+
+The output is a fixed-size image that can be fed to any convolutional network or flattened to a vector. Hyperparameters (kernel bandwidth, grid resolution, weighting function) are many but default settings in `persim.PersistenceImager` work well for most ML tasks.
+
+Persistence images are stable, finite-dimensional, and — crucially — **differentiable in the input diagram**, which makes them compatible with gradient-based pipelines.
+
+### 7.4 · Betti curves on a grid
+
+For each dimension $k$, sample $\beta_k(\varepsilon)$ at a fixed grid of $\varepsilon$ values. The resulting vector in $\mathbb{R}^{\text{grid size}}$ is a Betti-curve feature. Simple, often surprisingly effective as a baseline.
+
+## Practical rules for using TDA features in an ML pipeline
+
+::: {.callout-warning icon=false}
+#### The complementarity rule, reinforced
+TDA features **rarely** beat a well-tuned baseline on their own in a general ML task. They **often** add signal when combined with a baseline that already captures pointwise / local structure. The right question is almost never "TDA or baseline?" — it is "TDA alongside baseline, by how much?"
+
+Measure with a significance test (McNemar, DeLong, bootstrap) comparing baseline to baseline + TDA. Report the test alongside the point-estimate accuracy. If the test does not reach significance, **say so** rather than reporting accuracy alone.
+:::
+
+## The $8 \times 8$ digits experiment
+
+The TDA-in-ML tutorial on which this course is based ran a complete experiment:
+
+- Dataset: `sklearn.datasets.load_digits()` — 1797 handwritten digits at $8 \times 8$ resolution.
+- TDA feature extractor: cubical persistence on the grayscale image → 12 persistence statistics.
+- Classifier: Random Forest, 500 trees.
+- Baselines: raw pixels, HOG features.
+
+Results:
+
+| Features | Test accuracy | Paired McNemar vs pixel |
+|---|---|---|
+| Raw pixels | 97.8 % | — |
+| TDA only | 33.5 % (vs chance 10 %) | — |
+| Pixel + TDA | 97.9 % | $p = 0.80$ (not significant) |
+
+**Reading.** TDA alone is well above chance — the topological features carry real signal. But pixels on $8 \times 8$ digits already extract most of what is discriminable, so TDA adds nothing significant on top. TDA's contribution to the combined model's feature importance was 16.2 %.
+
+::: {.callout-tip icon=false}
+#### When TDA will plausibly dominate
+The honest regime where TDA features **meaningfully** improve a classifier:
+
+- Low-resolution or highly-noisy pixel inputs where pointwise statistics are weak.
+- Point-cloud / graph / manifold data where there is no good "pixel" baseline.
+- Datasets where loops / voids / connected components carry task-relevant information *and* the baseline is blind to them.
+- Datasets where your classifier is parameter-limited (small neural net, small forest) and TDA features let it see global structure cheaply.
+:::
+
+## Lab 2 picks this up
+
+[Lab 2 · Digits classification](../labs/02-digits-classification.qmd) implements the full pipeline on the sklearn digits dataset, with the honest McNemar significance test comparing baseline to baseline + TDA.
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 7.1 · persistence statistics by hand
+A persistence diagram in $H_1$ has features: $(0.1, 0.8), (0.2, 0.3), (0.3, 1.5), (0.4, 0.45)$. Compute: number of features, total persistence, maximum persistence, persistent entropy.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 7.1
+Persistences: $0.7, 0.1, 1.2, 0.05$. Total $= 2.05$. Max $= 1.2$. $n = 4$.
+
+Entropy: $p_i = (0.7, 0.1, 1.2, 0.05) / 2.05 = (0.341, 0.049, 0.585, 0.024)$.
+$-\sum p_i \log p_i = -(0.341 \log 0.341 + 0.049 \log 0.049 + 0.585 \log 0.585 + 0.024 \log 0.024)$
+$\approx 0.367 + 0.148 + 0.313 + 0.089 = 0.917$ nats (natural log) or $\approx 1.323$ bits.
+
+The entropy reading: moderately diverse; one feature dominates (0.585 share) but at least two others carry meaningful mass.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 7.2 · why Gaussian kernels in persistence images?
+The persistence-image construction places a Gaussian kernel at each diagram point. State two properties of the Gaussian (vs, say, a sharp indicator) that make it the natural choice here.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 7.2
+1. **Smoothness → differentiability**. The persistence image becomes a differentiable function of the diagram points, enabling gradient-based downstream pipelines (TopologyLayer, PersLay).
+2. **Stability**. Small moves of a diagram point change the Gaussian-smeared mass by a small amount — the resulting persistence image is Lipschitz in bottleneck distance. A sharp indicator would be discontinuous and break the Lipschitz bound.
+
+A third practical reason: the Gaussian bandwidth gives an interpretable noise-scale knob — larger bandwidth smooths over short-persistence noise.
+:::
+
+## Next
+
+→ [Lecture 8 · Mapper](08-mapper.qmd) · or → [Lab 2 · Digits classification](../labs/02-digits-classification.qmd)

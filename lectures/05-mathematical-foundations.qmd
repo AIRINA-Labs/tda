@@ -1,0 +1,180 @@
+---
+title: "5 · Mathematical foundations"
+subtitle: "Chain complexes, the structure theorem, computational complexity"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+::: {.callout-warning icon=false}
+#### A pragmatist's note
+This lecture formalises what Lectures 2–4 covered intuitively. **Readers focused primarily on applications can skip to [Lecture 6](06-reference-gallery.qmd) without loss of continuity.** Return here when you need to read a paper that cites "the structure theorem for persistence modules" or justify a proof in your own work.
+:::
+
+## What this lecture adds
+
+Lectures 2–4 gave you the computational pipeline. This lecture gives you the algebra underneath — the vocabulary required to read Edelsbrunner & Harer, Dey & Wang, Chazal & Michel, or any Annals-of-Applied-Probability paper that invokes persistence modules.
+
+Three things get a formal treatment:
+
+1. **Chain complexes, cycles, boundaries, homology.** The minimum algebra to turn the pictures into maths.
+2. **Persistence modules and the structure theorem.** Why a persistence diagram is a complete invariant.
+3. **Computational complexity.** $O(n^3)$ worst case, why it is often nearly linear in practice, and when it blows up.
+
+## 5.1 · Chain complexes and homology
+
+::: {.callout-note icon=false}
+#### Definition 5.1 · chain group
+Let $K$ be a simplicial complex and $\mathbb{F}$ a field (usually $\mathbb{Z}_2$). The **$k$-th chain group** $C_k(K; \mathbb{F})$ is the $\mathbb{F}$-vector space whose basis is the set of $k$-simplices of $K$.
+:::
+
+**Boundary operator.** $\partial_k : C_k \to C_{k-1}$ is the linear map that sends each $k$-simplex $[v_0, \ldots, v_k]$ to the alternating sum of its $(k{-}1)$-faces:
+$$
+\partial_k [v_0, \ldots, v_k] = \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \hat{v_i}, \ldots, v_k].
+$$
+
+**Fundamental identity.** $\partial_{k-1} \circ \partial_k = 0$. The boundary of a boundary is zero.
+
+**Cycles and boundaries.**
+$$
+Z_k = \ker \partial_k \quad\text{(cycles)}, \qquad B_k = \mathrm{im}\, \partial_{k+1} \quad\text{(boundaries)}.
+$$
+The identity $\partial \circ \partial = 0$ gives $B_k \subseteq Z_k$.
+
+**Homology group.**
+$$
+H_k(K; \mathbb{F}) = Z_k / B_k.
+$$
+
+**Betti number.** $\beta_k(K) = \dim_{\mathbb{F}} H_k(K)$.
+
+::: {.callout-tip collapse="true"}
+#### Why $\mathbb{Z}_2$?
+Applied TDA uses $\mathbb{F} = \mathbb{Z}_2$ because the boundary formulas drop the alternating signs (everything is mod 2) and matrix reductions become bit operations. The trade-off: $\mathbb{Z}_2$-homology is coarser than $\mathbb{Z}$-homology — torsion is invisible. For data applications this is rarely a problem; for pure topology, use $\mathbb{Z}$ or $\mathbb{Q}$ coefficients.
+:::
+
+*To be written: worked example of chain-complex computation for the triangle (Lecture 3) + sphere + torus.*
+
+## 5.2 · Persistence modules and the structure theorem
+
+::: {.callout-note icon=false}
+#### Definition 5.2 · persistence module
+A **persistence module** over an ordered index set $(T, \le)$ is a family of vector spaces $\{V_t\}_{t \in T}$ together with linear maps $\varphi_{s,t} : V_s \to V_t$ for all $s \le t$, such that $\varphi_{t,t} = \mathrm{id}$ and $\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}$.
+:::
+
+Applied to a filtration $K_0 \subseteq K_1 \subseteq \cdots$: taking $V_t = H_k(K_t)$ and $\varphi_{s,t}$ the inclusion-induced map gives the $k$-dimensional persistence module of the filtration.
+
+::: {.callout-note icon=false}
+#### Theorem 5.1 · Structure theorem for persistence modules (over a field, finite index set)
+Any persistence module over a finite ordered set $T$ with field coefficients decomposes uniquely (up to isomorphism) as a direct sum of **interval modules**:
+$$
+V \;\cong\; \bigoplus_{i} \mathbb{F}[b_i, d_i),
+$$
+where $\mathbb{F}[b, d)$ is the module with $\mathbb{F}$ in positions $b, b+1, \ldots, d-1$ (and zero outside), with identity maps between them.
+:::
+
+The multiset of intervals $\{[b_i, d_i)\}$ is exactly the **persistence diagram**. The structure theorem tells us: **the persistence diagram is a complete invariant of a persistence module over a field**. Nothing is lost by passing from the module to the diagram.
+
+*To be written: proof sketch (Gabriel's theorem for type-A quivers), discussion of what breaks over rings, multi-parameter persistence outlook.*
+
+## 5.3 · Stability theorem — formal statement
+
+See Lecture 4 for the intuition. Here is the cleanest formal statement.
+
+::: {.callout-note icon=false}
+#### Theorem 5.2 · bottleneck stability (Cohen-Steiner, Edelsbrunner, Harer 2007)
+Let $f, g : K \to \mathbb{R}$ be two tame real-valued functions on a finite simplicial complex $K$. Then
+$$
+d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
+$$
+:::
+
+*To be written: proof via interleavings (Chazal–Crawley-Boevey–de Silva–Oudot presentation), discussion of the ingredients (interleaving distance, isometry theorem).*
+
+## 5.4 · Computational complexity
+
+**Worst case.** Standard matrix reduction on the boundary matrix of a complex with $n$ simplices runs in $O(n^3)$ time. In the worst case this is tight.
+
+**Typical case.** Modern implementations (Ripser, GUDHI with twist + clearing + emergent-pair pruning) run in near-linear time on sparse filtrations typical of applied TDA — datasets with up to a few thousand points run in seconds.
+
+**Scaling walls.** The scaling wall for Vietoris–Rips is the **number of simplices**, not the number of points. For $n$ points in $\mathbb{R}^d$ with $d$ not small, $VR(X, \varepsilon)$ can have $O(n^d)$ simplices at useful $\varepsilon$. Alpha complex avoids this in low $d$ but not in high $d$.
+
+**Reduction strategies in practice.**
+
+| Strategy | What it does |
+|---|---|
+| Max filtration cap | Compute only simplices below $\varepsilon_{\max}$ |
+| Max dimension cap | Compute only $H_0$ and $H_1$ (skip $H_2, H_3, \ldots$) |
+| Sparsified Rips | Use a sparse approximation preserving diagrams up to a controlled error |
+| Witness complex | Build on a landmark subset $L \subseteq X$ — reduces vertex count dramatically |
+
+*To be written: timing table across Ripser, GUDHI, giotto-tda, scikit-tda on standard benchmarks.*
+
+## Further reading (foundational)
+
+- Edelsbrunner, H., Harer, J. L. *Computational Topology: An Introduction.* AMS, 2010.
+- Dey, T. K., Wang, Y. *Computational Topology for Data Analysis.* Cambridge, 2022.
+- Chazal, F., de Silva, V., Glisse, M., Oudot, S. *The structure and stability of persistence modules.* Springer, 2016.
+- Oudot, S. Y. *Persistence theory: from quiver representations to data analysis.* AMS Mathematical Surveys and Monographs, 2015.
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 5.1 · chain-complex computation
+Write out $C_0, C_1, C_2$ and the boundary operators $\partial_1, \partial_2$ (as matrices over $\mathbb{Z}_2$) for the triangle complex $K = \{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}$. Compute $H_0$ and $H_1$ directly, and verify $\beta_0 = 1$, $\beta_1 = 0$.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 5.1 (sketch)
+$C_0 = \mathbb{Z}_2^3$ (basis $\{a, b, c\}$), $C_1 = \mathbb{Z}_2^3$ (basis $\{ab, bc, ac\}$), $C_2 = \mathbb{Z}_2$ (basis $\{abc\}$).
+
+$\partial_1: C_1 \to C_0$:
+$$
+\partial_1 = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}.
+$$
+
+$\partial_2: C_2 \to C_1$:
+$$
+\partial_2 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}.
+$$
+
+$Z_0 = \ker \partial_0 = C_0$ (dim 3). $B_0 = \mathrm{im}\, \partial_1$ has rank 2. $\beta_0 = 3 - 2 = 1$. ✓
+
+$Z_1 = \ker \partial_1$ has dim 1 (the triangle cycle $ab + bc + ac$). $B_1 = \mathrm{im}\, \partial_2$ has rank 1 (the same cycle). $\beta_1 = 1 - 1 = 0$. ✓
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 5.2 · interval decomposition
+Three 1-simplices entering a filtration at times $t=1, 2, 3$ and one 2-simplex entering at $t=4$. The filtration produces a persistence module in $H_1$. Describe its interval decomposition.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 5.2
+Suppose the three 1-simplices close a single 1-cycle at $t=3$, and the 2-simplex at $t=4$ fills it. Then the $H_1$ persistence module is a single interval module $\mathbb{F}[3, 4)$ — one feature born at 3, dies at 4.
+
+If instead the three 1-simplices form a path (no cycle), $H_1$ is identically zero across the filtration — the module is a direct sum of zero intervals (trivial).
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 5.3 · stability proof outline
+Sketch the standard proof of bottleneck stability via interleavings. What is an **$\varepsilon$-interleaving**, and how does the isometry theorem convert it into the bound $d_B \le \|f - g\|_\infty$?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 5.3 (sketch)
+Two persistence modules $U, V$ are **$\varepsilon$-interleaved** if there exist families of maps $\varphi : U_t \to V_{t + \varepsilon}$ and $\psi : V_t \to U_{t + \varepsilon}$ that commute appropriately (the shifted compositions equal the structure maps of $U$ and $V$ shifted by $2\varepsilon$).
+
+The **interleaving distance** $d_I(U, V)$ is the infimum $\varepsilon$ for which $U$ and $V$ are $\varepsilon$-interleaved.
+
+**Isometry theorem** (Chazal et al. 2016): $d_B(\mathrm{Dgm}(U), \mathrm{Dgm}(V)) = d_I(U, V)$.
+
+Two sublevel-set filtrations $K_f, K_g$ differ pointwise by at most $\|f - g\|_\infty$ in filtration parameter, so the inclusions $K_f(t) \subseteq K_g(t + \|f-g\|_\infty)$ exhibit a $\|f-g\|_\infty$-interleaving of the induced persistence modules. The isometry theorem converts this into the bottleneck bound.
+:::
+
+## Next
+
+→ [Lecture 6 · Topology of common shapes (reference gallery)](06-reference-gallery.qmd)

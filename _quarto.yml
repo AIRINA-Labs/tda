@@ -29,10 +29,16 @@ website:
           - lectures/01-intro.qmd
           - lectures/02-simplicial-complexes.qmd
           - lectures/03-persistent-homology.qmd
-          - lectures/04-mapper.qmd
+          - lectures/04-barcodes-and-stability.qmd
+          - lectures/05-mathematical-foundations.qmd
+          - lectures/06-reference-gallery.qmd
+          - lectures/07-tda-for-ml.qmd
+          - lectures/08-mapper.qmd
       - text: "Labs"
         menu:
           - labs/01-gudhi-intro.qmd
+          - labs/02-digits-classification.qmd
+          - labs/03-persistence-statistics-pipeline.qmd
       - text: "Resources"
         href: resources.qmd
       - text: "About"
@@ -57,10 +63,16 @@ website:
           - lectures/01-intro.qmd
           - lectures/02-simplicial-complexes.qmd
           - lectures/03-persistent-homology.qmd
-          - lectures/04-mapper.qmd
+          - lectures/04-barcodes-and-stability.qmd
+          - lectures/05-mathematical-foundations.qmd
+          - lectures/06-reference-gallery.qmd
+          - lectures/07-tda-for-ml.qmd
+          - lectures/08-mapper.qmd
       - section: "Labs"
         contents:
           - labs/01-gudhi-intro.qmd
+          - labs/02-digits-classification.qmd
+          - labs/03-persistence-statistics-pipeline.qmd
       - text: "Resources"
         href: resources.qmd
       - text: "About"
@@ -96,3 +108,4 @@ execute:
   freeze: auto
   echo: true
   warning: false
+  enabled: false  # disable kernel startup project-wide; individual labs override to enabled: true when they need execution

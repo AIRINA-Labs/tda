@@ -1,0 +1,96 @@
+---
+title: "6 · Topology of common shapes — a reference gallery"
+subtitle: "The Betti numbers you should recognise on sight"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology *detects* on familiar shapes. This lecture gives you a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight.
+
+## The gallery
+
+::: {.callout-tip icon=false}
+#### Reference table of Betti numbers
+
+| Shape | $\beta_0$ | $\beta_1$ | $\beta_2$ | $\beta_3$ | Reading |
+|---|---|---|---|---|---|
+| single point | 1 | 0 | 0 | 0 | one component |
+| $n$ points (disconnected) | $n$ | 0 | 0 | 0 | $n$ components, nothing else |
+| interval $[0,1]$ | 1 | 0 | 0 | 0 | contractible |
+| solid disk $D^2$ | 1 | 0 | 0 | 0 | contractible |
+| circle $S^1$ | 1 | 1 | 0 | 0 | one loop |
+| figure-eight $S^1 \vee S^1$ | 1 | 2 | 0 | 0 | two loops, one shared vertex |
+| hollow sphere $S^2$ | 1 | 0 | 1 | 0 | one 2-cavity |
+| solid ball $B^3$ | 1 | 0 | 0 | 0 | contractible |
+| torus $T^2$ | 1 | 2 | 1 | 0 | meridian + longitude + volume |
+| Klein bottle (over $\mathbb{Z}_2$) | 1 | 2 | 1 | 0 | same as torus mod 2 |
+| real projective plane $\mathbb{RP}^2$ (over $\mathbb{Z}_2$) | 1 | 1 | 0 | 0 | |
+| double torus (genus 2) | 1 | 4 | 1 | 0 | four loops |
+| $k$-sphere $S^k$ | 1 | 0 | $\cdots$ | 1 at dim $k$ | one $k$-cavity |
+:::
+
+*To be illustrated: side-by-side persistence diagrams of sampled versions of the above, generated from `TDA-in-ML/figures/circles_persistence.png` and newly generated siblings.*
+
+## Expected persistence diagrams
+
+On a **well-sampled** $S^1$ (unit circle, ~100 points, low noise), the $H_1$-diagram has one dominant point at roughly $(0.1, 2)$ — persistence close to $2$ (the diameter). All other $H_1$-points cluster near the diagonal (short-persistence noise).
+
+On a **well-sampled** $T^2$ (torus, ~500 points), the $H_1$-diagram shows **two** points with persistence approaching $2 \pi / (\text{inner radius})$ — one per independent loop. The $H_2$-diagram shows one point with persistence equal to the chord diameter of the torus.
+
+On a **noisy filled disk** (points in $B^2$), persistent features are **absent** in $H_1$ — only a short-persistence noise cluster near the diagonal. This is how you *detect* "the data is topologically trivial."
+
+*To be written: a full worked-out gallery with code to reproduce each diagram.*
+
+## The role of sampling density
+
+::: {.callout-warning icon=false}
+#### Sampling density changes what you see
+Persistent homology computes the diagram of the *point cloud*, not the *underlying continuous shape*. The two agree in the limit of dense sampling, but at finite sample size:
+
+- **Under-sampling.** Loops of the true shape may appear in the diagram as **multiple short bars** instead of one long bar, or fail to close at all.
+- **Non-uniform sampling.** Regions with dense sampling produce dense simplicial structure; sparse regions can spawn spurious loops through long edges that "jump" over the gap.
+- **Noise.** Gaussian noise of standard deviation $\sigma$ adds $O(\sigma)$ to each diagram point (stability theorem). Small noise is tolerated; large noise can wash out features.
+:::
+
+Rule of thumb for a $k$-dimensional manifold embedded in ambient space: sample size should be $\Omega(\delta^{-k})$ where $\delta$ is the feature-size scale you care about. The constant is implementation-specific, usually in the tens.
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 6.1 · guess the shape
+A persistence diagram has:
+
+- 1 point at $(0, \infty)$ in $H_0$
+- 3 points near the diagonal in $H_0$
+- 2 persistent points far above the diagonal in $H_1$ (persistences ~1.5)
+- 1 persistent point in $H_2$ (persistence ~1.0)
+- No persistent $H_3$
+
+Name the most likely underlying shape.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 6.1
+$\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ → **torus** $T^2$. The three near-diagonal $H_0$ points are likely initial disconnected clusters that merged quickly — artifacts of the sampling, not the underlying shape.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 6.2 · spot the imposter
+Both the **torus** $T^2$ and the **Klein bottle** have $\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ **over $\mathbb{Z}_2$**. How would you distinguish them using tools *beyond* $\mathbb{Z}_2$-homology?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 6.2
+Switch coefficients to $\mathbb{Z}$: the Klein bottle has $H_1(\mathbb{K}; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}_2$ (there is **torsion** — a cycle that is twice a boundary but not itself a boundary). The torus has $H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2$, no torsion. Torsion is invisible over $\mathbb{Z}_2$ — hence the collision.
+
+In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that $\mathbb{Z}_2$-persistent homology **cannot** tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology cup product, or non-Abelian methods).
+:::
+
+## Next
+
+→ [Lecture 7 · TDA for machine learning](07-tda-for-ml.qmd)

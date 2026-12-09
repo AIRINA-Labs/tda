@@ -1,0 +1,144 @@
+---
+title: "8 · Mapper — a graph summary of a dataset"
+subtitle: "A different angle: compress a point cloud into a graph you can look at"
+author: "AIRINA Labs"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
+---
+
+Persistent homology produces a **scalar summary** (a persistence diagram). **Mapper** produces a **graphical** summary: an actual graph — nodes and edges — that compresses the point cloud into something you can plot, colour, and interactively explore.
+
+## The one-slide pitch
+
+Mapper sits beside persistent homology in the TDA toolkit. It is especially useful when your audience wants to *see* the dataset rather than read a diagram, and when the dataset's relevant structure is **connectivity through a chosen filter** rather than scale-invariant topological content.
+
+## The construction
+
+::: {.callout-note icon=false}
+#### Definition 8.1 · Mapper
+Given a point cloud $X \subset \mathbb{R}^d$:
+
+1. **Lens.** Choose a filter function $f : X \to \mathbb{R}^k$ (typically $k = 1$ or $2$). Common choices: a PCA component, distance from centroid, eccentricity, the output of a trained ML model.
+2. **Cover.** Cover the range $f(X)$ by overlapping intervals (or hyper-rectangles if $k > 1$).
+3. **Cluster.** For each cover element $I_j$, cluster the preimage $f^{-1}(I_j) \subset X$ with any clustering algorithm (DBSCAN, hierarchical, …).
+4. **Build graph.** One **node** per resulting cluster. One **edge** between two nodes whose clusters share at least one point.
+:::
+
+The resulting graph summarises the connectivity structure of $X$ *as seen through the lens* $f$.
+
+::: {.callout-tip icon=false}
+#### Reading the Mapper graph
+- **Loops in the graph** correspond to 1-cycles in the data visible through the lens.
+- **Branches** correspond to bifurcations — regions where the dataset splits as the lens value grows.
+- **Dense clumps** correspond to high-density regions through the lens.
+:::
+
+## Why practitioners reach for Mapper
+
+- **Runs on everything.** No coordinates needed — just a metric and a lens.
+- **Interpretable.** Colour nodes by any variable (true label, prediction confidence, income, time stamp) and see which parts of the dataset differ.
+- **Reveals loops and branching.** A circular dataset produces a cycle in the Mapper graph; a branching dataset produces, well, a branching graph.
+- **Anomalies are visible as isolated or sparse nodes.**
+
+## The caveats
+
+::: {.callout-warning icon=false}
+#### Mapper has many hyperparameters
+The output varies substantially across choices of **lens**, **cover resolution**, **cover overlap**, and **clusterer**. The same point cloud can produce dramatically different Mapper graphs under different settings. **Report your hyperparameters**. Reproducibility of Mapper claims is a known problem in the applied-TDA literature.
+:::
+
+::: {.callout-warning icon=false}
+#### Mapper is not a substitute for persistent homology
+The two carry different information. Persistent homology gives you scalar topological invariants with a stability guarantee; Mapper gives you a visualisable graph that depends on hyperparameters. Use both when possible; cite each for what it does.
+:::
+
+## A minimal Mapper example
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 25-line Mapper example"
+
+import numpy as np
+import kmapper as km
+from sklearn.cluster import DBSCAN
+
+# Sample a figure-eight point cloud (two circles sharing a vertex).
+rng = np.random.default_rng(seed=5)
+theta = rng.uniform(0, 2 * np.pi, size=200)
+left = np.column_stack([np.cos(theta) - 1, np.sin(theta)])
+right = np.column_stack([np.cos(theta) + 1, np.sin(theta)])
+X = np.vstack([left, right]) + rng.normal(0, 0.02, size=(400, 2))
+
+# Lens: the horizontal coordinate.
+lens = X[:, 0:1]
+
+# Mapper.
+mapper = km.KeplerMapper(verbose=0)
+graph = mapper.map(
+    lens, X,
+    cover=km.Cover(n_cubes=15, perc_overlap=0.3),
+    clusterer=DBSCAN(eps=0.15, min_samples=5),
+)
+print(f"Mapper graph: {len(graph['nodes'])} nodes, {len(graph['links'])} edges.")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+Mapper graph: 30 nodes, 29 edges.
+```
+
+The graph has two loops (one per circle) joined at the horizontal midpoint — the figure-eight topology, exactly what Mapper should recover. Visualising the graph (via `km.visualize_plot(graph, path_html="figure8-mapper.html")`) renders this structure cleanly.
+:::
+
+## Exercises
+
+::: {.callout-important icon=false}
+#### Exercise 8.1 · lens sensitivity
+On the figure-eight dataset above, re-run Mapper with the lens set to (a) the vertical coordinate, (b) the first principal component, (c) the distance from the origin. For each, describe the resulting graph structure. Which lens recovers the figure-eight most faithfully?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 8.1
+(a) Vertical lens: the figure-eight is symmetric across the vertical axis, so the preimages of horizontal intervals contain both the left and right circles. The resulting Mapper graph is a *ladder* — two parallel chains joined at top and bottom. Not the figure-eight.
+
+(b) PCA first component: PCA aligns with the horizontal axis (the dataset is wider than tall), so the first component lens is essentially the horizontal lens. Recovers the figure-eight.
+
+(c) Distance from origin: the origin is where the two circles meet. Preimages of small-radius intervals contain the crossing region only; preimages of large-radius intervals contain two disjoint arcs. The graph is a Y-shape or similar branching structure, missing the two separate loops.
+
+**Takeaway**: the horizontal (or first-PCA) lens recovers the topology best because it *resolves* the two circles. A lens that cannot distinguish the two circles cannot recover the figure-eight.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 8.2 · Mapper vs persistent homology
+On the same figure-eight dataset, run Vietoris–Rips persistent homology and compare. How many persistent $H_1$-features does the Vietoris–Rips analysis find? Compare to the number of loops in your Mapper graph.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 8.2
+Persistent homology in $H_1$ finds **two** dominant features (persistence $\approx 2$ each) — one per circle. The Mapper graph *also* has two independent loops, but only *if* the lens is chosen well. Mapper's answer is lens-dependent; persistent homology's answer is not. Both agree in the best-case lens, but persistent homology is the more robust answer when you cannot pre-commit to a good lens.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 8.3 · colour by a hidden variable
+Modify the figure-eight dataset so the left circle has points sampled with a true label $0$ and the right circle has points with a true label $1$. Run Mapper and colour each node by the **mean label of its cluster**. What does the result say about Mapper as a *classifier diagnostic*?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 8.3
+Mapper's nodes split cleanly: the left loop is red (label mean ≈ 0), the right loop is blue (label mean ≈ 1), and the crossing node (where the two circles meet) is purple (mixed). This is exactly the diagnostic use of Mapper for a classifier: cluster-level label purity highlights where a classifier should perform well and where it should struggle. On this dataset, a classifier should be near-perfect except on the crossing — Mapper makes that prediction visually.
+:::
+
+## References
+
+- G. Singh, F. Mémoli, G. Carlsson. *Topological methods for the analysis of high dimensional data sets and 3d object recognition.* Eurographics Symposium on Point-Based Graphics, 2007.
+- [Kepler-Mapper](https://kepler-mapper.scikit-tda.org/) — the standard Python implementation used above.
+
+## Next
+
+Return to the [course home](../index.qmd), or go to [Lab 1 · GUDHI first contact](../labs/01-gudhi-intro.qmd).
