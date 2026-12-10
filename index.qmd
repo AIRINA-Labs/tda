@@ -51,3 +51,15 @@ This course goes from the construction of simplicial complexes on a point cloud 
 ## Where this fits
 
 This site is the dedicated home of one course from the [AIRINA Labs catalogue](https://airina-labs.github.io/courses/). For the full list of 43 courses (academic + applied tracks, bilingual FR/EN), see the catalogue.
+
+## Take this course home
+
+::: {.download-panel}
+
+**Repository.** <https://github.com/AIRINA-Labs/tda> — source for every lecture, lab, and figure. Licensed CC BY 4.0; remix freely with attribution.
+
+**Full archive (.zip).** [`tda-main.zip`](https://github.com/AIRINA-Labs/tda/archive/refs/heads/main.zip) — the complete course tree as a snapshot; read offline or fork locally.
+
+**Fix a bug / suggest a change.** Open an [issue](https://github.com/AIRINA-Labs/tda/issues/new), or click *Edit this page* in the top-right of any lecture to send a pull request.
+
+:::

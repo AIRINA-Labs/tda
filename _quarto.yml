@@ -39,6 +39,8 @@ website:
           - labs/01-gudhi-intro.qmd
           - labs/02-digits-classification.qmd
           - labs/03-persistence-statistics-pipeline.qmd
+      - text: "Exercises"
+        href: exercises.qmd
       - text: "Resources"
         href: resources.qmd
       - text: "About"
@@ -73,6 +75,8 @@ website:
           - labs/01-gudhi-intro.qmd
           - labs/02-digits-classification.qmd
           - labs/03-persistence-statistics-pipeline.qmd
+      - text: "Exercises"
+        href: exercises.qmd
       - text: "Resources"
         href: resources.qmd
       - text: "About"

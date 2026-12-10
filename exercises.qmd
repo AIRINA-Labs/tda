@@ -1,0 +1,270 @@
+---
+title: "Exercises"
+subtitle: "A 12-item bank across the 8 lectures and 3 labs. Click *Random exercise* to draw one."
+author: "AIRINA Labs"
+date: last-modified
+---
+
+The exercises are graded **easy** / **medium** / **hard** and tagged by lecture. Solutions sit behind an expandable *Show solution* fold — try to write yours down first. Items marked **open** have no single correct answer; a satisfactory response is graded on the quality of the argument, not a numeric match.
+
+::: {.exercise-controls}
+<button id="exercise-shuffle" class="btn btn-primary">🎲 Random exercise</button>
+<button id="exercise-show-all" class="btn btn-outline-secondary">Show all</button>
+<span id="exercise-count"></span>
+:::
+
+## The bank
+
+::: {.exercise-card}
+
+**Exercise 01** · *Lecture 1 — Why topology, for data? · easy · conceptual*
+
+Give two situations in which you'd expect TDA to add signal over classical methods, and one in which you'd *not*. In each case, say what TDA sees that the alternative misses (or vice versa).
+
+<details>
+<summary>Show solution (one defensible answer)</summary>
+
+**Yes** to TDA when: (a) *connected components, loops, or voids are themselves the signal* — e.g., persistent $H_1$ on windowed time series to detect quasi-periodicity, or on protein trajectories where loop structure matters; a classical descriptor would need hand-tuned features for each shape. (b) *Global scale-invariant shape features* — the multiscale filtration gives a signature from one pipeline, while a classical approach would need to sweep over radii or bandwidths.
+
+**No** to TDA when: the question is *locally smooth and low-dimensional* — regression on a well-posed signal with Gaussian noise. TDA shines in robust *global* shape, not in locally-smooth inference.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 02** · *Lecture 2 — Simplicial complexes and filtrations · medium · calculation*
+
+Given the 5 points $(0,0), (1,0), (0,1), (1,1), (0.5, 2)$ in $\mathbb{R}^2$, write down the Vietoris–Rips complex at scale $\varepsilon = 1.2$ (edges whenever $d \le \varepsilon$, higher simplices via the flag/clique rule). Count the simplices in each dimension and compute $\beta_0, \beta_1$.
+
+<details>
+<summary>Show solution</summary>
+
+Pairwise distances: the four unit-square sides have $d = 1$; the square diagonals have $d = \sqrt{2} \approx 1.414$; the top apex $(0.5, 2)$ is at $d \approx 1.118$ from each of $(0,1), (1,1)$ and at $d \approx 2.06$ from $(0,0), (1,0)$.
+
+At $\varepsilon = 1.2$: 6 edges — four square sides plus the two edges from $(0.5, 2)$ to its upper neighbors. The square diagonals are excluded. The vertices $(0,1), (1,1), (0.5,2)$ form a flag (all three pairwise edges present), so the 2-simplex $\{(0,1), (1,1), (0.5,2)\}$ fills.
+
+Count: $n_0 = 5$, $n_1 = 6$, $n_2 = 1$.
+
+Connectivity: all 5 points lie in one connected component, so $\beta_0 = 1$. One independent 1-cycle survives — the square boundary (four edges with no filling, since no diagonal is present). So $\beta_1 = 1$.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 03** · *Lecture 2 — Simplicial complexes and filtrations · medium · conceptual*
+
+The Vietoris–Rips and Čech complexes have the same 1-skeleton but can disagree starting at $k = 2$. State the membership condition for a $k$-simplex in each, and explain why VR is an upper approximation to Čech.
+
+<details>
+<summary>Show solution</summary>
+
+A $(k+1)$-tuple $\{v_0, \ldots, v_k\}$ belongs to:
+- **Vietoris–Rips** at scale $\varepsilon$ iff all pairwise distances $d(v_i, v_j) \le \varepsilon$ (the flag / clique rule).
+- **Čech** at scale $\varepsilon$ iff the closed balls of radius $\varepsilon/2$ around the $v_i$ have a *common* intersection (Helly condition).
+
+For $k = 1$ (edges), both conditions reduce to pairwise proximity. For $k \ge 2$: three equidistant points on the boundary of a triangle may satisfy VR (pairwise close) but fail Čech (three balls may not share a common point). As simplicial sets, Čech $\subseteq$ VR, so VR has at least as many high-dimensional simplices.
+
+The Nerve Theorem says Čech recovers the homotopy type of the union of balls; VR is the computationally cheaper, topologically-coarser cousin. In practice VR is almost universally used because the flag rule is a cheap clique search, while Čech requires geometric primitives.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 04** · *Lecture 3 — Persistent homology · medium · calculation*
+
+Take the same point cloud as Exercise 2. Compute the $H_1$ persistence diagram for the full Vietoris–Rips filtration: track the birth and death of the square-boundary 1-cycle.
+
+<details>
+<summary>Show solution</summary>
+
+Knee values of the filtration: $\varepsilon \in \{1, 1.118, \sqrt{2}, 2.06\}$ at the four distinct pairwise distances.
+
+- $\varepsilon < 1$: no edges, no cycles. $\beta_1 = 0$.
+- $\varepsilon = 1$: the four square sides appear. The square-boundary 1-cycle is born. $\beta_1 = 1$.
+- $\varepsilon = 1.118$: the two edges $(0,1)\!-\!(0.5,2)$ and $(1,1)\!-\!(0.5,2)$ appear, and the triangle $\{(0,1), (1,1), (0.5,2)\}$ fills. Doesn't affect $\beta_1$ — no new 1-cycle, no cycle killed.
+- $\varepsilon = \sqrt{2}$: the two square diagonals appear. Each diagonal splits the square into two triangles, both of which fill. The square-boundary 1-cycle dies (it becomes a boundary of filled triangles).
+
+Persistence diagram for $H_1$: one point at $(1, \sqrt{2}) \approx (1, 1.414)$. Persistence $= \sqrt{2} - 1 \approx 0.414$.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 05** · *Lecture 3 — Persistent homology · easy · conceptual*
+
+Explain the difference between a *simplicial complex* and a *filtration*. Why does persistent homology need the filtration and not just the complex?
+
+<details>
+<summary>Show solution</summary>
+
+A simplicial complex is a *single* combinatorial object: a set of simplices closed under taking faces. A **filtration** is a *nested sequence* $\emptyset \subseteq K_0 \subseteq K_1 \subseteq \cdots \subseteq K_N$ of simplicial complexes indexed by a parameter (typically a scale $\varepsilon$).
+
+Persistent homology tracks how $H_k$ classes appear and disappear across the filtration. A single complex gives you one Betti number per dimension; a filtration gives you the *multiscale* signature — birth/death pairs — from which you distinguish long-lived features (signal) from short-lived ones (sampling / noise). Without the filtration, every topological feature is on the same footing, and you have no principled way to call a loop "real" versus "artefactual."
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 06** · *Lecture 4 — Barcodes and stability · medium · interpretive*
+
+A persistence diagram for $H_1$ of a point cloud has three points: $(0.1, 2.5)$, $(0.2, 0.3)$, $(0.4, 0.5)$. The persistences (distance to the diagonal) are $2.4, 0.1, 0.1$. What does this imply about the underlying shape?
+
+<details>
+<summary>Show solution</summary>
+
+One prominent long-lived $H_1$ feature (persistence $2.4$) and two short-lived ones (persistence $\sim 0.1$). The long bar is strong evidence of one robust 1-dimensional topological feature — a loop or hole. The short bars are consistent with noise: they appear at a scale where edges start forming and close quickly as triangles fill, which is the generic shape of sampling artefacts near the diagonal.
+
+Interpretation: the underlying shape is topologically a *circle* (or has one dominant loop), with no other robust cycles. If you expect multiple holes (e.g., "three interleaved loops"), the diagram does not support that — the two short-lived bars are not credible second and third features.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 07** · *Lecture 4 — Barcodes and stability · hard · theorem*
+
+State the stability theorem for persistence diagrams (Cohen-Steiner–Edelsbrunner–Harer 2007). Give one practical consequence.
+
+<details>
+<summary>Show solution</summary>
+
+**Theorem.** Let $f, g : X \to \mathbb{R}$ be tame continuous functions on a compact space. Then the bottleneck distance between their persistence diagrams satisfies
+$$
+d_B(D_f, D_g) \;\le\; \|f - g\|_\infty.
+$$
+
+(Variants extend this to filtrations on topological spaces, Čech/VR filtrations of point clouds under Hausdorff distance, and sublevel-set filtrations of Lipschitz functions.)
+
+**Practical consequence.** If you perturb your data by noise bounded by $\delta$ in $\|\cdot\|_\infty$ (or Hausdorff), no persistence point can move more than $\delta$ in the diagram. Long-lived bars — far from the diagonal — survive any noise smaller than their persistence. Short-lived bars — near the diagonal — are the ones that reshuffle. This is why persistence is a *stable* feature extractor: a loop with persistence $2.4$ cannot be destroyed by $\delta = 0.1$ noise.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 08** · *Lecture 5 — Mathematical foundations · medium · conceptual*
+
+The structure theorem for persistence modules (over a field) states that every finitely-generated persistence module decomposes uniquely as a direct sum of interval modules. What does this guarantee *operationally* for the barcode?
+
+<details>
+<summary>Show solution</summary>
+
+**Operational guarantee: the barcode is canonical.** Given any finitely-generated persistence module $M$ (the $H_k$ of a finite filtration qualifies), there is a *unique* multiset of half-open intervals $\{[b_i, d_i)\}$ such that $M \cong \bigoplus_i \mathbb{k}_{[b_i, d_i)}$. The persistence diagram / barcode is a *complete invariant* of $M$ — two modules are isomorphic iff they have the same multiset of intervals.
+
+Why this matters practically: (a) the barcode is a well-defined summary, not a representation-dependent artefact — any algorithm that computes persistence must produce the same diagram up to tie-breaking; (b) it's what allows stability theorems (comparing two canonical objects by bottleneck distance) and downstream ML on persistence features.
+
+**Caveat.** The theorem is specific to field coefficients ($\mathbb{Q}, \mathbb{R}, \mathbb{Z}/p$). Over $\mathbb{Z}$, torsion appears and the decomposition is not interval-only. For most applications we work over $\mathbb{Z}/2$ or $\mathbb{R}$ and are safe.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 09** · *Lecture 6 — Reference gallery · easy · recognition*
+
+For each of (a) the 2-sphere $S^2$, (b) the torus $T^2$, (c) the Klein bottle $K$, (d) the Möbius band, write down $\beta_0, \beta_1, \beta_2$ over $\mathbb{R}$. Flag any case where the $\mathbb{R}$-coefficients lose information and give the $\mathbb{Z}/2$ version.
+
+<details>
+<summary>Show solution</summary>
+
+Over $\mathbb{R}$:
+
+- (a) $S^2$: $\beta_0 = 1, \beta_1 = 0, \beta_2 = 1$.
+- (b) $T^2$: $\beta_0 = 1, \beta_1 = 2, \beta_2 = 1$.
+- (c) Klein bottle $K$: $\beta_0 = 1, \beta_1 = 1, \beta_2 = 0$. ⚠ $\mathbb{R}$ loses the $\mathbb{Z}/2$-torsion in $H_1$ and the non-orientability (no fundamental class), so $\beta_2 = 0$. Over $\mathbb{Z}/2$: $\beta_0 = 1, \beta_1 = 2, \beta_2 = 1$.
+- (d) Möbius band: $\beta_0 = 1, \beta_1 = 1, \beta_2 = 0$ over both $\mathbb{R}$ and $\mathbb{Z}/2$ (the band has the homotopy type of $S^1$, no 2-cycle).
+
+Teaching point: for non-orientable surfaces, use $\mathbb{Z}/2$-coefficients to see *all* the topology.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 10** · *Lecture 7 — TDA for ML · medium · vectorization*
+
+You have a batch of persistence diagrams and want to feed them to a classifier. State three vectorization strategies (persistence landscape, persistence image, Betti curve), their principal trade-off, and a rule for choosing between them.
+
+<details>
+<summary>Show solution</summary>
+
+- **Persistence landscape (Bubenik 2015).** A sequence of functions $\lambda_k : \mathbb{R} \to \mathbb{R}_{\ge 0}$ where $\lambda_k(t)$ is the $k$-th largest "tent" at scale $t$. Lipschitz-continuous in the bottleneck distance (so stable), but information-sparse: each $\lambda_k$ sees only one feature per scale.
+- **Persistence image (Adams et al. 2017).** A smoothed 2D density over the birth/persistence plane: place a Gaussian kernel at each diagram point and integrate. Tunable (bandwidth, resolution, weighting function); preserves fine-grained structure but inherits kernel-bandwidth sensitivity.
+- **Betti curve.** The function $t \mapsto \beta_k(t)$: how many $H_k$ features are alive at each filtration scale. Interpretable, fastest to compute, but loses birth–death coupling.
+
+**Trade-off.** Lipschitz-stable, information-poor (landscape, Betti curve) vs tunable, information-rich (image).
+
+**Rule.** Compute the Betti curve as a baseline — it costs nothing. Use persistence image when the downstream model is a CNN or when there's enough data to tune the kernel. Use landscape when you need provable stability for downstream statistical tests on persistence features.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 11** · *Lecture 8 — Mapper · medium · conceptual*
+
+Mapper has three main hyperparameters: lens function $f$, cover (resolution and overlap), and the clusterer applied inside each cover element. Describe each, and name the most common failure mode when each is poorly chosen.
+
+<details>
+<summary>Show solution</summary>
+
+- **Lens function $f : X \to \mathbb{R}^d$.** The projection you want to understand the data through — principal component, density estimate, eccentricity, a learned embedding. Failure: a constant lens reveals no structure; a lens correlated with an uninteresting dimension reveals the wrong structure.
+- **Cover of $f(X) \subseteq \mathbb{R}^d$.** Overlapping intervals (or hyperrectangles for $d > 1$), controlled by *resolution* (number of intervals) and *overlap* (gain, typically 30–50%). Failure: too-coarse resolution collapses everything into one node; too-fine fragments the graph; too-low overlap creates spurious disconnections; too-high overlap makes the graph a hairball.
+- **Clusterer** applied to $f^{-1}(I_i)$ for each cover element $I_i$. Usually DBSCAN or single-linkage hierarchical. Failure: a wrong $\varepsilon$ / wrong metric produces artefactual clusters and therefore artefactual nodes.
+
+**First-pass heuristic:** lens = density estimate, 10–20 intervals with 30% overlap, DBSCAN with $\varepsilon$ at the 5th percentile of pairwise distances. Iterate from there — Mapper has a lot of degrees of freedom, and the first graph is rarely the final one.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 12** · *Lab 2 — Digits classification · easy · experiment*
+
+In the digits-classification lab, the pipeline uses persistence-image features. Replace them with Betti curves. Would you expect accuracy to go up or down, and why?
+
+<details>
+<summary>Show solution</summary>
+
+Expect a small accuracy drop. Persistence images encode both *where in the birth–death plane* each feature lives and *how many* there are; Betti curves only encode the count at each scale (summing over features alive at that scale).
+
+For digits: 0 (one loop) vs 8 (two loops) are distinguishable from the Betti-1 peak alone — the count differs. But digits that differ in the *shape of the persistence pattern* rather than the count — 6 vs 9 (orientation and loop-versus-tail) — are better captured by persistence images. Empirically on MNIST-TDA pipelines, Betti curves typically reach 85–90% of the persistence-image accuracy; a drop of 3–5 percentage points is normal. The lesson: use Betti curves as a cheap baseline, but expect images (or landscapes) to recover information that pure counts miss.
+
+</details>
+:::
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = Array.from(document.querySelectorAll('.exercise-card'));
+  const shuffleBtn = document.getElementById('exercise-shuffle');
+  const showAllBtn = document.getElementById('exercise-show-all');
+  const counter = document.getElementById('exercise-count');
+  let lastIdx = -1;
+
+  function showAll() {
+    cards.forEach(c => c.style.display = '');
+    counter.textContent = `Showing all ${cards.length}`;
+  }
+  function showRandom() {
+    if (cards.length === 0) return;
+    let idx;
+    do { idx = Math.floor(Math.random() * cards.length); }
+    while (cards.length > 1 && idx === lastIdx);
+    lastIdx = idx;
+    cards.forEach((c, i) => c.style.display = (i === idx) ? '' : 'none');
+    counter.textContent = `Exercise ${idx + 1} of ${cards.length}`;
+    cards[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  shuffleBtn.addEventListener('click', showRandom);
+  showAllBtn.addEventListener('click', showAll);
+  showAll();
+});
+</script>
+
+Return to the [course home](index.qmd).
