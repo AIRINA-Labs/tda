@@ -81,3 +81,43 @@ h2 {
 .download-panel p { margin: 0.5rem 0; }
 .download-panel strong { color: var(--airina-forest); }
 .download-panel a { font-weight: 500; }
+
+/* 2026-12-10 — Phase A navbar fix + fun touches
+   Reason: cosmo's `--bs-primary` wasn't overridden and `.bg-primary` isn't
+   actually applied to Quarto's navbar — colors stayed cosmo-blue despite Phase A. */
+
+:root {
+  --bs-primary: #2D6A4F;
+  --bs-primary-rgb: 45,106,79;
+  --bs-link-color: #2D6A4F;
+  --bs-link-hover-color: #C97A1F;
+}
+
+/* Navbar — target the real DOM element Quarto emits */
+nav.navbar:not(.quarto-secondary-nav):not(.quarto-page-breadcrumbs) {
+  background-color: #2D6A4F !important;
+}
+
+/* Hover-lift on exercise cards and the downloads panel */
+.exercise-card, .download-panel {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.exercise-card:hover, .download-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Accent-colored links in content areas, warm on hover */
+main a, .content a {
+  color: #2D6A4F;
+}
+main a:hover, .content a:hover {
+  color: #C97A1F;
+}
+
+/* Soft accent on the title-block byline for a bit of character */
+.quarto-title-block .quarto-title-meta {
+  border-left: 3px solid #2D6A4F;
+  padding-left: 0.8rem;
+  margin: 0.8rem 0;
+}
