@@ -701,7 +701,7 @@
     "href": "index.html#how-to-use-this-site",
     "title": "Topological Data Analysis",
     "section": "How to use this site",
-    "text": "How to use this site\n\nLectures cover the mathematics with figures, proofs, and small illustrative computations.\nLabs are runnable Python notebooks — each lab builds a piece of a TDA pipeline you can re-use on your own data.\nResources collects standard references (books, software, course material on the broader catalogue).",
+    "text": "How to use this site\n\n\n1\n\nLectures\n\n\nMathematical content with figures, proofs, and small illustrative computations.\n\n\n\n2\n\nLabs\n\n\nRunnable notebooks you can re-use on your own data.\n\n\n\n3\n\nExercises\n\n\nTwelve problems with solutions — click Random exercise for a shuffled draw.",
     "crumbs": [
       "Overview"
     ]
