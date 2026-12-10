@@ -34,10 +34,11 @@ This course goes from the construction of simplicial complexes on a point cloud 
 
 ## How to use this site
 
-- **Lectures** cover the mathematics with figures, proofs, and small illustrative computations.
-- **Labs** are runnable Python notebooks — each lab builds a piece of a TDA pipeline you can re-use on your own data.
-- **Resources** collects standard references (books, software, course material on the broader catalogue).
-
+::: {.step-cards}
+<div class="step-card"><span class="step-num">1</span><h3>Lectures</h3><p>Mathematical content with figures, proofs, and small illustrative computations.</p></div>
+<div class="step-card"><span class="step-num">2</span><h3>Labs</h3><p>Runnable notebooks you can re-use on your own data.</p></div>
+<div class="step-card"><span class="step-num">3</span><h3>Exercises</h3><p>Twelve problems with solutions — click <em>Random exercise</em> for a shuffled draw.</p></div>
+:::
 ## Lectures
 
 ::: {#lectures-list}
