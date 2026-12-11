@@ -663,7 +663,7 @@ window.Quarto = {
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div id="053719d5" class="cell">
+<div id="605215c7" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_digits</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
@@ -680,7 +680,7 @@ window.Quarto = {
 </section>
 <section id="step-1-baseline-raw-pixels" class="level2">
 <h2 class="anchored" data-anchor-id="step-1-baseline-raw-pixels">Step 1 · Baseline (raw pixels)</h2>
-<div id="58314d86" class="cell">
+<div id="170f09ea" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rf_pixels <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">500</span>, random_state<span class="op">=</span><span class="dv">42</span>, n_jobs<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>rf_pixels.fit(X_pixels_train, y_train)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pred_pixels <span class="op">=</span> rf_pixels.predict(X_pixels_test)</span>
@@ -692,7 +692,7 @@ window.Quarto = {
 <section id="step-2-tda-feature-extraction-via-cubical-persistence" class="level2">
 <h2 class="anchored" data-anchor-id="step-2-tda-feature-extraction-via-cubical-persistence">Step 2 · TDA feature extraction via cubical persistence</h2>
 <p>For each <span class="math inline">8 \times 8</span> image, treat the grayscale values as a function on the cubical grid. Compute the sublevel-set persistence diagram of this function; extract 12 statistics (6 per <span class="math inline">H_0</span> + 6 per <span class="math inline">H_1</span>).</p>
-<div id="c0748d94" class="cell">
+<div id="0fe49ea1" class="cell">
 <details class="code-fold">
 <summary>Show the 40-line persistence-feature extractor</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
@@ -738,7 +738,7 @@ window.Quarto = {
 </section>
 <section id="step-3-tda-only-classifier-sanity-check-on-signal-strength" class="level2">
 <h2 class="anchored" data-anchor-id="step-3-tda-only-classifier-sanity-check-on-signal-strength">Step 3 · TDA-only classifier (sanity check on signal strength)</h2>
-<div id="fea9036b" class="cell">
+<div id="4c9c9066" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rf_tda <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">500</span>, random_state<span class="op">=</span><span class="dv">42</span>, n_jobs<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rf_tda.fit(X_tda_train, y_train)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pred_tda <span class="op">=</span> rf_tda.predict(X_tda_test)</span>
@@ -750,7 +750,7 @@ window.Quarto = {
 </section>
 <section id="step-4-combined-pixel-tda" class="level2">
 <h2 class="anchored" data-anchor-id="step-4-combined-pixel-tda">Step 4 · Combined (pixel + TDA)</h2>
-<div id="1da66d4c" class="cell">
+<div id="62f92a2e" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>X_combined_train <span class="op">=</span> np.hstack([X_pixels_train, X_tda_train])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>X_combined_test  <span class="op">=</span> np.hstack([X_pixels_test,  X_tda_test])</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -765,7 +765,7 @@ window.Quarto = {
 <section id="step-5-the-honest-mcnemar-test" class="level2">
 <h2 class="anchored" data-anchor-id="step-5-the-honest-mcnemar-test">Step 5 · The honest McNemar test</h2>
 <p>Does the combined model significantly outperform the baseline, or is the <span class="math inline">+0.002</span> gain within noise?</p>
-<div id="12bb3f71" class="cell">
+<div id="adfe7b0d" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.contingency_tables <span class="im">import</span> mcnemar</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># McNemar's contingency table on the test set</span></span>
@@ -782,7 +782,7 @@ window.Quarto = {
 </section>
 <section id="step-6-tdas-share-of-feature-importance-in-the-combined-model" class="level2">
 <h2 class="anchored" data-anchor-id="step-6-tdas-share-of-feature-importance-in-the-combined-model">Step 6 · TDA’s share of feature importance in the combined model</h2>
-<div id="42349a54" class="cell">
+<div id="9c04b3f7" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>importances <span class="op">=</span> rf_combined.feature_importances_</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>tda_importance_share <span class="op">=</span> importances[<span class="op">-</span><span class="dv">12</span>:].<span class="bu">sum</span>() <span class="op">/</span> importances.<span class="bu">sum</span>()</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"TDA features' share of total importance: </span><span class="sc">{</span>tda_importance_share<span class="sc">:0.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
