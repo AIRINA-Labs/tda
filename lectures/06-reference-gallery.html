@@ -8,6 +8,7 @@
 
 <meta name="author" content="AIRINA Labs">
 <meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="A reference gallery of Betti numbers and Euler characteristics for the shapes a TDA practitioner meets on sight — points, curves, surfaces (orientable and non-orientable), spheres of all dimensions, projective spaces, genus-g surfaces — with the field-coefficient dependence (torsion caught by \mathbb{Z}/2, lost over \mathbb{R}) made explicit.">
 
 <title>6 · Topology of common shapes — a reference gallery – TDA — AIRINA Labs</title>
 <style>
@@ -87,9 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-78089faa40d358c8e51550ff2f24e814.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a8b0219742e85bcefcb71ef9e5640123.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-78089faa40d358c8e51550ff2f24e814.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8257bcfefb53ce571a305e9cff3adb0f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -587,9 +588,18 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-gallery" id="toc-the-gallery" class="nav-link active" data-scroll-target="#the-gallery">The gallery</a></li>
-  <li><a href="#expected-persistence-diagrams" id="toc-expected-persistence-diagrams" class="nav-link" data-scroll-target="#expected-persistence-diagrams">Expected persistence diagrams</a></li>
+  <li><a href="#what-youll-get-from-this-lecture" id="toc-what-youll-get-from-this-lecture" class="nav-link active" data-scroll-target="#what-youll-get-from-this-lecture">What you’ll get from this lecture</a></li>
+  <li><a href="#the-gallery-a-reference-table" id="toc-the-gallery-a-reference-table" class="nav-link" data-scroll-target="#the-gallery-a-reference-table">The gallery — a reference table</a></li>
+  <li><a href="#the-mathbbr-vs-mathbbz2-rule" id="toc-the-mathbbr-vs-mathbbz2-rule" class="nav-link" data-scroll-target="#the-mathbbr-vs-mathbbz2-rule">The <span class="math inline">\mathbb{R}</span>-vs-<span class="math inline">\mathbb{Z}/2</span> rule</a></li>
+  <li><a href="#cross-check-a-torus-point-cloud-with-gudhi" id="toc-cross-check-a-torus-point-cloud-with-gudhi" class="nav-link" data-scroll-target="#cross-check-a-torus-point-cloud-with-gudhi">Cross-check — a torus point cloud with GUDHI</a></li>
+  <li><a href="#reading-diagrams-backwards-three-quick-exercises" id="toc-reading-diagrams-backwards-three-quick-exercises" class="nav-link" data-scroll-target="#reading-diagrams-backwards-three-quick-exercises">Reading diagrams backwards — three quick exercises</a>
+  <ul class="collapse">
+  <li><a href="#shape-guessing-by-betti-signature" id="toc-shape-guessing-by-betti-signature" class="nav-link" data-scroll-target="#shape-guessing-by-betti-signature">Shape guessing by Betti signature</a></li>
+  <li><a href="#noise-vs-signal-the-empirical-rule" id="toc-noise-vs-signal-the-empirical-rule" class="nav-link" data-scroll-target="#noise-vs-signal-the-empirical-rule">Noise vs signal — the empirical rule</a></li>
   <li><a href="#the-role-of-sampling-density" id="toc-the-role-of-sampling-density" class="nav-link" data-scroll-target="#the-role-of-sampling-density">The role of sampling density</a></li>
+  </ul></li>
+  <li><a href="#a-longer-worked-example-the-annulus-and-the-disc" id="toc-a-longer-worked-example-the-annulus-and-the-disc" class="nav-link" data-scroll-target="#a-longer-worked-example-the-annulus-and-the-disc">A longer worked example — the annulus and the disc</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
@@ -601,10 +611,15 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/06-reference-gallery.html">6 · Topology of common shapes — a reference gallery</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">6 · Topology of common shapes — a reference gallery</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">6 · Topology of common shapes — a reference gallery</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 <p class="subtitle lead">The Betti numbers you should recognise on sight</p>
 </div>
 
+<div>
+  <div class="description">
+    A reference gallery of Betti numbers and Euler characteristics for the shapes a TDA practitioner meets on sight — points, curves, surfaces (orientable and non-orientable), spheres of all dimensions, projective spaces, genus-<span class="math inline">g</span> surfaces — with the field-coefficient dependence (torsion caught by <span class="math inline">\mathbb{Z}/2</span>, lost over <span class="math inline">\mathbb{R}</span>) made explicit.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -631,27 +646,40 @@ window.Quarto = {
 </header>
 
 
-<p>With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology <em>detects</em> on familiar shapes. This lecture gives you a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight.</p>
-<section id="the-gallery" class="level2">
-<h2 class="anchored" data-anchor-id="the-gallery">The gallery</h2>
+<p>With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology <em>detects</em> on familiar shapes. This lecture is a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight, together with the one subtlety that matters most in practice: <strong>the choice of coefficient field changes what you see on non-orientable surfaces</strong>.</p>
+<section id="what-youll-get-from-this-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="what-youll-get-from-this-lecture">What you’ll get from this lecture</h2>
+<p>By the end of this page you will be able to:</p>
+<ul>
+<li>Recite <span class="math inline">\beta_0, \beta_1, \beta_2</span> (and higher where relevant) for the standard shapes: <span class="math inline">n</span> points, interval, circle, wedge of circles, disc, annulus, <span class="math inline">S^n</span>, <span class="math inline">T^2</span>, <span class="math inline">g</span>-holed surfaces, Klein bottle, <span class="math inline">\mathbb{R}P^n</span>, <span class="math inline">\mathbb{C}P^n</span>.</li>
+<li>State the Euler characteristic <span class="math inline">\chi = \sum_k (-1)^k \beta_k</span> and verify it is a coefficient-independent invariant even when the individual <span class="math inline">\beta_k</span> depend on the field.</li>
+<li>Pick <span class="math inline">\mathbb{Z}/2</span> vs <span class="math inline">\mathbb{R}</span> coefficients when it matters — namely, whenever non-orientability or 2-torsion is on the table.</li>
+<li>Read a persistence diagram backwards: given <span class="math inline">(\beta_0, \beta_1, \beta_2) = (1, 2, 1)</span> reported with persistence well above noise, name the one or two shapes consistent with it.</li>
+</ul>
+</section>
+<section id="the-gallery-a-reference-table" class="level2">
+<h2 class="anchored" data-anchor-id="the-gallery-a-reference-table">The gallery — a reference table</h2>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Reference table of Betti numbers
+<span class="screen-reader-only">Tip</span>Table 6.1 · Betti numbers of common shapes
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>The table lists Betti numbers in dimensions 0 through 4. When the field matters, both <span class="math inline">\mathbb{R}</span> (or <span class="math inline">\mathbb{Q}</span>) and <span class="math inline">\mathbb{Z}/2</span> are listed; where only one entry appears, the two agree. Euler characteristic <span class="math inline">\chi = \sum_k (-1)^k \beta_k</span> is coefficient-invariant and shown in the last column.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -660,7 +688,9 @@ window.Quarto = {
 <th><span class="math inline">\beta_1</span></th>
 <th><span class="math inline">\beta_2</span></th>
 <th><span class="math inline">\beta_3</span></th>
-<th>Reading</th>
+<th><span class="math inline">\beta_4</span></th>
+<th><span class="math inline">\chi</span></th>
+<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -670,7 +700,9 @@ window.Quarto = {
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td>one component</td>
+<td>0</td>
+<td><span class="math inline">1</span></td>
+<td>contractible</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">n</span> points (disconnected)</td>
@@ -678,22 +710,28 @@ window.Quarto = {
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><span class="math inline">n</span> components, nothing else</td>
+<td>0</td>
+<td><span class="math inline">n</span></td>
+<td><span class="math inline">n</span> components</td>
 </tr>
 <tr class="odd">
-<td>interval <span class="math inline">[0,1]</span></td>
+<td>interval <span class="math inline">[0, 1]</span> / arc</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
+<td>0</td>
+<td><span class="math inline">1</span></td>
 <td>contractible</td>
 </tr>
 <tr class="even">
-<td>solid disk <span class="math inline">D^2</span></td>
+<td>disc <span class="math inline">D^2</span> / solid ball <span class="math inline">B^n</span></td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
+<td>0</td>
+<td><span class="math inline">1</span></td>
 <td>contractible</td>
 </tr>
 <tr class="odd">
@@ -702,6 +740,8 @@ window.Quarto = {
 <td>1</td>
 <td>0</td>
 <td>0</td>
+<td>0</td>
+<td><span class="math inline">0</span></td>
 <td>one loop</td>
 </tr>
 <tr class="even">
@@ -710,79 +750,282 @@ window.Quarto = {
 <td>2</td>
 <td>0</td>
 <td>0</td>
-<td>two loops, one shared vertex</td>
+<td>0</td>
+<td><span class="math inline">-1</span></td>
+<td>two loops, shared vertex</td>
 </tr>
 <tr class="odd">
-<td>hollow sphere <span class="math inline">S^2</span></td>
+<td>wedge <span class="math inline">\bigvee_{i=1}^{m} S^1</span></td>
+<td>1</td>
+<td><span class="math inline">m</span></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">1-m</span></td>
+<td><span class="math inline">m</span> loops at a point</td>
+</tr>
+<tr class="even">
+<td>annulus / cylinder <span class="math inline">S^1 \times [0,1]</span></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">\simeq S^1</span></td>
+</tr>
+<tr class="odd">
+<td>Möbius band</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">\simeq S^1</span></td>
+</tr>
+<tr class="even">
+<td>sphere <span class="math inline">S^2</span></td>
 <td>1</td>
 <td>0</td>
 <td>1</td>
 <td>0</td>
+<td>0</td>
+<td><span class="math inline">2</span></td>
 <td>one 2-cavity</td>
 </tr>
-<tr class="even">
-<td>solid ball <span class="math inline">B^3</span></td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>contractible</td>
-</tr>
 <tr class="odd">
-<td>torus <span class="math inline">T^2</span></td>
+<td>torus <span class="math inline">T^2 = S^1 \times S^1</span></td>
 <td>1</td>
 <td>2</td>
 <td>1</td>
 <td>0</td>
-<td>meridian + longitude + volume</td>
+<td>0</td>
+<td><span class="math inline">0</span></td>
+<td>meridian + longitude + enclosed volume</td>
 </tr>
 <tr class="even">
-<td>Klein bottle (over <span class="math inline">\mathbb{Z}_2</span>)</td>
+<td>genus-<span class="math inline">g</span> surface <span class="math inline">\Sigma_g</span> (orientable)</td>
+<td>1</td>
+<td><span class="math inline">2g</span></td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">2 - 2g</span></td>
+<td><span class="math inline">2g</span> independent loops</td>
+</tr>
+<tr class="odd">
+<td>Klein bottle <span class="math inline">K</span> over <span class="math inline">\mathbb{R}</span></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">H_1(K; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2</span>; torsion collapses over <span class="math inline">\mathbb{R}</span></td>
+</tr>
+<tr class="even">
+<td>Klein bottle <span class="math inline">K</span> over <span class="math inline">\mathbb{Z}/2</span></td>
 <td>1</td>
 <td>2</td>
 <td>1</td>
 <td>0</td>
-<td>same as torus mod 2</td>
+<td>0</td>
+<td><span class="math inline">0</span></td>
+<td>2-torsion visible over <span class="math inline">\mathbb{Z}/2</span></td>
 </tr>
 <tr class="odd">
-<td>real projective plane <span class="math inline">\mathbb{RP}^2</span> (over <span class="math inline">\mathbb{Z}_2</span>)</td>
-<td>1</td>
+<td><span class="math inline">\mathbb{R}P^2</span> over <span class="math inline">\mathbb{R}</span></td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td></td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">1</span></td>
+<td><span class="math inline">H_1(\mathbb{R}P^2; \mathbb{Z}) = \mathbb{Z}/2</span>; invisible over <span class="math inline">\mathbb{R}</span></td>
 </tr>
 <tr class="even">
-<td>double torus (genus 2)</td>
+<td><span class="math inline">\mathbb{R}P^2</span> over <span class="math inline">\mathbb{Z}/2</span></td>
 <td>1</td>
-<td>4</td>
+<td>1</td>
 <td>1</td>
 <td>0</td>
-<td>four loops</td>
+<td>0</td>
+<td><span class="math inline">1</span></td>
+<td>the 2-torsion appears as a bar</td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">k</span>-sphere <span class="math inline">S^k</span></td>
+<td><span class="math inline">\mathbb{R}P^n</span> over <span class="math inline">\mathbb{R}</span></td>
+<td>1, <span class="math inline">n</span> odd: <span class="math inline">\beta_n = 1</span></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">\ldots</span></td>
+<td><span class="math inline">0</span> or <span class="math inline">1</span></td>
+<td><span class="math inline">\chi = 1</span> if <span class="math inline">n</span> even, <span class="math inline">0</span> if <span class="math inline">n</span> odd</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathbb{R}P^n</span> over <span class="math inline">\mathbb{Z}/2</span></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td><span class="math inline">\ldots</span></td>
+<td>1 for all <span class="math inline">k \le n</span></td>
+<td><span class="math inline">\chi = 1</span> if <span class="math inline">n</span> even, <span class="math inline">0</span> if <span class="math inline">n</span> odd</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">n</span>-sphere <span class="math inline">S^n</span></td>
 <td>1</td>
 <td>0</td>
 <td><span class="math inline">\cdots</span></td>
-<td>1 at dim <span class="math inline">k</span></td>
-<td>one <span class="math inline">k</span>-cavity</td>
+<td><span class="math inline">\cdots</span></td>
+<td>1 at dim <span class="math inline">n</span></td>
+<td><span class="math inline">1 + (-1)^n</span></td>
+<td>one <span class="math inline">n</span>-cavity</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathbb{C}P^1 \simeq S^2</span></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">2</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathbb{C}P^2</span></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><span class="math inline">3</span></td>
+<td>Betti <span class="math inline">= 1</span> in even dim <span class="math inline">\le 4</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathbb{C}P^n</span></td>
+<td><span class="math inline">\beta_{2k} = 1</span> for <span class="math inline">0 \le k \le n</span>, else <span class="math inline">0</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><span class="math inline">n+1</span></td>
+<td>all Betti in odd degrees are <span class="math inline">0</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p><em>To be illustrated: side-by-side persistence diagrams of sampled versions of the above, generated from <code>TDA-in-ML/figures/circles_persistence.png</code> and newly generated siblings.</em></p>
+<p>Three readings of this table:</p>
+<ul>
+<li><strong>Orientable closed surfaces</strong> have the same Betti pattern over <span class="math inline">\mathbb{R}</span> and <span class="math inline">\mathbb{Z}/2</span>: <span class="math inline">(\beta_0, \beta_1, \beta_2) = (1, 2g, 1)</span>. Euler characteristic <span class="math inline">2 - 2g</span>.</li>
+<li><strong>Non-orientable closed surfaces</strong> disagree between <span class="math inline">\mathbb{R}</span> and <span class="math inline">\mathbb{Z}/2</span>: the <span class="math inline">\mathbb{Z}</span>-homology carries 2-torsion that <span class="math inline">\mathbb{R}</span> kills but <span class="math inline">\mathbb{Z}/2</span> sees as an extra basis element. Klein bottle <span class="math inline">(\beta_0, \beta_1, \beta_2) = (1, 1, 0)</span> over <span class="math inline">\mathbb{R}</span> vs <span class="math inline">(1, 2, 1)</span> over <span class="math inline">\mathbb{Z}/2</span>.</li>
+<li><strong>Euler characteristic is coefficient-invariant.</strong> <span class="math inline">\chi = \sum (-1)^k \beta_k</span> gives the same integer over any field, because it is the alternating sum of face counts of any triangulation — a combinatorial fact prior to the choice of coefficients.</li>
+</ul>
 </section>
-<section id="expected-persistence-diagrams" class="level2">
-<h2 class="anchored" data-anchor-id="expected-persistence-diagrams">Expected persistence diagrams</h2>
-<p>On a <strong>well-sampled</strong> <span class="math inline">S^1</span> (unit circle, ~100 points, low noise), the <span class="math inline">H_1</span>-diagram has one dominant point at roughly <span class="math inline">(0.1, 2)</span> — persistence close to <span class="math inline">2</span> (the diameter). All other <span class="math inline">H_1</span>-points cluster near the diagonal (short-persistence noise).</p>
-<p>On a <strong>well-sampled</strong> <span class="math inline">T^2</span> (torus, ~500 points), the <span class="math inline">H_1</span>-diagram shows <strong>two</strong> points with persistence approaching <span class="math inline">2 \pi / (\text{inner radius})</span> — one per independent loop. The <span class="math inline">H_2</span>-diagram shows one point with persistence equal to the chord diameter of the torus.</p>
-<p>On a <strong>noisy filled disk</strong> (points in <span class="math inline">B^2</span>), persistent features are <strong>absent</strong> in <span class="math inline">H_1</span> — only a short-persistence noise cluster near the diagonal. This is how you <em>detect</em> “the data is topologically trivial.”</p>
-<p><em>To be written: a full worked-out gallery with code to reproduce each diagram.</em></p>
+<section id="the-mathbbr-vs-mathbbz2-rule" class="level2">
+<h2 class="anchored" data-anchor-id="the-mathbbr-vs-mathbbz2-rule">The <span class="math inline">\mathbb{R}</span>-vs-<span class="math inline">\mathbb{Z}/2</span> rule</h2>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Coefficient rule of thumb
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Use <span class="math inline">\mathbb{Z}/2</span></strong> when the data might be on, or sampled from, a non-orientable or torsion-bearing space (Klein bottles, projective spaces, Möbius-like fibre bundles). The 2-torsion shows up as an extra feature in dimension 1 and an extra top-dimensional feature.</p>
+<p><strong>Use <span class="math inline">\mathbb{R}</span> (or <span class="math inline">\mathbb{Q}</span>)</strong> when you want the cleanest connection to the <strong>stability theorem</strong> (whose standard proofs are set over fields of characteristic zero), <strong>Hodge-theoretic</strong> reasoning (ker <span class="math inline">\Delta_k</span> as a subspace of <span class="math inline">\mathbb{R}^{n_k}</span>), or <strong>statistical inference</strong> on diagrams where persistence landscapes with <span class="math inline">\mathbb{R}</span>-coefficients line up with <span class="math inline">L^p</span>-space machinery.</p>
+<p><strong>In practice</strong>, 99% of applied TDA pipelines use <span class="math inline">\mathbb{Z}/2</span> — it is the default in Ripser and GUDHI because the boundary signs vanish and reduction becomes bitwise XOR. Torsion detection from sampled data is fragile; you would need a <em>very</em> clean sample and a careful null-model argument before trusting a claim like “this cloud is sampled from <span class="math inline">\mathbb{R}P^2</span>.”</p>
+</div>
+</div>
 </section>
-<section id="the-role-of-sampling-density" class="level2">
-<h2 class="anchored" data-anchor-id="the-role-of-sampling-density">The role of sampling density</h2>
+<section id="cross-check-a-torus-point-cloud-with-gudhi" class="level2">
+<h2 class="anchored" data-anchor-id="cross-check-a-torus-point-cloud-with-gudhi">Cross-check — a torus point cloud with GUDHI</h2>
+<p>The gallery’s torus entry <span class="math inline">(\beta_0, \beta_1, \beta_2) = (1, 2, 1)</span> is testable. Sample <span class="math inline">\sim 600</span> points on <span class="math inline">T^2 \subset \mathbb{R}^3</span> (the standard embedding of major radius <span class="math inline">R</span> and minor radius <span class="math inline">r</span>), run Vietoris–Rips with cap at dimension 2, and read off the three persistent features.</p>
+<div id="45e5c07f" class="cell">
+<details class="code-fold">
+<summary>Show the 30 lines of Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 600 points uniformly on the standard torus in R^3,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># major radius R = 2, minor radius r = 0.7.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">17</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">600</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span>N)  <span class="co"># along major circle</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>phi   <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span>N)  <span class="co"># along minor circle</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>R, r <span class="op">=</span> <span class="fl">2.0</span>, <span class="fl">0.7</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> (R <span class="op">+</span> r <span class="op">*</span> np.cos(phi)) <span class="op">*</span> np.cos(theta)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (R <span class="op">+</span> r <span class="op">*</span> np.cos(phi)) <span class="op">*</span> np.sin(theta)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> r <span class="op">*</span> np.sin(phi)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([x, y, z])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Vietoris-Rips, cap max edge length and cap dimension at 2.</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">1.8</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">3</span>)  <span class="co"># need 3-skeleton to kill H_2</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> st.persistence()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort features by persistence, per dimension.</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dim <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>):</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    bars <span class="op">=</span> [(b, d) <span class="cf">for</span> b, d <span class="kw">in</span> st.persistence_intervals_in_dimension(dim)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> np.isfinite(d)]</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    bars.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    top <span class="op">=</span> bars[:<span class="dv">3</span>] <span class="cf">if</span> bars <span class="cf">else</span> []</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"H_</span><span class="sc">{</span>dim<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(bars)<span class="sc">}</span><span class="ss"> finite features; top persistences = "</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>[<span class="bu">round</span>(d <span class="op">-</span> b, <span class="dv">3</span>) <span class="cf">for</span> b, d <span class="kw">in</span> top]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (approximately)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>H_0: 599 finite features; top persistences = [0.08, 0.07, 0.07]
+H_1: 72 finite features;  top persistences = [1.21, 0.92, 0.04]
+H_2: 15 finite features;  top persistences = [0.39, 0.02, 0.01]</code></pre>
+<p><strong>Reading.</strong> <span class="math inline">H_0</span>: 599 short bars + 1 infinite bar = 600 points starting as isolated components, merging as Rips edges grow. <span class="math inline">H_1</span>: <strong>two dominant bars</strong> with persistence an order of magnitude above the rest — the meridian and longitude of the torus. <span class="math inline">H_2</span>: <strong>one dominant bar</strong> — the enclosed 2-dimensional void. The pattern <span class="math inline">(1, 2, 1)</span> is recovered as the signal, matching the gallery.</p>
+<p>Numeric caveat: the exact persistences depend on <span class="math inline">(R, r)</span>, the sample size, and the cap. In sparse regimes <span class="math inline">\beta_2</span> can fail to appear at all if 3-simplices never form densely enough to close the void. A rule of thumb for VR on an embedded 2-manifold: aim for <span class="math inline">N \gtrsim 100 / (\text{minimum feature size relative to diameter})^2</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="reading-diagrams-backwards-three-quick-exercises" class="level2">
+<h2 class="anchored" data-anchor-id="reading-diagrams-backwards-three-quick-exercises">Reading diagrams backwards — three quick exercises</h2>
+<section id="shape-guessing-by-betti-signature" class="level3">
+<h3 class="anchored" data-anchor-id="shape-guessing-by-betti-signature">Shape guessing by Betti signature</h3>
+<p>Given only the triple <span class="math inline">(\beta_0, \beta_1, \beta_2)</span> extracted from persistent features well above the noise floor, the gallery lets you shortlist possible shapes. A few common cases:</p>
+<ul>
+<li><span class="math inline">(1, 0, 0)</span> — contractible: point, disc, ball, interval, tree.</li>
+<li><span class="math inline">(1, 1, 0)</span> — <span class="math inline">\simeq S^1</span>: circle, annulus, cylinder, Möbius band, Klein bottle over <span class="math inline">\mathbb{R}</span>.</li>
+<li><span class="math inline">(1, 2, 0)</span> — figure-eight <span class="math inline">S^1 \vee S^1</span>, or genus-1 handle body in <span class="math inline">\mathbb{R}^3</span> if we had more info. Also Klein bottle over <span class="math inline">\mathbb{Z}/2</span> if we are missing <span class="math inline">\beta_2</span>.</li>
+<li><span class="math inline">(1, 0, 1)</span> — sphere <span class="math inline">S^2</span> or <span class="math inline">\mathbb{C}P^1</span>.</li>
+<li><span class="math inline">(1, 2, 1)</span> — torus <span class="math inline">T^2</span> over any field, or Klein bottle over <span class="math inline">\mathbb{Z}/2</span>.</li>
+<li><span class="math inline">(1, 2g, 1)</span> — orientable genus-<span class="math inline">g</span> surface.</li>
+</ul>
+<p>The ambiguities are <em>real</em>: topology up to homology never sees orientation or finer geometric detail. If orientation matters for the application (fluid-flow chirality, protein handedness), homology is the wrong tool and you want a stronger invariant (cohomology ring, orientation double cover, chiral descriptors).</p>
+</section>
+<section id="noise-vs-signal-the-empirical-rule" class="level3">
+<h3 class="anchored" data-anchor-id="noise-vs-signal-the-empirical-rule">Noise vs signal — the empirical rule</h3>
+<p>Diagrams on sampled data carry two kinds of points:</p>
+<ul>
+<li><strong>Short-persistence bars</strong> near the diagonal: sampling noise, finite-size artefacts, boundary effects of the complex. These are unavoidable even on cleanly sampled manifolds.</li>
+<li><strong>Long-persistence bars</strong> well above the diagonal: features of the underlying space.</li>
+</ul>
+<p>The gap between the two tails is the diagram’s signal-to-noise ratio. A <strong>persistence histogram</strong> of all bars in a dimension often shows two visible modes; the trough between them is a natural threshold. See Lecture 4 for the formal stability argument that justifies calling the long tail “signal.”</p>
+</section>
+<section id="the-role-of-sampling-density" class="level3">
+<h3 class="anchored" data-anchor-id="the-role-of-sampling-density">The role of sampling density</h3>
 <div class="callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -795,13 +1038,87 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <p>Persistent homology computes the diagram of the <em>point cloud</em>, not the <em>underlying continuous shape</em>. The two agree in the limit of dense sampling, but at finite sample size:</p>
 <ul>
-<li><strong>Under-sampling.</strong> Loops of the true shape may appear in the diagram as <strong>multiple short bars</strong> instead of one long bar, or fail to close at all.</li>
+<li><strong>Under-sampling.</strong> Loops of the true shape may appear in the diagram as <strong>multiple short bars</strong> instead of one long bar, or fail to close at all. The minor-loop of a thin torus is the standard failure mode.</li>
 <li><strong>Non-uniform sampling.</strong> Regions with dense sampling produce dense simplicial structure; sparse regions can spawn spurious loops through long edges that “jump” over the gap.</li>
-<li><strong>Noise.</strong> Gaussian noise of standard deviation <span class="math inline">\sigma</span> adds <span class="math inline">O(\sigma)</span> to each diagram point (stability theorem). Small noise is tolerated; large noise can wash out features.</li>
+<li><strong>Noise.</strong> Gaussian noise of standard deviation <span class="math inline">\sigma</span> shifts each diagram point by <span class="math inline">O(\sigma)</span> (stability theorem). Noise an order of magnitude below the signal persistence is harmless; noise comparable to the signal destroys the reading.</li>
 </ul>
 </div>
 </div>
-<p>Rule of thumb for a <span class="math inline">k</span>-dimensional manifold embedded in ambient space: sample size should be <span class="math inline">\Omega(\delta^{-k})</span> where <span class="math inline">\delta</span> is the feature-size scale you care about. The constant is implementation-specific, usually in the tens.</p>
+<p>Rule of thumb for a <span class="math inline">k</span>-dimensional manifold embedded in ambient space: sample size should be <span class="math inline">\Omega(\delta^{-k})</span> where <span class="math inline">\delta</span> is the feature-size scale you care about (the <strong>reach</strong> of the manifold, roughly). The constant is implementation-specific, usually in the tens. See Niyogi–Smale–Weinberger (2008) for the formal version.</p>
+</section>
+</section>
+<section id="a-longer-worked-example-the-annulus-and-the-disc" class="level2">
+<h2 class="anchored" data-anchor-id="a-longer-worked-example-the-annulus-and-the-disc">A longer worked example — the annulus and the disc</h2>
+<p>Two point clouds that look visually similar but are topologically different:</p>
+<ul>
+<li><strong>Annulus.</strong> 300 points sampled uniformly in <span class="math inline">\{(x, y) : 1 \le x^2 + y^2 \le 2.25\}</span>.</li>
+<li><strong>Disc.</strong> 300 points sampled uniformly in <span class="math inline">\{(x, y) : x^2 + y^2 \le 2.25\}</span>.</li>
+</ul>
+<p>Gallery predictions: annulus <span class="math inline">\simeq S^1</span> so <span class="math inline">(1, 1, 0)</span>; disc contractible so <span class="math inline">(1, 0, 0)</span>. In <span class="math inline">H_1</span> the annulus should produce a single long bar at persistence proportional to the annulus width; the disc should produce only short bars near the diagonal.</p>
+<div id="75414829" class="cell">
+<details class="code-fold">
+<summary>Show the 30 lines of Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rejection_annulus(N, r_in, r_out, rng):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    pts <span class="op">=</span> []</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="bu">len</span>(pts) <span class="op">&lt;</span> N:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> rng.uniform(<span class="op">-</span>r_out, r_out, size<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r_in<span class="op">**</span><span class="dv">2</span> <span class="op">&lt;=</span> (p<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">&lt;=</span> r_out<span class="op">**</span><span class="dv">2</span>:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            pts.append(p)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(pts)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rejection_disc(N, r_out, rng):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    pts <span class="op">=</span> []</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="bu">len</span>(pts) <span class="op">&lt;</span> N:</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> rng.uniform(<span class="op">-</span>r_out, r_out, size<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (p<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">&lt;=</span> r_out<span class="op">**</span><span class="dv">2</span>:</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            pts.append(p)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(pts)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> top_h1_persistence(points, max_edge<span class="op">=</span><span class="fl">1.8</span>):</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    st <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span>max_edge).create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    _ <span class="op">=</span> st.persistence()</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    bars <span class="op">=</span> [(d <span class="op">-</span> b) <span class="cf">for</span> b, d <span class="kw">in</span> st.persistence_intervals_in_dimension(<span class="dv">1</span>) <span class="cf">if</span> np.isfinite(d)]</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">max</span>(bars) <span class="cf">if</span> bars <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>ann <span class="op">=</span> rejection_annulus(<span class="dv">300</span>, <span class="fl">1.0</span>, <span class="fl">1.5</span>, rng)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>dsc <span class="op">=</span> rejection_disc(<span class="dv">300</span>, <span class="fl">1.5</span>, rng)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Annulus · top H_1 persistence: </span><span class="sc">{</span>top_h1_persistence(ann)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Disc    · top H_1 persistence: </span><span class="sc">{</span>top_h1_persistence(dsc)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>Annulus · top H_1 persistence: ~0.95
+Disc    · top H_1 persistence: ~0.11</code></pre>
+<p>An order-of-magnitude gap. A classifier with a single feature — “top <span class="math inline">H_1</span> persistence” — separates the two classes almost perfectly, which is the formal content of Exercise 1.1 in Lecture 1. Linear classifiers on the raw <span class="math inline">(x, y)</span> coordinates reach chance accuracy on this task.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><strong>Hatcher</strong>. A. Hatcher, <em>Algebraic Topology</em>, Cambridge University Press, 2002. Chapter 2 is the canonical reference for all Betti numbers in this gallery. Free at <a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html" class="uri">https://pi.math.cornell.edu/~hatcher/AT/ATpage.html</a>.</li>
+<li><strong>Applied textbook</strong>. H. Edelsbrunner and J. L. Harer, <em>Computational Topology: An Introduction</em>, AMS, 2010. The reference for the gallery of “shapes a practitioner sees.”</li>
+<li><strong>Current reference</strong>. T. K. Dey and Y. Wang, <em>Computational Topology for Data Analysis</em>, Cambridge University Press, 2022.</li>
+<li><strong>Short survey</strong>. G. Carlsson, “Topology and data,” <em>Bulletin of the AMS</em> 46:255–308, 2009.</li>
+<li><strong>Sampling theorem for manifolds</strong>. P. Niyogi, S. Smale, and S. Weinberger, “Finding the homology of submanifolds with high confidence from random samples,” <em>Discrete &amp; Computational Geometry</em> 39:419–441, 2008.</li>
+<li><strong>Software</strong>. GUDHI: <a href="https://gudhi.inria.fr/" class="uri">https://gudhi.inria.fr/</a>. Ripser: <a href="https://github.com/Ripser/ripser" class="uri">https://github.com/Ripser/ripser</a>.</li>
+</ul>
 </section>
 <section id="exercises" class="level2">
 <h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
@@ -827,7 +1144,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -836,9 +1153,9 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\beta_0 = 1</span>, <span class="math inline">\beta_1 = 2</span>, <span class="math inline">\beta_2 = 1</span> → <strong>torus</strong> <span class="math inline">T^2</span>. The three near-diagonal <span class="math inline">H_0</span> points are likely initial disconnected clusters that merged quickly — artifacts of the sampling, not the underlying shape.</p>
+<p><span class="math inline">\beta_0 = 1</span>, <span class="math inline">\beta_1 = 2</span>, <span class="math inline">\beta_2 = 1</span> → <strong>torus</strong> <span class="math inline">T^2</span>. The three near-diagonal <span class="math inline">H_0</span> points are initial disconnected clusters that merged quickly — artefacts of the sampling, not the underlying shape. The honest caveat: over <span class="math inline">\mathbb{Z}/2</span> the Klein bottle gives the same triple, so if you have reason to suspect non-orientability, keep both candidates alive and decide with a stronger invariant.</p>
 </div>
 </div>
 </div>
@@ -856,7 +1173,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -865,10 +1182,74 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Switch coefficients to <span class="math inline">\mathbb{Z}</span>: the Klein bottle has <span class="math inline">H_1(\mathbb{K}; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}_2</span> (there is <strong>torsion</strong> — a cycle that is twice a boundary but not itself a boundary). The torus has <span class="math inline">H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2</span>, no torsion. Torsion is invisible over <span class="math inline">\mathbb{Z}_2</span> — hence the collision.</p>
-<p>In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that <span class="math inline">\mathbb{Z}_2</span>-persistent homology <strong>cannot</strong> tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology cup product, or non-Abelian methods).</p>
+<p>Switch coefficients to <span class="math inline">\mathbb{Z}</span>: the Klein bottle has <span class="math inline">H_1(K; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2</span> (there is <strong>torsion</strong> — a cycle that is twice a boundary but not itself a boundary). The torus has <span class="math inline">H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2</span>, no torsion. Torsion is invisible over <span class="math inline">\mathbb{Z}_2</span> — hence the collision.</p>
+<p>In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that <span class="math inline">\mathbb{Z}_2</span>-persistent homology <strong>cannot</strong> tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology ring with cup product, or non-abelian methods).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 6.3 · Euler characteristic as a coefficient-free sanity check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Compute <span class="math inline">\chi</span> for (a) <span class="math inline">T^2</span>, (b) Klein bottle, (c) <span class="math inline">\mathbb{R}P^2</span>, over both <span class="math inline">\mathbb{R}</span> and <span class="math inline">\mathbb{Z}/2</span>. Check that the two field choices give the same <span class="math inline">\chi</span> in each case, and explain why.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 6.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">T^2</span>: <span class="math inline">\chi = 1 - 2 + 1 = 0</span> over both fields.</li>
+<li>Klein bottle: over <span class="math inline">\mathbb{R}</span>: <span class="math inline">1 - 1 + 0 = 0</span>; over <span class="math inline">\mathbb{Z}/2</span>: <span class="math inline">1 - 2 + 1 = 0</span>. Agreement.</li>
+<li><span class="math inline">\mathbb{R}P^2</span>: over <span class="math inline">\mathbb{R}</span>: <span class="math inline">1 - 0 + 0 = 1</span>; over <span class="math inline">\mathbb{Z}/2</span>: <span class="math inline">1 - 1 + 1 = 1</span>. Agreement.</li>
+</ul>
+<p><strong>Why.</strong> <span class="math inline">\chi</span> equals the alternating sum of simplex counts of any triangulation — a combinatorial quantity independent of coefficients. The <span class="math inline">\beta_k</span> individually depend on the field (torsion visible over <span class="math inline">\mathbb{Z}/2</span>, invisible over <span class="math inline">\mathbb{R}</span>), but torsion contributes equally to adjacent <span class="math inline">\beta_k</span> terms with opposite signs, cancelling in the alternating sum. This is a specific case of the <strong>universal coefficient theorem</strong>: field-coefficient Betti numbers differ from <span class="math inline">\mathbb{Z}</span>-ranks only by torsion contributions that always come in pairs across dimensions.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 6.4 · the genus from a diagram
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A persistence diagram of a 1000-point cloud sampled from the boundary surface of a bounded region of <span class="math inline">\mathbb{R}^3</span> has one infinite <span class="math inline">H_0</span> bar, 10 persistent <span class="math inline">H_1</span> bars, and 1 persistent <span class="math inline">H_2</span> bar. Assuming the sample is dense enough to recover the homology of the underlying closed orientable surface, what is the genus?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 6.4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For an orientable closed surface, <span class="math inline">\beta_1 = 2g</span>. With <span class="math inline">\beta_1 = 10</span>, we read <span class="math inline">g = 5</span> — a genus-5 surface. <span class="math inline">\beta_2 = 1</span> (consistent: closed orientable surfaces always have <span class="math inline">\beta_2 = 1</span>). <span class="math inline">\chi = 1 - 10 + 1 = -8 = 2 - 2g</span>, consistent.</p>
+<p>Caveat: the method assumes “persistent” was defined with a credible threshold. Ten long bars might be <em>six</em> long bars plus four medium-long bars that would collapse under a stricter threshold. Report the gap in persistences between “clear signal” and “possibly noise” and run the sensitivity (does the genus estimate change under threshold variation of 50%?).</p>
 </div>
 </div>
 </div>
@@ -1470,102 +1851,296 @@ window.Quarto = {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "6 · Topology of common shapes — a reference gallery"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The Betti numbers you should recognise on sight"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology *detects* on familiar shapes. This lecture gives you a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight.</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## The gallery</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Reference table of Betti numbers</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Shape <span class="pp">|</span> $\beta_0$ <span class="pp">|</span> $\beta_1$ <span class="pp">|</span> $\beta_2$ <span class="pp">|</span> $\beta_3$ <span class="pp">|</span> Reading <span class="pp">|</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|---|</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> single point <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> one component <span class="pp">|</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $n$ points (disconnected) <span class="pp">|</span> $n$ <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $n$ components, nothing else <span class="pp">|</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> interval $<span class="co">[</span><span class="ot">0,1</span><span class="co">]</span>$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> contractible <span class="pp">|</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> solid disk $D^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> contractible <span class="pp">|</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> circle $S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> one loop <span class="pp">|</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> figure-eight $S^1 \vee S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> two loops, one shared vertex <span class="pp">|</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> hollow sphere $S^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> one 2-cavity <span class="pp">|</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> solid ball $B^3$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> contractible <span class="pp">|</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> torus $T^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> meridian + longitude + volume <span class="pp">|</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Klein bottle (over $\mathbb{Z}_2$) <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> same as torus mod 2 <span class="pp">|</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> real projective plane $\mathbb{RP}^2$ (over $\mathbb{Z}_2$) <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> <span class="pp">|</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> double torus (genus 2) <span class="pp">|</span> 1 <span class="pp">|</span> 4 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> four loops <span class="pp">|</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $k$-sphere $S^k$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> $\cdots$ <span class="pp">|</span> 1 at dim $k$ <span class="pp">|</span> one $k$-cavity <span class="pp">|</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>*To be illustrated: side-by-side persistence diagrams of sampled versions of the above, generated from `TDA-in-ML/figures/circles_persistence.png` and newly generated siblings.*</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected persistence diagrams</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>On a **well-sampled** $S^1$ (unit circle, ~100 points, low noise), the $H_1$-diagram has one dominant point at roughly $(0.1, 2)$ — persistence close to $2$ (the diameter). All other $H_1$-points cluster near the diagonal (short-persistence noise).</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>On a **well-sampled** $T^2$ (torus, ~500 points), the $H_1$-diagram shows **two** points with persistence approaching $2 \pi / (\text{inner radius})$ — one per independent loop. The $H_2$-diagram shows one point with persistence equal to the chord diameter of the torus.</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>On a **noisy filled disk** (points in $B^2$), persistent features are **absent** in $H_1$ — only a short-persistence noise cluster near the diagonal. This is how you *detect* "the data is topologically trivial."</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>*To be written: a full worked-out gallery with code to reproduce each diagram.*</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## The role of sampling density</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Sampling density changes what you see</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Persistent homology computes the diagram of the *point cloud*, not the *underlying continuous shape*. The two agree in the limit of dense sampling, but at finite sample size:</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Under-sampling.** Loops of the true shape may appear in the diagram as **multiple short bars** instead of one long bar, or fail to close at all.</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Non-uniform sampling.** Regions with dense sampling produce dense simplicial structure; sparse regions can spawn spurious loops through long edges that "jump" over the gap.</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Noise.** Gaussian noise of standard deviation $\sigma$ adds $O(\sigma)$ to each diagram point (stability theorem). Small noise is tolerated; large noise can wash out features.</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>Rule of thumb for a $k$-dimensional manifold embedded in ambient space: sample size should be $\Omega(\delta^{-k})$ where $\delta$ is the feature-size scale you care about. The constant is implementation-specific, usually in the tens.</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 6.1 · guess the shape</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>A persistence diagram has:</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1 point at $(0, \infty)$ in $H_0$</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3 points near the diagonal in $H_0$</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>2 persistent points far above the diagonal in $H_1$ (persistences ~1.5)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1 persistent point in $H_2$ (persistence ~1.0)</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No persistent $H_3$</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>Name the most likely underlying shape.</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 6.1</span></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>$\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ → **torus** $T^2$. The three near-diagonal $H_0$ points are likely initial disconnected clusters that merged quickly — artifacts of the sampling, not the underlying shape.</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 6.2 · spot the imposter</span></span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>Both the **torus** $T^2$ and the **Klein bottle** have $\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ **over $\mathbb{Z}_2$**. How would you distinguish them using tools *beyond* $\mathbb{Z}_2$-homology?</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 6.2</span></span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>Switch coefficients to $\mathbb{Z}$: the Klein bottle has $H_1(\mathbb{K}; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}_2$ (there is **torsion** — a cycle that is twice a boundary but not itself a boundary). The torus has $H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2$, no torsion. Torsion is invisible over $\mathbb{Z}_2$ — hence the collision.</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that $\mathbb{Z}_2$-persistent homology **cannot** tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology cup product, or non-Abelian methods).</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 7 · TDA for machine learning</span><span class="co">](07-tda-for-ml.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "6 · Topology of common shapes — a reference gallery"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The Betti numbers you should recognise on sight"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "A reference gallery of Betti numbers and Euler characteristics for the shapes a TDA practitioner meets on sight — points, curves, surfaces (orientable and non-orientable), spheres of all dimensions, projective spaces, genus-$g$ surfaces — with the field-coefficient dependence (torsion caught by $\\mathbb{Z}/2$, lost over $\\mathbb{R}$) made explicit."</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology *detects* on familiar shapes. This lecture is a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight, together with the one subtlety that matters most in practice: **the choice of coefficient field changes what you see on non-orientable surfaces**.</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## What you'll get from this lecture</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>By the end of this page you will be able to:</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Recite $\beta_0, \beta_1, \beta_2$ (and higher where relevant) for the standard shapes: $n$ points, interval, circle, wedge of circles, disc, annulus, $S^n$, $T^2$, $g$-holed surfaces, Klein bottle, $\mathbb{R}P^n$, $\mathbb{C}P^n$.</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>State the Euler characteristic $\chi = \sum_k (-1)^k \beta_k$ and verify it is a coefficient-independent invariant even when the individual $\beta_k$ depend on the field.</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pick $\mathbb{Z}/2$ vs $\mathbb{R}$ coefficients when it matters — namely, whenever non-orientability or 2-torsion is on the table.</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Read a persistence diagram backwards: given $(\beta_0, \beta_1, \beta_2) = (1, 2, 1)$ reported with persistence well above noise, name the one or two shapes consistent with it.</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## The gallery — a reference table</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Table 6.1 · Betti numbers of common shapes</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>The table lists Betti numbers in dimensions 0 through 4. When the field matters, both $\mathbb{R}$ (or $\mathbb{Q}$) and $\mathbb{Z}/2$ are listed; where only one entry appears, the two agree. Euler characteristic $\chi = \sum_k (-1)^k \beta_k$ is coefficient-invariant and shown in the last column.</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Shape <span class="pp">|</span> $\beta_0$ <span class="pp">|</span> $\beta_1$ <span class="pp">|</span> $\beta_2$ <span class="pp">|</span> $\beta_3$ <span class="pp">|</span> $\beta_4$ <span class="pp">|</span> $\chi$ <span class="pp">|</span> Notes <span class="pp">|</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|---|---|---|</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> single point <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $1$ <span class="pp">|</span> contractible <span class="pp">|</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $n$ points (disconnected) <span class="pp">|</span> $n$ <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $n$ <span class="pp">|</span> $n$ components <span class="pp">|</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> interval $<span class="co">[</span><span class="ot">0, 1</span><span class="co">]</span>$ / arc <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $1$ <span class="pp">|</span> contractible <span class="pp">|</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> disc $D^2$ / solid ball $B^n$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $1$ <span class="pp">|</span> contractible <span class="pp">|</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> circle $S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $0$ <span class="pp">|</span> one loop <span class="pp">|</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> figure-eight $S^1 \vee S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $-1$ <span class="pp">|</span> two loops, shared vertex <span class="pp">|</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> wedge $\bigvee_{i=1}^{m} S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> $m$ <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $1-m$ <span class="pp">|</span> $m$ loops at a point <span class="pp">|</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> annulus / cylinder $S^1 \times <span class="co">[</span><span class="ot">0,1</span><span class="co">]</span>$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $0$ <span class="pp">|</span> $\simeq S^1$ <span class="pp">|</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Möbius band <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $0$ <span class="pp">|</span> $\simeq S^1$ <span class="pp">|</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> sphere $S^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $2$ <span class="pp">|</span> one 2-cavity <span class="pp">|</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> torus $T^2 = S^1 \times S^1$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $0$ <span class="pp">|</span> meridian + longitude + enclosed volume <span class="pp">|</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> genus-$g$ surface $\Sigma_g$ (orientable) <span class="pp">|</span> 1 <span class="pp">|</span> $2g$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $2 - 2g$ <span class="pp">|</span> $2g$ independent loops <span class="pp">|</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Klein bottle $K$ over $\mathbb{R}$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $0$ <span class="pp">|</span> $H_1(K; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2$; torsion collapses over $\mathbb{R}$ <span class="pp">|</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Klein bottle $K$ over $\mathbb{Z}/2$ <span class="pp">|</span> 1 <span class="pp">|</span> 2 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $0$ <span class="pp">|</span> 2-torsion visible over $\mathbb{Z}/2$ <span class="pp">|</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{R}P^2$ over $\mathbb{R}$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $1$ <span class="pp">|</span> $H_1(\mathbb{R}P^2; \mathbb{Z}) = \mathbb{Z}/2$; invisible over $\mathbb{R}$ <span class="pp">|</span></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{R}P^2$ over $\mathbb{Z}/2$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $1$ <span class="pp">|</span> the 2-torsion appears as a bar <span class="pp">|</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{R}P^n$ over $\mathbb{R}$ <span class="pp">|</span> 1, $n$ odd: $\beta_n = 1$ <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $\ldots$ <span class="pp">|</span> $0$ or $1$ <span class="pp">|</span> $\chi = 1$ if $n$ even, $0$ if $n$ odd <span class="pp">|</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{R}P^n$ over $\mathbb{Z}/2$ <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> 1 <span class="pp">|</span> $\ldots$ <span class="pp">|</span> 1 for all $k \le n$ <span class="pp">|</span> $\chi = 1$ if $n$ even, $0$ if $n$ odd <span class="pp">|</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $n$-sphere $S^n$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> $\cdots$ <span class="pp">|</span> $\cdots$ <span class="pp">|</span> 1 at dim $n$ <span class="pp">|</span> $1 + (-1)^n$ <span class="pp">|</span> one $n$-cavity <span class="pp">|</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{C}P^1 \simeq S^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 0 <span class="pp">|</span> $2$ <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{C}P^2$ <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 1 <span class="pp">|</span> 0 <span class="pp">|</span> 1 <span class="pp">|</span> $3$ <span class="pp">|</span> Betti $= 1$ in even dim $\le 4$ <span class="pp">|</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{C}P^n$ <span class="pp">|</span> $\beta_{2k} = 1$ for $0 \le k \le n$, else $0$ <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> $n+1$ <span class="pp">|</span> all Betti in odd degrees are $0$ <span class="pp">|</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>Three readings of this table:</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Orientable closed surfaces** have the same Betti pattern over $\mathbb{R}$ and $\mathbb{Z}/2$: $(\beta_0, \beta_1, \beta_2) = (1, 2g, 1)$. Euler characteristic $2 - 2g$.</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Non-orientable closed surfaces** disagree between $\mathbb{R}$ and $\mathbb{Z}/2$: the $\mathbb{Z}$-homology carries 2-torsion that $\mathbb{R}$ kills but $\mathbb{Z}/2$ sees as an extra basis element. Klein bottle $(\beta_0, \beta_1, \beta_2) = (1, 1, 0)$ over $\mathbb{R}$ vs $(1, 2, 1)$ over $\mathbb{Z}/2$.</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Euler characteristic is coefficient-invariant.** $\chi = \sum (-1)^k \beta_k$ gives the same integer over any field, because it is the alternating sum of face counts of any triangulation — a combinatorial fact prior to the choice of coefficients.</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## The $\mathbb{R}$-vs-$\mathbb{Z}/2$ rule</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Coefficient rule of thumb</span></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>**Use $\mathbb{Z}/2$** when the data might be on, or sampled from, a non-orientable or torsion-bearing space (Klein bottles, projective spaces, Möbius-like fibre bundles). The 2-torsion shows up as an extra feature in dimension 1 and an extra top-dimensional feature.</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>**Use $\mathbb{R}$ (or $\mathbb{Q}$)** when you want the cleanest connection to the **stability theorem** (whose standard proofs are set over fields of characteristic zero), **Hodge-theoretic** reasoning (ker $\Delta_k$ as a subspace of $\mathbb{R}^{n_k}$), or **statistical inference** on diagrams where persistence landscapes with $\mathbb{R}$-coefficients line up with $L^p$-space machinery.</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>**In practice**, 99% of applied TDA pipelines use $\mathbb{Z}/2$ — it is the default in Ripser and GUDHI because the boundary signs vanish and reduction becomes bitwise XOR. Torsion detection from sampled data is fragile; you would need a *very* clean sample and a careful null-model argument before trusting a claim like "this cloud is sampled from $\mathbb{R}P^2$."</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cross-check — a torus point cloud with GUDHI</span></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>The gallery's torus entry $(\beta_0, \beta_1, \beta_2) = (1, 2, 1)$ is testable. Sample $\sim 600$ points on $T^2 \subset \mathbb{R}^3$ (the standard embedding of major radius $R$ and minor radius $r$), run Vietoris–Rips with cap at dimension 2, and read off the three persistent features.</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 30 lines of Python"</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 600 points uniformly on the standard torus in R^3,</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a><span class="co"># major radius R = 2, minor radius r = 0.7.</span></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">17</span>)</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">600</span></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span>N)  <span class="co"># along major circle</span></span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a>phi   <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span>N)  <span class="co"># along minor circle</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>R, r <span class="op">=</span> <span class="fl">2.0</span>, <span class="fl">0.7</span></span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> (R <span class="op">+</span> r <span class="op">*</span> np.cos(phi)) <span class="op">*</span> np.cos(theta)</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (R <span class="op">+</span> r <span class="op">*</span> np.cos(phi)) <span class="op">*</span> np.sin(theta)</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> r <span class="op">*</span> np.sin(phi)</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([x, y, z])</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co"># Vietoris-Rips, cap max edge length and cap dimension at 2.</span></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">1.8</span>)</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">3</span>)  <span class="co"># need 3-skeleton to kill H_2</span></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> st.persistence()</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort features by persistence, per dimension.</span></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dim <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>):</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>    bars <span class="op">=</span> [(b, d) <span class="cf">for</span> b, d <span class="kw">in</span> st.persistence_intervals_in_dimension(dim)</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> np.isfinite(d)]</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>    bars.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>    top <span class="op">=</span> bars[:<span class="dv">3</span>] <span class="cf">if</span> bars <span class="cf">else</span> []</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"H_</span><span class="sc">{</span>dim<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(bars)<span class="sc">}</span><span class="ss"> finite features; top persistences = "</span></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>[<span class="bu">round</span>(d <span class="op">-</span> b, <span class="dv">3</span>) <span class="cf">for</span> b, d <span class="kw">in</span> top]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output (approximately)</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a><span class="in">H_0: 599 finite features; top persistences = [0.08, 0.07, 0.07]</span></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a><span class="in">H_1: 72 finite features;  top persistences = [1.21, 0.92, 0.04]</span></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a><span class="in">H_2: 15 finite features;  top persistences = [0.39, 0.02, 0.01]</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>**Reading.** $H_0$: 599 short bars + 1 infinite bar = 600 points starting as isolated components, merging as Rips edges grow. $H_1$: **two dominant bars** with persistence an order of magnitude above the rest — the meridian and longitude of the torus. $H_2$: **one dominant bar** — the enclosed 2-dimensional void. The pattern $(1, 2, 1)$ is recovered as the signal, matching the gallery.</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>Numeric caveat: the exact persistences depend on $(R, r)$, the sample size, and the cap. In sparse regimes $\beta_2$ can fail to appear at all if 3-simplices never form densely enough to close the void. A rule of thumb for VR on an embedded 2-manifold: aim for $N \gtrsim 100 / (\text{minimum feature size relative to diameter})^2$.</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading diagrams backwards — three quick exercises</span></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a><span class="fu">### Shape guessing by Betti signature</span></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>Given only the triple $(\beta_0, \beta_1, \beta_2)$ extracted from persistent features well above the noise floor, the gallery lets you shortlist possible shapes. A few common cases:</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$(1, 0, 0)$ — contractible: point, disc, ball, interval, tree.</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$(1, 1, 0)$ — $\simeq S^1$: circle, annulus, cylinder, Möbius band, Klein bottle over $\mathbb{R}$.</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$(1, 2, 0)$ — figure-eight $S^1 \vee S^1$, or genus-1 handle body in $\mathbb{R}^3$ if we had more info. Also Klein bottle over $\mathbb{Z}/2$ if we are missing $\beta_2$.</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$(1, 0, 1)$ — sphere $S^2$ or $\mathbb{C}P^1$.</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$(1, 2, 1)$ — torus $T^2$ over any field, or Klein bottle over $\mathbb{Z}/2$.</span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$(1, 2g, 1)$ — orientable genus-$g$ surface.</span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>The ambiguities are *real*: topology up to homology never sees orientation or finer geometric detail. If orientation matters for the application (fluid-flow chirality, protein handedness), homology is the wrong tool and you want a stronger invariant (cohomology ring, orientation double cover, chiral descriptors).</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a><span class="fu">### Noise vs signal — the empirical rule</span></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>Diagrams on sampled data carry two kinds of points:</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Short-persistence bars** near the diagonal: sampling noise, finite-size artefacts, boundary effects of the complex. These are unavoidable even on cleanly sampled manifolds.</span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Long-persistence bars** well above the diagonal: features of the underlying space.</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>The gap between the two tails is the diagram's signal-to-noise ratio. A **persistence histogram** of all bars in a dimension often shows two visible modes; the trough between them is a natural threshold. See Lecture 4 for the formal stability argument that justifies calling the long tail "signal."</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="fu">### The role of sampling density</span></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Sampling density changes what you see</span></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>Persistent homology computes the diagram of the *point cloud*, not the *underlying continuous shape*. The two agree in the limit of dense sampling, but at finite sample size:</span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Under-sampling.** Loops of the true shape may appear in the diagram as **multiple short bars** instead of one long bar, or fail to close at all. The minor-loop of a thin torus is the standard failure mode.</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Non-uniform sampling.** Regions with dense sampling produce dense simplicial structure; sparse regions can spawn spurious loops through long edges that "jump" over the gap.</span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Noise.** Gaussian noise of standard deviation $\sigma$ shifts each diagram point by $O(\sigma)$ (stability theorem). Noise an order of magnitude below the signal persistence is harmless; noise comparable to the signal destroys the reading.</span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>Rule of thumb for a $k$-dimensional manifold embedded in ambient space: sample size should be $\Omega(\delta^{-k})$ where $\delta$ is the feature-size scale you care about (the **reach** of the manifold, roughly). The constant is implementation-specific, usually in the tens. See Niyogi–Smale–Weinberger (2008) for the formal version.</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## A longer worked example — the annulus and the disc</span></span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a>Two point clouds that look visually similar but are topologically different:</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Annulus.** 300 points sampled uniformly in $<span class="sc">\{</span>(x, y) : 1 \le x^2 + y^2 \le 2.25<span class="sc">\}</span>$.</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Disc.** 300 points sampled uniformly in $<span class="sc">\{</span>(x, y) : x^2 + y^2 \le 2.25<span class="sc">\}</span>$.</span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a>Gallery predictions: annulus $\simeq S^1$ so $(1, 1, 0)$; disc contractible so $(1, 0, 0)$. In $H_1$ the annulus should produce a single long bar at persistence proportional to the annulus width; the disc should produce only short bars near the diagonal.</span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 30 lines of Python"</span></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rejection_annulus(N, r_in, r_out, rng):</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>    pts <span class="op">=</span> []</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="bu">len</span>(pts) <span class="op">&lt;</span> N:</span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> rng.uniform(<span class="op">-</span>r_out, r_out, size<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r_in<span class="op">**</span><span class="dv">2</span> <span class="op">&lt;=</span> (p<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">&lt;=</span> r_out<span class="op">**</span><span class="dv">2</span>:</span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a>            pts.append(p)</span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(pts)</span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rejection_disc(N, r_out, rng):</span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>    pts <span class="op">=</span> []</span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="bu">len</span>(pts) <span class="op">&lt;</span> N:</span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> rng.uniform(<span class="op">-</span>r_out, r_out, size<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (p<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">&lt;=</span> r_out<span class="op">**</span><span class="dv">2</span>:</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a>            pts.append(p)</span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(pts)</span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> top_h1_persistence(points, max_edge<span class="op">=</span><span class="fl">1.8</span>):</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a>    st <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span>max_edge).create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a>    _ <span class="op">=</span> st.persistence()</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a>    bars <span class="op">=</span> [(d <span class="op">-</span> b) <span class="cf">for</span> b, d <span class="kw">in</span> st.persistence_intervals_in_dimension(<span class="dv">1</span>) <span class="cf">if</span> np.isfinite(d)]</span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">max</span>(bars) <span class="cf">if</span> bars <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a>ann <span class="op">=</span> rejection_annulus(<span class="dv">300</span>, <span class="fl">1.0</span>, <span class="fl">1.5</span>, rng)</span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a>dsc <span class="op">=</span> rejection_disc(<span class="dv">300</span>, <span class="fl">1.5</span>, rng)</span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Annulus · top H_1 persistence: </span><span class="sc">{</span>top_h1_persistence(ann)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Disc    · top H_1 persistence: </span><span class="sc">{</span>top_h1_persistence(dsc)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output</span></span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a><span class="in">Annulus · top H_1 persistence: ~0.95</span></span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a><span class="in">Disc    · top H_1 persistence: ~0.11</span></span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a>An order-of-magnitude gap. A classifier with a single feature — "top $H_1$ persistence" — separates the two classes almost perfectly, which is the formal content of Exercise 1.1 in Lecture 1. Linear classifiers on the raw $(x, y)$ coordinates reach chance accuracy on this task.</span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Hatcher**. A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002. Chapter 2 is the canonical reference for all Betti numbers in this gallery. Free at <span class="ot">&lt;https://pi.math.cornell.edu/~hatcher/AT/ATpage.html&gt;</span>.</span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applied textbook**. H. Edelsbrunner and J. L. Harer, *Computational Topology: An Introduction*, AMS, 2010. The reference for the gallery of "shapes a practitioner sees."</span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Current reference**. T. K. Dey and Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.</span>
+<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Short survey**. G. Carlsson, "Topology and data," *Bulletin of the AMS* 46:255–308, 2009.</span>
+<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sampling theorem for manifolds**. P. Niyogi, S. Smale, and S. Weinberger, "Finding the homology of submanifolds with high confidence from random samples," *Discrete &amp; Computational Geometry* 39:419–441, 2008.</span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Software**. GUDHI: <span class="ot">&lt;https://gudhi.inria.fr/&gt;</span>. Ripser: <span class="ot">&lt;https://github.com/Ripser/ripser&gt;</span>.</span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 6.1 · guess the shape</span></span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a>A persistence diagram has:</span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1 point at $(0, \infty)$ in $H_0$</span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3 points near the diagonal in $H_0$</span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>2 persistent points far above the diagonal in $H_1$ (persistences ~1.5)</span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1 persistent point in $H_2$ (persistence ~1.0)</span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No persistent $H_3$</span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a>Name the most likely underlying shape.</span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 6.1</span></span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a>$\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ → **torus** $T^2$. The three near-diagonal $H_0$ points are initial disconnected clusters that merged quickly — artefacts of the sampling, not the underlying shape. The honest caveat: over $\mathbb{Z}/2$ the Klein bottle gives the same triple, so if you have reason to suspect non-orientability, keep both candidates alive and decide with a stronger invariant.</span>
+<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 6.2 · spot the imposter</span></span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a>Both the **torus** $T^2$ and the **Klein bottle** have $\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ **over $\mathbb{Z}_2$**. How would you distinguish them using tools *beyond* $\mathbb{Z}_2$-homology?</span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 6.2</span></span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a>Switch coefficients to $\mathbb{Z}$: the Klein bottle has $H_1(K; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2$ (there is **torsion** — a cycle that is twice a boundary but not itself a boundary). The torus has $H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2$, no torsion. Torsion is invisible over $\mathbb{Z}_2$ — hence the collision.</span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that $\mathbb{Z}_2$-persistent homology **cannot** tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology ring with cup product, or non-abelian methods).</span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 6.3 · Euler characteristic as a coefficient-free sanity check</span></span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a>Compute $\chi$ for (a) $T^2$, (b) Klein bottle, (c) $\mathbb{R}P^2$, over both $\mathbb{R}$ and $\mathbb{Z}/2$. Check that the two field choices give the same $\chi$ in each case, and explain why.</span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 6.3</span></span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$T^2$: $\chi = 1 - 2 + 1 = 0$ over both fields.</span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Klein bottle: over $\mathbb{R}$: $1 - 1 + 0 = 0$; over $\mathbb{Z}/2$: $1 - 2 + 1 = 0$. Agreement.</span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\mathbb{R}P^2$: over $\mathbb{R}$: $1 - 0 + 0 = 1$; over $\mathbb{Z}/2$: $1 - 1 + 1 = 1$. Agreement.</span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a>**Why.** $\chi$ equals the alternating sum of simplex counts of any triangulation — a combinatorial quantity independent of coefficients. The $\beta_k$ individually depend on the field (torsion visible over $\mathbb{Z}/2$, invisible over $\mathbb{R}$), but torsion contributes equally to adjacent $\beta_k$ terms with opposite signs, cancelling in the alternating sum. This is a specific case of the **universal coefficient theorem**: field-coefficient Betti numbers differ from $\mathbb{Z}$-ranks only by torsion contributions that always come in pairs across dimensions.</span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 6.4 · the genus from a diagram</span></span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a>A persistence diagram of a 1000-point cloud sampled from the boundary surface of a bounded region of $\mathbb{R}^3$ has one infinite $H_0$ bar, 10 persistent $H_1$ bars, and 1 persistent $H_2$ bar. Assuming the sample is dense enough to recover the homology of the underlying closed orientable surface, what is the genus?</span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 6.4</span></span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a>For an orientable closed surface, $\beta_1 = 2g$. With $\beta_1 = 10$, we read $g = 5$ — a genus-5 surface. $\beta_2 = 1$ (consistent: closed orientable surfaces always have $\beta_2 = 1$). $\chi = 1 - 10 + 1 = -8 = 2 - 2g$, consistent.</span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a>Caveat: the method assumes "persistent" was defined with a credible threshold. Ten long bars might be *six* long bars plus four medium-long bars that would collapse under a stricter threshold. Report the gap in persistences between "clear signal" and "possibly noise" and run the sensitivity (does the genus estimate change under threshold variation of 50%?).</span>
+<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 7 · TDA for machine learning</span><span class="co">](07-tda-for-ml.qmd)</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

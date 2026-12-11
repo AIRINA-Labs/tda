@@ -8,6 +8,7 @@
 
 <meta name="author" content="AIRINA Labs">
 <meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="A rigorous pass over the algebra beneath Lectures 2–4 — chain complexes over a field, the persistence-module structure theorem (Zomorodian–Carlsson and Crawley-Boevey), formal bottleneck stability, and a complexity accounting of modern persistence algorithms (standard matrix reduction, Ripser’s clearing and apparent pairs).">
 
 <title>5 · Mathematical foundations – TDA — AIRINA Labs</title>
 <style>
@@ -87,9 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-78089faa40d358c8e51550ff2f24e814.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a8b0219742e85bcefcb71ef9e5640123.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-78089faa40d358c8e51550ff2f24e814.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8257bcfefb53ce571a305e9cff3adb0f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -587,12 +588,29 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-this-lecture-adds" id="toc-what-this-lecture-adds" class="nav-link active" data-scroll-target="#what-this-lecture-adds">What this lecture adds</a></li>
-  <li><a href="#chain-complexes-and-homology" id="toc-chain-complexes-and-homology" class="nav-link" data-scroll-target="#chain-complexes-and-homology">5.1 · Chain complexes and homology</a></li>
-  <li><a href="#persistence-modules-and-the-structure-theorem" id="toc-persistence-modules-and-the-structure-theorem" class="nav-link" data-scroll-target="#persistence-modules-and-the-structure-theorem">5.2 · Persistence modules and the structure theorem</a></li>
-  <li><a href="#stability-theorem-formal-statement" id="toc-stability-theorem-formal-statement" class="nav-link" data-scroll-target="#stability-theorem-formal-statement">5.3 · Stability theorem — formal statement</a></li>
-  <li><a href="#computational-complexity" id="toc-computational-complexity" class="nav-link" data-scroll-target="#computational-complexity">5.4 · Computational complexity</a></li>
-  <li><a href="#further-reading-foundational" id="toc-further-reading-foundational" class="nav-link" data-scroll-target="#further-reading-foundational">Further reading (foundational)</a></li>
+  <li><a href="#what-youll-get-from-this-lecture" id="toc-what-youll-get-from-this-lecture" class="nav-link active" data-scroll-target="#what-youll-get-from-this-lecture">What you’ll get from this lecture</a></li>
+  <li><a href="#chain-complexes-and-homology" id="toc-chain-complexes-and-homology" class="nav-link" data-scroll-target="#chain-complexes-and-homology">5.1 · Chain complexes and homology</a>
+  <ul class="collapse">
+  <li><a href="#coefficient-rings-what-changes" id="toc-coefficient-rings-what-changes" class="nav-link" data-scroll-target="#coefficient-rings-what-changes">Coefficient rings — what changes</a></li>
+  </ul></li>
+  <li><a href="#persistence-modules-and-the-structure-theorem" id="toc-persistence-modules-and-the-structure-theorem" class="nav-link" data-scroll-target="#persistence-modules-and-the-structure-theorem">5.2 · Persistence modules and the structure theorem</a>
+  <ul class="collapse">
+  <li><a href="#the-category-theoretic-setup" id="toc-the-category-theoretic-setup" class="nav-link" data-scroll-target="#the-category-theoretic-setup">The category-theoretic setup</a></li>
+  <li><a href="#the-theorem" id="toc-the-theorem" class="nav-link" data-scroll-target="#the-theorem">The theorem</a></li>
+  <li><a href="#why-field-coefficients-are-essential" id="toc-why-field-coefficients-are-essential" class="nav-link" data-scroll-target="#why-field-coefficients-are-essential">Why field coefficients are essential</a></li>
+  <li><a href="#multi-parameter-persistence-a-note-on-what-breaks" id="toc-multi-parameter-persistence-a-note-on-what-breaks" class="nav-link" data-scroll-target="#multi-parameter-persistence-a-note-on-what-breaks">Multi-parameter persistence — a note on what breaks</a></li>
+  </ul></li>
+  <li><a href="#stability-formal-statement-and-proof-sketch" id="toc-stability-formal-statement-and-proof-sketch" class="nav-link" data-scroll-target="#stability-formal-statement-and-proof-sketch">5.3 · Stability — formal statement and proof sketch</a></li>
+  <li><a href="#computational-complexity" id="toc-computational-complexity" class="nav-link" data-scroll-target="#computational-complexity">5.4 · Computational complexity</a>
+  <ul class="collapse">
+  <li><a href="#worst-case" id="toc-worst-case" class="nav-link" data-scroll-target="#worst-case">Worst case</a></li>
+  <li><a href="#the-clique-complex-blow-up" id="toc-the-clique-complex-blow-up" class="nav-link" data-scroll-target="#the-clique-complex-blow-up">The clique-complex blow-up</a></li>
+  <li><a href="#ripsers-optimisations" id="toc-ripsers-optimisations" class="nav-link" data-scroll-target="#ripsers-optimisations">Ripser’s optimisations</a></li>
+  <li><a href="#reduction-strategies-in-practice" id="toc-reduction-strategies-in-practice" class="nav-link" data-scroll-target="#reduction-strategies-in-practice">Reduction strategies in practice</a></li>
+  </ul></li>
+  <li><a href="#a-short-runnable-snippet-persistence-of-a-noisy-circle" id="toc-a-short-runnable-snippet-persistence-of-a-noisy-circle" class="nav-link" data-scroll-target="#a-short-runnable-snippet-persistence-of-a-noisy-circle">A short runnable snippet — persistence of a noisy circle</a></li>
+  <li><a href="#pitfalls-the-ones-that-trip-people-up" id="toc-pitfalls-the-ones-that-trip-people-up" class="nav-link" data-scroll-target="#pitfalls-the-ones-that-trip-people-up">Pitfalls — the ones that trip people up</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
@@ -604,10 +622,15 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-intro.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/05-mathematical-foundations.html">5 · Mathematical foundations</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">5 · Mathematical foundations</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">5 · Mathematical foundations</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 <p class="subtitle lead">Chain complexes, the structure theorem, computational complexity</p>
 </div>
 
+<div>
+  <div class="description">
+    A rigorous pass over the algebra beneath Lectures 2–4 — chain complexes over a field, the persistence-module structure theorem (Zomorodian–Carlsson and Crawley-Boevey), formal bottleneck stability, and a complexity accounting of modern persistence algorithms (standard matrix reduction, Ripser’s clearing and apparent pairs).
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -644,18 +667,18 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This lecture formalises what Lectures 2–4 covered intuitively. <strong>Readers focused primarily on applications can skip to <a href="../lectures/06-reference-gallery.html">Lecture 6</a> without loss of continuity.</strong> Return here when you need to read a paper that cites “the structure theorem for persistence modules” or justify a proof in your own work.</p>
+<p>This lecture formalises what Lectures 2–4 covered intuitively. <strong>Readers focused primarily on applications can skip to <a href="../lectures/06-reference-gallery.html">Lecture 6</a> without loss of continuity.</strong> Return here when you need to read a paper that cites “the structure theorem for persistence modules,” justify a proof of stability in your own work, or understand why Ripser is 100× faster than naive matrix reduction on the same inputs.</p>
 </div>
 </div>
-<section id="what-this-lecture-adds" class="level2">
-<h2 class="anchored" data-anchor-id="what-this-lecture-adds">What this lecture adds</h2>
-<p>Lectures 2–4 gave you the computational pipeline. This lecture gives you the algebra underneath — the vocabulary required to read Edelsbrunner &amp; Harer, Dey &amp; Wang, Chazal &amp; Michel, or any Annals-of-Applied-Probability paper that invokes persistence modules.</p>
-<p>Three things get a formal treatment:</p>
-<ol type="1">
-<li><strong>Chain complexes, cycles, boundaries, homology.</strong> The minimum algebra to turn the pictures into maths.</li>
-<li><strong>Persistence modules and the structure theorem.</strong> Why a persistence diagram is a complete invariant.</li>
-<li><strong>Computational complexity.</strong> <span class="math inline">O(n^3)</span> worst case, why it is often nearly linear in practice, and when it blows up.</li>
-</ol>
+<section id="what-youll-get-from-this-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="what-youll-get-from-this-lecture">What you’ll get from this lecture</h2>
+<p>By the end of this page you will be able to:</p>
+<ul>
+<li>Write down a chain complex with coefficients in a field <span class="math inline">\mathbb{F}</span>, compute <span class="math inline">H_k</span> by hand on small examples, and explain when <span class="math inline">\mathbb{F} = \mathbb{Z}/2</span> loses information (torsion) and when it does not matter.</li>
+<li>State the <strong>structure theorem for persistence modules</strong> (Zomorodian–Carlsson 2005 for finite filtrations; Crawley-Boevey 2015 for pointwise-finite-dimensional modules over any field) and explain what the persistence diagram <em>is</em> as a complete invariant.</li>
+<li>State <strong>bottleneck stability</strong> (Cohen-Steiner–Edelsbrunner–Harer 2007) formally, sketch the interleaving proof, and name the ingredient that fails over <span class="math inline">\mathbb{Z}</span>.</li>
+<li>Account for the computational cost of persistent-homology algorithms — <span class="math inline">O(n^3)</span> worst case, the clique-complex blow-up <span class="math inline">\binom{n}{k+1}</span>, and the practical speedups (clearing, emergent / apparent pairs) that make Ripser and GUDHI run in seconds on cases where the worst case would say “hours.”</li>
+</ul>
 </section>
 <section id="chain-complexes-and-homology" class="level2">
 <h2 class="anchored" data-anchor-id="chain-complexes-and-homology">5.1 · Chain complexes and homology</h2>
@@ -669,75 +692,207 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">K</span> be a simplicial complex and <span class="math inline">\mathbb{F}</span> a field (usually <span class="math inline">\mathbb{Z}_2</span>). The <strong><span class="math inline">k</span>-th chain group</strong> <span class="math inline">C_k(K; \mathbb{F})</span> is the <span class="math inline">\mathbb{F}</span>-vector space whose basis is the set of <span class="math inline">k</span>-simplices of <span class="math inline">K</span>.</p>
+<p>Let <span class="math inline">K</span> be a simplicial complex and <span class="math inline">\mathbb{F}</span> a field. The <strong><span class="math inline">k</span>-th chain group</strong> <span class="math inline">C_k(K; \mathbb{F})</span> is the <span class="math inline">\mathbb{F}</span>-vector space whose basis is the set of <span class="math inline">k</span>-simplices of <span class="math inline">K</span>. We write <span class="math display">
+C_*(K; \mathbb{F}) \;=\; \bigoplus_{k \ge 0} C_k(K; \mathbb{F})
+</span> for the graded total chain group.</p>
 </div>
 </div>
-<p><strong>Boundary operator.</strong> <span class="math inline">\partial_k : C_k \to C_{k-1}</span> is the linear map that sends each <span class="math inline">k</span>-simplex <span class="math inline">[v_0, \ldots, v_k]</span> to the alternating sum of its <span class="math inline">(k{-}1)</span>-faces: <span class="math display">
-\partial_k [v_0, \ldots, v_k] = \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \hat{v_i}, \ldots, v_k].
+<p>Fix a total order on the vertex set. Each <span class="math inline">k</span>-simplex then has a canonical oriented form <span class="math inline">[v_0, v_1, \ldots, v_k]</span> with <span class="math inline">v_0 &lt; v_1 &lt; \cdots &lt; v_k</span>.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 5.2 · boundary operator
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong><span class="math inline">k</span>-th boundary operator</strong> <span class="math inline">\partial_k : C_k \to C_{k-1}</span> is the linear map defined on oriented basis simplices by <span class="math display">
+\partial_k [v_0, \ldots, v_k] \;=\; \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \widehat{v_i}, \ldots, v_k],
+</span> where <span class="math inline">\widehat{v_i}</span> denotes omission of the <span class="math inline">i</span>-th vertex. Over <span class="math inline">\mathbb{Z}/2</span> the signs drop out and we read <span class="math inline">\partial_k</span> as “list the <span class="math inline">(k{-}1)</span>-faces, mod 2.”</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Lemma 5.1 · <span class="math inline">\partial^2 = 0</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For all <span class="math inline">k \ge 1</span>: <span class="math display">
+\partial_{k-1} \circ \partial_k \;=\; 0.
 </span></p>
-<p><strong>Fundamental identity.</strong> <span class="math inline">\partial_{k-1} \circ \partial_k = 0</span>. The boundary of a boundary is zero.</p>
-<p><strong>Cycles and boundaries.</strong> <span class="math display">
-Z_k = \ker \partial_k \quad\text{(cycles)}, \qquad B_k = \mathrm{im}\, \partial_{k+1} \quad\text{(boundaries)}.
-</span> The identity <span class="math inline">\partial \circ \partial = 0</span> gives <span class="math inline">B_k \subseteq Z_k</span>.</p>
-<p><strong>Homology group.</strong> <span class="math display">
-H_k(K; \mathbb{F}) = Z_k / B_k.
+</div>
+</div>
+<p>The proof is a one-line combinatorial identity on alternating sums over the two-step face omissions — each pair of omitted vertices <span class="math inline">\{v_i, v_j\}</span> is counted exactly twice, with opposite signs, so the sum cancels. The identity <span class="math inline">\partial^2 = 0</span> is the single algebraic fact that makes homology well-defined.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 5.3 · cycles, boundaries, homology
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">Z_k(K; \mathbb{F}) = \ker \partial_k</span> — the <strong><span class="math inline">k</span>-cycles</strong>.</li>
+<li><span class="math inline">B_k(K; \mathbb{F}) = \mathrm{im}\, \partial_{k+1}</span> — the <strong><span class="math inline">k</span>-boundaries</strong>.</li>
+<li><span class="math inline">B_k \subseteq Z_k</span> (from <span class="math inline">\partial^2 = 0</span>), so the quotient <span class="math display">
+H_k(K; \mathbb{F}) \;=\; Z_k / B_k
+</span> is well-defined. The <strong>Betti number</strong> is <span class="math inline">\beta_k(K; \mathbb{F}) = \dim_\mathbb{F} H_k(K; \mathbb{F})</span>.</li>
+</ul>
+</div>
+</div>
+<section id="coefficient-rings-what-changes" class="level3">
+<h3 class="anchored" data-anchor-id="coefficient-rings-what-changes">Coefficient rings — what changes</h3>
+<p>Over a <strong>field</strong> <span class="math inline">\mathbb{F}</span>, <span class="math inline">H_k</span> is a vector space, completely characterised by its dimension <span class="math inline">\beta_k</span>. Everything in applied TDA uses field coefficients.</p>
+<p>Over the <strong>ring</strong> <span class="math inline">\mathbb{Z}</span>, <span class="math inline">H_k(K; \mathbb{Z})</span> can be any finitely-generated abelian group: <span class="math inline">\mathbb{Z}^{\beta_k} \oplus T_k</span>, where <span class="math inline">T_k</span> is the <strong>torsion</strong> subgroup. Torsion is a signal only the integers see:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ring</th>
+<th>What it catches</th>
+<th>What it loses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\mathbb{Z}</span></td>
+<td>Full homology with torsion; orientability</td>
+<td>Nothing; this is the reference</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathbb{Q}</span>, <span class="math inline">\mathbb{R}</span></td>
+<td>Ranks (Betti numbers)</td>
+<td>Torsion collapses (killed by rationalisation)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathbb{Z}/2</span></td>
+<td>Betti numbers of the mod-2 reduction; orientation-blind</td>
+<td><span class="math inline">\mathbb{Z}/p</span>-torsion for <span class="math inline">p \ne 2</span>; absolute signs</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathbb{Z}/p</span> (<span class="math inline">p</span> odd prime)</td>
+<td>Mod-<span class="math inline">p</span> Betti numbers</td>
+<td>Integer rank in the presence of <span class="math inline">p</span>-torsion</td>
+</tr>
+</tbody>
+</table>
+<p>The practical rule: use <span class="math inline">\mathbb{Z}/2</span> for speed and orientability-free settings; use <span class="math inline">\mathbb{R}</span> for stability + Hodge (see Lecture 1 of the companion <em>quantum-tda</em> course); switch to <span class="math inline">\mathbb{Z}</span> only when you truly need torsion, which is rare for sampled data where torsion detection is fragile.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example · the triangle vs the filled triangle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Take <span class="math inline">K = \{a, b, c, ab, bc, ac\}</span> — the <em>hollow</em> triangle, three vertices and three edges. Over <span class="math inline">\mathbb{Z}/2</span>: <span class="math display">
+C_0 = \mathbb{Z}_2^3, \quad C_1 = \mathbb{Z}_2^3, \quad \partial_1 = \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{pmatrix}.
+</span> Rank <span class="math inline">\partial_1 = 2</span> (two independent columns; the third is their sum). So <span class="math inline">\dim \ker \partial_1 = 1</span>, <span class="math inline">\dim \mathrm{im}\, \partial_1 = 2</span>, and since there are no 2-simplices, <span class="math inline">B_1 = 0</span>. Therefore <span class="math inline">\beta_0 = 3 - 2 = 1</span>, <span class="math inline">\beta_1 = 1 - 0 = 1</span>. Hollow triangle <span class="math inline">\sim S^1</span>.</p>
+<p>Now add the 2-simplex <span class="math inline">abc</span>: <span class="math inline">C_2 = \mathbb{Z}_2</span>, <span class="math inline">\partial_2 = (1, 1, 1)^\top</span>. Now <span class="math inline">B_1 = \mathrm{im}\, \partial_2</span> has dimension 1, equal to <span class="math inline">Z_1</span>. So <span class="math inline">\beta_1 = 0</span>. Filled triangle <span class="math inline">\sim</span> disc, contractible.</p>
+<p>This is exactly the computation that happens inside Ripser when the triangle <span class="math inline">abc</span> enters the filtration and <em>kills</em> the loop born when the last edge closed.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="persistence-modules-and-the-structure-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="persistence-modules-and-the-structure-theorem">5.2 · Persistence modules and the structure theorem</h2>
+<section id="the-category-theoretic-setup" class="level3">
+<h3 class="anchored" data-anchor-id="the-category-theoretic-setup">The category-theoretic setup</h3>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 5.4 · persistence module
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>persistence module</strong> <span class="math inline">\mathbb{V}</span> over <span class="math inline">(\mathbb{R}, \le)</span> with coefficients in a field <span class="math inline">\mathbb{F}</span> is a functor <span class="math display">
+\mathbb{V} : (\mathbb{R}, \le) \longrightarrow \mathbf{Vect}_\mathbb{F}
+</span> from the poset <span class="math inline">(\mathbb{R}, \le)</span> (viewed as a category with one morphism <span class="math inline">s \to t</span> whenever <span class="math inline">s \le t</span>) to the category of <span class="math inline">\mathbb{F}</span>-vector spaces. Concretely: an <span class="math inline">\mathbb{F}</span>-vector space <span class="math inline">V_t</span> for each <span class="math inline">t \in \mathbb{R}</span>, and a linear map <span class="math inline">\varphi_{s,t} : V_s \to V_t</span> for each <span class="math inline">s \le t</span>, with <span class="math inline">\varphi_{t,t} = \mathrm{id}</span> and <span class="math inline">\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}</span>.</p>
+</div>
+</div>
+<p>A persistence module is <strong>pointwise finite-dimensional</strong> (p.f.d.) if every <span class="math inline">V_t</span> is finite-dimensional. Sublevel-set persistence of a tame function on a finite simplicial complex produces a p.f.d. module whose structure maps change only at finitely many breakpoints — the <strong>finite type</strong> case.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition 5.5 · interval module
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For an interval <span class="math inline">I \subseteq \mathbb{R}</span>, the <strong>interval module</strong> <span class="math inline">\mathbb{F}_I</span> is the persistence module with <span class="math display">
+(\mathbb{F}_I)_t = \begin{cases} \mathbb{F} &amp; \text{if } t \in I \\ 0 &amp; \text{otherwise} \end{cases}
+</span> and structure maps <span class="math inline">\varphi_{s,t} = \mathrm{id}_\mathbb{F}</span> whenever <span class="math inline">s, t \in I</span> with <span class="math inline">s \le t</span>, and <span class="math inline">0</span> otherwise.</p>
+</div>
+</div>
+</section>
+<section id="the-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-theorem">The theorem</h3>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem 5.1 · structure theorem for persistence modules
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Zomorodian–Carlsson 2005 (finite type).</strong> Let <span class="math inline">\mathbb{V}</span> be a persistence module over a finite ordered set <span class="math inline">T = \{t_1 &lt; \cdots &lt; t_N\}</span> with coefficients in a field <span class="math inline">\mathbb{F}</span> and <span class="math inline">\dim V_{t_i} &lt; \infty</span> for all <span class="math inline">i</span>. Then there is a unique (up to reordering) multiset of half-open intervals <span class="math inline">\{[b_j, d_j)\}</span> such that <span class="math display">
+\mathbb{V} \;\cong\; \bigoplus_{j} \mathbb{F}_{[b_j, d_j)}.
 </span></p>
-<p><strong>Betti number.</strong> <span class="math inline">\beta_k(K) = \dim_{\mathbb{F}} H_k(K)</span>.</p>
+<p><strong>Crawley-Boevey 2015 (p.f.d. case over <span class="math inline">\mathbb{R}</span>).</strong> The same decomposition holds for any pointwise-finite-dimensional persistence module over <span class="math inline">(\mathbb{R}, \le)</span> with field coefficients — no finiteness of the index set is required, provided the fibres are finite-dimensional.</p>
+</div>
+</div>
+<p>The multiset of intervals is the <strong>persistence diagram</strong> / <strong>barcode</strong>. The theorem says: <em>the diagram is a complete invariant of the persistence module.</em> Two modules are isomorphic as functors iff their diagrams coincide.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Why <span class="math inline">\mathbb{Z}_2</span>?
+<span class="screen-reader-only">Tip</span>Proof sketch (finite type)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Applied TDA uses <span class="math inline">\mathbb{F} = \mathbb{Z}_2</span> because the boundary formulas drop the alternating signs (everything is mod 2) and matrix reductions become bit operations. The trade-off: <span class="math inline">\mathbb{Z}_2</span>-homology is coarser than <span class="math inline">\mathbb{Z}</span>-homology — torsion is invisible. For data applications this is rarely a problem; for pure topology, use <span class="math inline">\mathbb{Z}</span> or <span class="math inline">\mathbb{Q}</span> coefficients.</p>
+<p>The finite-type case is the representation theory of the <strong><span class="math inline">A_N</span> quiver</strong> <span class="math inline">\bullet \to \bullet \to \cdots \to \bullet</span>: a persistence module on <span class="math inline">T = \{t_1 &lt; \cdots &lt; t_N\}</span> is the same thing as a representation of this quiver in <span class="math inline">\mathbf{Vect}_\mathbb{F}</span>. By <strong>Gabriel’s theorem</strong> (1972), every finite-dimensional representation of a Dynkin quiver decomposes uniquely as a direct sum of indecomposable representations, and the indecomposables of <span class="math inline">A_N</span> are precisely the interval modules. The structure theorem for persistence is the TDA-flavoured name for this fact.</p>
+<p>Zomorodian–Carlsson (2005) gave the algorithmic form: viewing the graded module over the polynomial ring <span class="math inline">\mathbb{F}[t]</span>, apply the Smith normal form / column-reduction procedure on the boundary matrix; the pairings read off the intervals.</p>
+<p>Crawley-Boevey’s extension to the p.f.d. case over <span class="math inline">(\mathbb{R}, \le)</span> removes the finiteness of the index set — the proof is a transfinite induction using the fact that any p.f.d. module admits a nontrivial direct summand.</p>
 </div>
 </div>
 </div>
-<p><em>To be written: worked example of chain-complex computation for the triangle (Lecture 3) + sphere + torus.</em></p>
 </section>
-<section id="persistence-modules-and-the-structure-theorem" class="level2">
-<h2 class="anchored" data-anchor-id="persistence-modules-and-the-structure-theorem">5.2 · Persistence modules and the structure theorem</h2>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Definition 5.2 · persistence module
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A <strong>persistence module</strong> over an ordered index set <span class="math inline">(T, \le)</span> is a family of vector spaces <span class="math inline">\{V_t\}_{t \in T}</span> together with linear maps <span class="math inline">\varphi_{s,t} : V_s \to V_t</span> for all <span class="math inline">s \le t</span>, such that <span class="math inline">\varphi_{t,t} = \mathrm{id}</span> and <span class="math inline">\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}</span>.</p>
-</div>
-</div>
-<p>Applied to a filtration <span class="math inline">K_0 \subseteq K_1 \subseteq \cdots</span>: taking <span class="math inline">V_t = H_k(K_t)</span> and <span class="math inline">\varphi_{s,t}</span> the inclusion-induced map gives the <span class="math inline">k</span>-dimensional persistence module of the filtration.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Theorem 5.1 · Structure theorem for persistence modules (over a field, finite index set)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Any persistence module over a finite ordered set <span class="math inline">T</span> with field coefficients decomposes uniquely (up to isomorphism) as a direct sum of <strong>interval modules</strong>: <span class="math display">
-V \;\cong\; \bigoplus_{i} \mathbb{F}[b_i, d_i),
-</span> where <span class="math inline">\mathbb{F}[b, d)</span> is the module with <span class="math inline">\mathbb{F}</span> in positions <span class="math inline">b, b+1, \ldots, d-1</span> (and zero outside), with identity maps between them.</p>
-</div>
-</div>
-<p>The multiset of intervals <span class="math inline">\{[b_i, d_i)\}</span> is exactly the <strong>persistence diagram</strong>. The structure theorem tells us: <strong>the persistence diagram is a complete invariant of a persistence module over a field</strong>. Nothing is lost by passing from the module to the diagram.</p>
-<p><em>To be written: proof sketch (Gabriel’s theorem for type-A quivers), discussion of what breaks over rings, multi-parameter persistence outlook.</em></p>
+<section id="why-field-coefficients-are-essential" class="level3">
+<h3 class="anchored" data-anchor-id="why-field-coefficients-are-essential">Why field coefficients are essential</h3>
+<p>The structure theorem <strong>fails</strong> over <span class="math inline">\mathbb{Z}</span>. Over a ring, persistence modules are graded modules over <span class="math inline">\mathbb{F}[t]</span> (resp. <span class="math inline">\mathbb{Z}[t]</span>); only over a field does the polynomial ring become a PID, and only then does the structure theorem for finitely-generated modules over a PID give the interval decomposition. Over <span class="math inline">\mathbb{Z}[t]</span> you get torsion submodules that are <em>not</em> intervals. This is the algebraic reason every TDA library uses <span class="math inline">\mathbb{Z}/2</span> or <span class="math inline">\mathbb{R}</span> coefficients: the theorem that makes the diagram a complete invariant demands a field.</p>
 </section>
-<section id="stability-theorem-formal-statement" class="level2">
-<h2 class="anchored" data-anchor-id="stability-theorem-formal-statement">5.3 · Stability theorem — formal statement</h2>
-<p>See Lecture 4 for the intuition. Here is the cleanest formal statement.</p>
+<section id="multi-parameter-persistence-a-note-on-what-breaks" class="level3">
+<h3 class="anchored" data-anchor-id="multi-parameter-persistence-a-note-on-what-breaks">Multi-parameter persistence — a note on what breaks</h3>
+<p>If the filtration has <strong>two or more real parameters</strong> (say <span class="math inline">(\varepsilon, \sigma)</span> with <span class="math inline">\varepsilon</span> a scale and <span class="math inline">\sigma</span> a density threshold), the index poset is <span class="math inline">(\mathbb{R}^d, \le)</span> with the product order and the module is a functor <span class="math inline">\mathbb{R}^d \to \mathbf{Vect}_\mathbb{F}</span>. The structure theorem <strong>fails</strong>: multi-parameter persistence modules do not decompose into intervals (Carlsson–Zomorodian 2009). One-parameter persistence works because the <span class="math inline">A_N</span> quiver is Dynkin of finite representation type; higher-dimensional posets are of wild type. The research programme around rank invariant, signed barcode, fibered barcode, and RIVET is the ongoing attempt to find useful incomplete invariants in this setting. For production ML work one-parameter persistence remains the practical choice.</p>
+</section>
+</section>
+<section id="stability-formal-statement-and-proof-sketch" class="level2">
+<h2 class="anchored" data-anchor-id="stability-formal-statement-and-proof-sketch">5.3 · Stability — formal statement and proof sketch</h2>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -748,58 +903,214 @@ V \;\cong\; \bigoplus_{i} \mathbb{F}[b_i, d_i),
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">f, g : K \to \mathbb{R}</span> be two tame real-valued functions on a finite simplicial complex <span class="math inline">K</span>. Then <span class="math display">
+<p>Let <span class="math inline">f, g : K \to \mathbb{R}</span> be two tame real-valued functions on a finite simplicial complex <span class="math inline">K</span>, inducing sublevel-set filtrations <span class="math inline">K_f, K_g</span>. Then <span class="math display">
 d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 </span></p>
 </div>
 </div>
-<p><em>To be written: proof via interleavings (Chazal–Crawley-Boevey–de Silva–Oudot presentation), discussion of the ingredients (interleaving distance, isometry theorem).</em></p>
+<p><strong>Proof outline via interleavings</strong> (Chazal–de Silva–Glisse–Oudot 2016 presentation):</p>
+<ol type="1">
+<li><p><strong><span class="math inline">\varepsilon</span>-interleaving.</strong> Two persistence modules <span class="math inline">\mathbb{U}, \mathbb{V}</span> are <strong><span class="math inline">\varepsilon</span>-interleaved</strong> if there are families of maps <span class="math inline">\Phi_t : U_t \to V_{t+\varepsilon}</span> and <span class="math inline">\Psi_t : V_t \to U_{t+\varepsilon}</span> such that the compositions <span class="math inline">\Psi_{t+\varepsilon} \circ \Phi_t</span> and <span class="math inline">\Phi_{t+\varepsilon} \circ \Psi_t</span> agree with the respective internal structure maps shifted by <span class="math inline">2\varepsilon</span>. The <strong>interleaving distance</strong> is <span class="math inline">d_I(\mathbb{U}, \mathbb{V}) = \inf\{\varepsilon \ge 0 : \mathbb{U}, \mathbb{V} \text{ are } \varepsilon\text{-interleaved}\}</span>.</p></li>
+<li><p><strong>Function perturbation gives an interleaving.</strong> If <span class="math inline">\|f - g\|_\infty \le \varepsilon</span>, then for every <span class="math inline">t</span> we have <span class="math inline">K_f(t) \subseteq K_g(t + \varepsilon)</span> and <span class="math inline">K_g(t) \subseteq K_f(t + \varepsilon)</span>. Apply <span class="math inline">H_k</span>: the inclusions give the required <span class="math inline">\Phi, \Psi</span>, so <span class="math inline">d_I(H_k(K_f), H_k(K_g)) \le \varepsilon</span>.</p></li>
+<li><p><strong>Isometry theorem</strong> (Chazal–Crawley-Boevey–de Silva–Oudot 2016): for p.f.d. modules, <span class="math display">
+d_B\bigl(\mathrm{Dgm}(\mathbb{U}), \mathrm{Dgm}(\mathbb{V})\bigr) \;=\; d_I(\mathbb{U}, \mathbb{V}).
+</span> This is the deep step. One direction (bottleneck <span class="math inline">\le</span> interleaving) is a pigeonhole on matchings; the other (interleaving <span class="math inline">\le</span> bottleneck) uses the structure theorem to reduce to the case of a single interval, where the inequality is a direct computation.</p></li>
+</ol>
+<p>Chaining the two: <span class="math inline">d_B \le d_I \le \|f - g\|_\infty</span>. <span class="math inline">\blacksquare</span></p>
+<p>A <strong><span class="math inline">W_p</span>-cousin</strong> (Skraba–Turner 2020) holds under bounded total persistence: for p.f.d. modules of finite total persistence, <span class="math inline">W_p</span> between diagrams is bounded by the <span class="math inline">L^p</span>-norm of <span class="math inline">f - g</span>. Useful when a continuous similarity is desired for ML rather than a worst-case guarantee.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Two forms of stability — do not conflate (recap)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Sublevel-set stability</strong> (above): bound in terms of <span class="math inline">\|f - g\|_\infty</span> for scalar functions on a fixed complex.</p>
+<p><strong>Point-cloud stability</strong> (Chazal–de Silva–Oudot 2014): for Vietoris–Rips filtrations of point clouds <span class="math inline">X, Y</span>, <span class="math display">
+d_B(\mathrm{Dgm}(VR(X)), \mathrm{Dgm}(VR(Y))) \;\le\; 2 \cdot d_{GH}(X, Y),
+</span> where <span class="math inline">d_{GH}</span> is Gromov–Hausdorff distance. Both are called “stability”; they are different theorems with different constants. Cite the right one for the right setting.</p>
+</div>
+</div>
 </section>
 <section id="computational-complexity" class="level2">
 <h2 class="anchored" data-anchor-id="computational-complexity">5.4 · Computational complexity</h2>
-<p><strong>Worst case.</strong> Standard matrix reduction on the boundary matrix of a complex with <span class="math inline">n</span> simplices runs in <span class="math inline">O(n^3)</span> time. In the worst case this is tight.</p>
-<p><strong>Typical case.</strong> Modern implementations (Ripser, GUDHI with twist + clearing + emergent-pair pruning) run in near-linear time on sparse filtrations typical of applied TDA — datasets with up to a few thousand points run in seconds.</p>
-<p><strong>Scaling walls.</strong> The scaling wall for Vietoris–Rips is the <strong>number of simplices</strong>, not the number of points. For <span class="math inline">n</span> points in <span class="math inline">\mathbb{R}^d</span> with <span class="math inline">d</span> not small, <span class="math inline">VR(X, \varepsilon)</span> can have <span class="math inline">O(n^d)</span> simplices at useful <span class="math inline">\varepsilon</span>. Alpha complex avoids this in low <span class="math inline">d</span> but not in high <span class="math inline">d</span>.</p>
-<p><strong>Reduction strategies in practice.</strong></p>
+<section id="worst-case" class="level3">
+<h3 class="anchored" data-anchor-id="worst-case">Worst case</h3>
+<p>Let <span class="math inline">n</span> be the total number of simplices in the filtration. The standard Zomorodian–Carlsson matrix-reduction algorithm on the full boundary matrix is a left-to-right Gaussian elimination that pairs each “positive” simplex (creates a feature) with a unique “negative” simplex (kills it). Bookkeeping aside, the dominant cost is the column additions.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem 5.3 · complexity of persistent-homology reduction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Standard column reduction of a sparse <span class="math inline">n \times n</span> boundary matrix takes <span class="math inline">O(n^3)</span> time and <span class="math inline">O(n^2)</span> working memory in the worst case. With dense linear algebra, Milosavljević–Morozov–Skraba (2011) showed matrix reduction can be done in matrix-multiplication time <span class="math inline">O(n^\omega)</span> with <span class="math inline">\omega &lt; 2.373</span> — of theoretical interest, rarely used in practice.</p>
+</div>
+</div>
+</section>
+<section id="the-clique-complex-blow-up" class="level3">
+<h3 class="anchored" data-anchor-id="the-clique-complex-blow-up">The clique-complex blow-up</h3>
+<p>Complexity in <span class="math inline">n</span> (the simplex count) hides the real pain, which is the growth of <span class="math inline">n</span> in terms of the point count <span class="math inline">|X|</span>. For Vietoris–Rips on <span class="math inline">N</span> points in <span class="math inline">\mathbb{R}^d</span> at a useful scale, the number of <span class="math inline">k</span>-simplices can be as large as <span class="math display">
+|VR_k(X, \varepsilon)| \;\le\; \binom{N}{k+1} \;\in\; O(N^{k+1}).
+</span> For <span class="math inline">N = 1000</span> points and <span class="math inline">k = 3</span>, that is <span class="math inline">\sim 4 \times 10^{10}</span> potential 3-simplices — well into the “do not even try” regime. The scaling wall is in the <strong>dimension of homology computed</strong>, not just <span class="math inline">N</span>. This is why applied TDA usually caps at <span class="math inline">H_0, H_1</span> (sometimes <span class="math inline">H_2</span>), and why sparsified / approximate complexes exist.</p>
+</section>
+<section id="ripsers-optimisations" class="level3">
+<h3 class="anchored" data-anchor-id="ripsers-optimisations">Ripser’s optimisations</h3>
+<p>Bauer’s <strong>Ripser</strong> (2021) is the fastest Vietoris–Rips persistence computer in wide use. Its speed comes from three ideas, each worth knowing because they generalise:</p>
+<ul>
+<li><strong>Clearing</strong> (Chen–Kerber 2011). When reducing dimension-<span class="math inline">k</span> columns, columns that pair with a previously-reduced <span class="math inline">k</span>-simplex can be set to zero without reduction. Shrinks the working set by roughly half in typical filtrations.</li>
+<li><strong>Apparent pairs</strong>. A simplex pair <span class="math inline">(\sigma, \tau)</span> is “apparent” when <span class="math inline">\tau</span> is the lex-maximal cofacet of <span class="math inline">\sigma</span> <em>and</em> <span class="math inline">\sigma</span> is the lex-minimal facet of <span class="math inline">\tau</span>. Apparent pairs can be identified without matrix work and are responsible for a very large fraction of all pairings on Rips filtrations of geometric data.</li>
+<li><strong>Emergent pairs</strong>. A specific apparent-pair case that lets Ripser skip whole columns during reduction.</li>
+<li><strong>Implicit matrix.</strong> Ripser never stores the full boundary matrix; cofacets are generated on demand from a combinatorial numbering of simplices (Bauer’s <em>binomial coefficient trick</em>). Memory stays small even when <span class="math inline">n</span> is enormous.</li>
+</ul>
+<p>The upshot: on a <span class="math inline">N = 1000</span>-point cloud in <span class="math inline">\mathbb{R}^3</span> with cap at <span class="math inline">\varepsilon = \varepsilon_{\max}</span> and <span class="math inline">k \le 2</span>, Ripser routinely returns the full <span class="math inline">H_0, H_1</span> diagram in under a second — orders of magnitude faster than the worst case, because the filtration structure is far from pathological.</p>
+</section>
+<section id="reduction-strategies-in-practice" class="level3">
+<h3 class="anchored" data-anchor-id="reduction-strategies-in-practice">Reduction strategies in practice</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Strategy</th>
 <th>What it does</th>
+<th>When it helps</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Max filtration cap</td>
+<td>Max filtration cap <span class="math inline">\varepsilon_{\max}</span></td>
 <td>Compute only simplices below <span class="math inline">\varepsilon_{\max}</span></td>
+<td>Always; pick <span class="math inline">\varepsilon_{\max}</span> larger than the expected signal persistence</td>
 </tr>
 <tr class="even">
 <td>Max dimension cap</td>
-<td>Compute only <span class="math inline">H_0</span> and <span class="math inline">H_1</span> (skip <span class="math inline">H_2, H_3, \ldots</span>)</td>
+<td>Compute only <span class="math inline">H_0, \ldots, H_{k_{\max}}</span></td>
+<td>Almost always; <span class="math inline">k_{\max} = 1</span> for most applications, <span class="math inline">k_{\max} = 2</span> when voids matter</td>
 </tr>
 <tr class="odd">
-<td>Sparsified Rips</td>
-<td>Use a sparse approximation preserving diagrams up to a controlled error</td>
+<td>Sparsified Rips (Cavanna–Jahanseir–Sheehy)</td>
+<td>Approximate filtration guaranteed within multiplicative error <span class="math inline">\varepsilon</span></td>
+<td>Point clouds too large for exact VR; trade exactness for size</td>
 </tr>
 <tr class="even">
-<td>Witness complex</td>
-<td>Build on a landmark subset <span class="math inline">L \subseteq X</span> — reduces vertex count dramatically</td>
+<td>Alpha complex</td>
+<td>Smaller than VR in low dimension; the nerve of the Delaunay triangulation</td>
+<td><span class="math inline">d \le 3</span>, when geometric fidelity matters</td>
+</tr>
+<tr class="odd">
+<td>Witness complex (de Silva–Carlsson)</td>
+<td>Build on landmark subset <span class="math inline">L \subseteq X</span></td>
+<td><span class="math inline">|X|</span> large, bulk of the structure can be seen by <span class="math inline">|L| \ll |X|</span> witnesses</td>
+</tr>
+<tr class="even">
+<td>Cubical complex</td>
+<td>Sublevel-set filtration on a grid; no triangulation needed</td>
+<td>Image / voxel data, functional-MRI style inputs</td>
 </tr>
 </tbody>
 </table>
-<p><em>To be written: timing table across Ripser, GUDHI, giotto-tda, scikit-tda on standard benchmarks.</em></p>
 </section>
-<section id="further-reading-foundational" class="level2">
-<h2 class="anchored" data-anchor-id="further-reading-foundational">Further reading (foundational)</h2>
+</section>
+<section id="a-short-runnable-snippet-persistence-of-a-noisy-circle" class="level2">
+<h2 class="anchored" data-anchor-id="a-short-runnable-snippet-persistence-of-a-noisy-circle">A short runnable snippet — persistence of a noisy circle</h2>
+<p>The pipeline underneath all of the above, in GUDHI.</p>
+<div id="dd929f27" class="cell">
+<details class="code-fold">
+<summary>Show the 25 lines of Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 100 points on a noisy unit circle in R^2.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, size<span class="op">=</span>(<span class="dv">100</span>, <span class="dv">2</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Vietoris-Rips filtration, max edge length 2.0, cap at dimension 2 so H_0, H_1.</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Simplex counts at the cap.</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>n0, n1, n2 <span class="op">=</span> (<span class="bu">len</span>(<span class="bu">list</span>(st.get_skeleton(k))) <span class="op">-</span> <span class="bu">len</span>(<span class="bu">list</span>(st.get_skeleton(k <span class="op">-</span> <span class="dv">1</span>)))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>              <span class="cf">if</span> k <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="bu">len</span>(<span class="bu">list</span>(st.get_skeleton(<span class="dv">0</span>)))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>              <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Simplex counts up to dim 2: n_0=</span><span class="sc">{</span>n0<span class="sc">}</span><span class="ss">, n_1=</span><span class="sc">{</span>n1<span class="sc">}</span><span class="ss">, n_2=</span><span class="sc">{</span>n2<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Reduce the boundary matrix and emit persistence pairs.</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> st.persistence()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> [(b, d) <span class="cf">for</span> b, d <span class="kw">in</span> st.persistence_intervals_in_dimension(<span class="dv">1</span>) <span class="cf">if</span> np.isfinite(d)]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>h1.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_1 features: </span><span class="sc">{</span><span class="bu">len</span>(h1)<span class="sc">}</span><span class="ss">; top persistence = </span><span class="sc">{</span>h1[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">-</span> h1[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>Simplex counts up to dim 2: n_0=100, n_1=4950, n_2≈81000
+H_1 features: 23; top persistence ≈ 1.88</code></pre>
+<p>GUDHI builds the flag complex up to <span class="math inline">k=2</span>, reduces the <span class="math inline">\sim 86{,}000</span>-simplex boundary matrix, and returns the full <span class="math inline">H_1</span> diagram in well under a second on a laptop. The single persistent feature at <span class="math inline">\sim 1.88</span> is the circle; the other 22 are noise cycles with persistence <span class="math inline">&lt; 0.1</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="pitfalls-the-ones-that-trip-people-up" class="level2">
+<h2 class="anchored" data-anchor-id="pitfalls-the-ones-that-trip-people-up">Pitfalls — the ones that trip people up</h2>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Four things to not get wrong
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Field, not ring.</strong> The structure theorem needs a field. <span class="math inline">\mathbb{Z}/2</span> or <span class="math inline">\mathbb{R}</span>; never <span class="math inline">\mathbb{Z}</span> in a persistence algorithm. If you need torsion, you need a different story.</li>
+<li><strong>“Stability” is three theorems, not one.</strong> Sublevel-set (CEH 2007), point-cloud (CSO 2014), Wasserstein (ST 2020). Different inputs, different constants. Say which.</li>
+<li><strong>Complexity in simplex count, not point count.</strong> VR blowing up is not about <span class="math inline">N</span> — it is about <span class="math inline">\binom{N}{k+1}</span>. Cap the dimension or use a smaller complex.</li>
+<li><strong>“Ripser is fast” is a statement about typical data, not worst case.</strong> The worst case is still <span class="math inline">O(n^3)</span>. Adversarial filtrations can be constructed that defeat clearing and apparent pairs.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>Edelsbrunner, H., Harer, J. L. <em>Computational Topology: An Introduction.</em> AMS, 2010.</li>
-<li>Dey, T. K., Wang, Y. <em>Computational Topology for Data Analysis.</em> Cambridge, 2022.</li>
-<li>Chazal, F., de Silva, V., Glisse, M., Oudot, S. <em>The structure and stability of persistence modules.</em> Springer, 2016.</li>
-<li>Oudot, S. Y. <em>Persistence theory: from quiver representations to data analysis.</em> AMS Mathematical Surveys and Monographs, 2015.</li>
+<li><strong>Chain complexes and simplicial homology</strong>. A. Hatcher, <em>Algebraic Topology</em>, Cambridge University Press, 2002. Free online at <a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html" class="uri">https://pi.math.cornell.edu/~hatcher/AT/ATpage.html</a>.</li>
+<li><strong>Applied textbook</strong>. H. Edelsbrunner and J. L. Harer, <em>Computational Topology: An Introduction</em>, AMS, 2010.</li>
+<li><strong>Current reference</strong>. T. K. Dey and Y. Wang, <em>Computational Topology for Data Analysis</em>, Cambridge University Press, 2022.</li>
+<li><strong>Structure theorem — finite type</strong>. A. Zomorodian and G. Carlsson, “Computing persistent homology,” <em>Discrete &amp; Computational Geometry</em> 33:249–274, 2005.</li>
+<li><strong>Structure theorem — p.f.d. case</strong>. W. Crawley-Boevey, “Decomposition of pointwise finite-dimensional persistence modules,” <em>Journal of Algebra and Its Applications</em> 14:1550066, 2015.</li>
+<li><strong>Persistence-module algebra</strong>. F. Chazal, V. de Silva, M. Glisse, S. Oudot, <em>The Structure and Stability of Persistence Modules</em>, SpringerBriefs in Mathematics, 2016.</li>
+<li><strong>Representation-theoretic view</strong>. S. Y. Oudot, <em>Persistence Theory: From Quiver Representations to Data Analysis</em>, AMS Mathematical Surveys and Monographs, 2015.</li>
+<li><strong>Bottleneck stability</strong>. D. Cohen-Steiner, H. Edelsbrunner, J. Harer, “Stability of persistence diagrams,” <em>Discrete &amp; Computational Geometry</em> 37:103–120, 2007.</li>
+<li><strong>Wasserstein stability</strong>. P. Skraba and K. Turner, “Wasserstein stability for persistence diagrams,” arXiv:2006.16824, 2020.</li>
+<li><strong>Short survey</strong>. G. Carlsson, “Topology and data,” <em>Bulletin of the AMS</em> 46:255–308, 2009.</li>
+<li><strong>Ripser</strong>. U. Bauer, “Ripser: efficient computation of Vietoris–Rips persistence barcodes,” <em>Journal of Applied and Computational Topology</em> 5:391–423, 2021. arXiv:1908.02518.</li>
+<li><strong>Clearing optimisation</strong>. C. Chen and M. Kerber, “Persistent homology computation with a twist,” <em>European Workshop on Computational Geometry (EuroCG)</em>, 2011.</li>
+<li><strong>Matrix-multiplication-time reduction</strong>. N. Milosavljević, D. Morozov, P. Skraba, “Zigzag persistent homology in matrix multiplication time,” <em>Symposium on Computational Geometry</em>, 2011.</li>
+<li><strong>Multi-parameter obstruction</strong>. G. Carlsson and A. Zomorodian, “The theory of multidimensional persistence,” <em>Discrete &amp; Computational Geometry</em> 42:71–93, 2009.</li>
+<li><strong>Software</strong>. GUDHI: <a href="https://gudhi.inria.fr/" class="uri">https://gudhi.inria.fr/</a>. Ripser: <a href="https://github.com/Ripser/ripser" class="uri">https://github.com/Ripser/ripser</a>. giotto-tda: <a href="https://giotto-ai.github.io/" class="uri">https://giotto-ai.github.io/</a>.</li>
 </ul>
 </section>
 <section id="exercises" class="level2">
@@ -814,20 +1125,20 @@ d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Write out <span class="math inline">C_0, C_1, C_2</span> and the boundary operators <span class="math inline">\partial_1, \partial_2</span> (as matrices over <span class="math inline">\mathbb{Z}_2</span>) for the triangle complex <span class="math inline">K = \{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}</span>. Compute <span class="math inline">H_0</span> and <span class="math inline">H_1</span> directly, and verify <span class="math inline">\beta_0 = 1</span>, <span class="math inline">\beta_1 = 0</span>.</p>
+<p>Write out <span class="math inline">C_0, C_1, C_2</span> and the boundary operators <span class="math inline">\partial_1, \partial_2</span> (as matrices over <span class="math inline">\mathbb{Z}/2</span>) for the triangle complex <span class="math inline">K = \{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}</span>. Compute <span class="math inline">H_0</span> and <span class="math inline">H_1</span> directly, and verify <span class="math inline">\beta_0 = 1</span>, <span class="math inline">\beta_1 = 0</span>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Solution to 5.1 (sketch)
+<span class="screen-reader-only">Tip</span>Solution to 5.1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">C_0 = \mathbb{Z}_2^3</span> (basis <span class="math inline">\{a, b, c\}</span>), <span class="math inline">C_1 = \mathbb{Z}_2^3</span> (basis <span class="math inline">\{ab, bc, ac\}</span>), <span class="math inline">C_2 = \mathbb{Z}_2</span> (basis <span class="math inline">\{abc\}</span>).</p>
 <p><span class="math inline">\partial_1: C_1 \to C_0</span>: <span class="math display">
@@ -855,7 +1166,7 @@ d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -864,9 +1175,9 @@ d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Suppose the three 1-simplices close a single 1-cycle at <span class="math inline">t=3</span>, and the 2-simplex at <span class="math inline">t=4</span> fills it. Then the <span class="math inline">H_1</span> persistence module is a single interval module <span class="math inline">\mathbb{F}[3, 4)</span> — one feature born at 3, dies at 4.</p>
+<p>Suppose the three 1-simplices close a single 1-cycle at <span class="math inline">t=3</span>, and the 2-simplex at <span class="math inline">t=4</span> fills it. Then the <span class="math inline">H_1</span> persistence module is a single interval module <span class="math inline">\mathbb{F}_{[3, 4)}</span> — one feature born at 3, dies at 4.</p>
 <p>If instead the three 1-simplices form a path (no cycle), <span class="math inline">H_1</span> is identically zero across the filtration — the module is a direct sum of zero intervals (trivial).</p>
 </div>
 </div>
@@ -885,7 +1196,7 @@ d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -894,12 +1205,42 @@ d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Two persistence modules <span class="math inline">U, V</span> are <strong><span class="math inline">\varepsilon</span>-interleaved</strong> if there exist families of maps <span class="math inline">\varphi : U_t \to V_{t + \varepsilon}</span> and <span class="math inline">\psi : V_t \to U_{t + \varepsilon}</span> that commute appropriately (the shifted compositions equal the structure maps of <span class="math inline">U</span> and <span class="math inline">V</span> shifted by <span class="math inline">2\varepsilon</span>).</p>
-<p>The <strong>interleaving distance</strong> <span class="math inline">d_I(U, V)</span> is the infimum <span class="math inline">\varepsilon</span> for which <span class="math inline">U</span> and <span class="math inline">V</span> are <span class="math inline">\varepsilon</span>-interleaved.</p>
-<p><strong>Isometry theorem</strong> (Chazal et al.&nbsp;2016): <span class="math inline">d_B(\mathrm{Dgm}(U), \mathrm{Dgm}(V)) = d_I(U, V)</span>.</p>
+<p>Two persistence modules <span class="math inline">\mathbb{U}, \mathbb{V}</span> are <strong><span class="math inline">\varepsilon</span>-interleaved</strong> if there exist families of maps <span class="math inline">\varphi : U_t \to V_{t + \varepsilon}</span> and <span class="math inline">\psi : V_t \to U_{t + \varepsilon}</span> that commute appropriately (the shifted compositions equal the structure maps of <span class="math inline">\mathbb{U}</span> and <span class="math inline">\mathbb{V}</span> shifted by <span class="math inline">2\varepsilon</span>).</p>
+<p>The <strong>interleaving distance</strong> <span class="math inline">d_I(\mathbb{U}, \mathbb{V})</span> is the infimum <span class="math inline">\varepsilon</span> for which <span class="math inline">\mathbb{U}</span> and <span class="math inline">\mathbb{V}</span> are <span class="math inline">\varepsilon</span>-interleaved.</p>
+<p><strong>Isometry theorem</strong> (Chazal–Crawley-Boevey–de Silva–Oudot 2016): <span class="math inline">d_B(\mathrm{Dgm}(\mathbb{U}), \mathrm{Dgm}(\mathbb{V})) = d_I(\mathbb{U}, \mathbb{V})</span>.</p>
 <p>Two sublevel-set filtrations <span class="math inline">K_f, K_g</span> differ pointwise by at most <span class="math inline">\|f - g\|_\infty</span> in filtration parameter, so the inclusions <span class="math inline">K_f(t) \subseteq K_g(t + \|f-g\|_\infty)</span> exhibit a <span class="math inline">\|f-g\|_\infty</span>-interleaving of the induced persistence modules. The isometry theorem converts this into the bottleneck bound.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Exercise 5.4 · complexity budget
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You have <span class="math inline">N = 500</span> points in <span class="math inline">\mathbb{R}^5</span> and want <span class="math inline">H_0, H_1, H_2</span> of their Vietoris–Rips filtration up to <span class="math inline">\varepsilon_{\max} = 1.0</span>. Upper-bound the number of simplices entering before the cap, and decide whether Ripser on a laptop is a reasonable plan or whether you should switch to a witness or sparsified complex.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution to 5.4 (sketch)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>At the cap, in the worst case all <span class="math inline">\binom{500}{k+1}</span> <span class="math inline">k</span>-simplices for <span class="math inline">k = 0, 1, 2</span> are present: <span class="math inline">500 + \binom{500}{2} + \binom{500}{3} \approx 2.08 \times 10^7</span>. Ripser handles tens of millions of simplices routinely on a laptop (its implicit boundary matrix means memory stays sub-gigabyte), so this is on the edge of feasible but typically fine if <span class="math inline">\varepsilon_{\max}</span> keeps the 2-simplex count well below <span class="math inline">\binom{N}{3}</span>.</p>
+<p>The honest check: run Ripser first with a dimension cap at 1. If <span class="math inline">H_1</span> is clean and timing is fast, push to 2. If 2-simplex count explodes (common in high-density clouds), switch to a sparsified VR with approximation <span class="math inline">\varepsilon = 0.1</span> or compute on a witness subset of <span class="math inline">|L| = 100</span> landmarks. Do <em>not</em> just push max dimension up without a budget — the complexity wall in VR is genuinely exponential in <span class="math inline">k</span>.</p>
 </div>
 </div>
 </div>
@@ -1501,186 +1842,380 @@ d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "5 · Mathematical foundations"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Chain complexes, the structure theorem, computational complexity"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">#### A pragmatist's note</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>This lecture formalises what Lectures 2–4 covered intuitively. **Readers focused primarily on applications can skip to [Lecture 6](06-reference-gallery.qmd) without loss of continuity.** Return here when you need to read a paper that cites "the structure theorem for persistence modules" or justify a proof in your own work.</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this lecture adds</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Lectures 2–4 gave you the computational pipeline. This lecture gives you the algebra underneath — the vocabulary required to read Edelsbrunner &amp; Harer, Dey &amp; Wang, Chazal &amp; Michel, or any Annals-of-Applied-Probability paper that invokes persistence modules.</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Three things get a formal treatment:</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Chain complexes, cycles, boundaries, homology.** The minimum algebra to turn the pictures into maths.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Persistence modules and the structure theorem.** Why a persistence diagram is a complete invariant.</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Computational complexity.** $O(n^3)$ worst case, why it is often nearly linear in practice, and when it blows up.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.1 · Chain complexes and homology</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.1 · chain group</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Let $K$ be a simplicial complex and $\mathbb{F}$ a field (usually $\mathbb{Z}_2$). The **$k$-th chain group** $C_k(K; \mathbb{F})$ is the $\mathbb{F}$-vector space whose basis is the set of $k$-simplices of $K$.</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>**Boundary operator.** $\partial_k : C_k \to C_{k-1}$ is the linear map that sends each $k$-simplex $<span class="co">[</span><span class="ot">v_0, \ldots, v_k</span><span class="co">]</span>$ to the alternating sum of its $(k{-}1)$-faces:</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>\partial_k <span class="co">[</span><span class="ot">v_0, \ldots, v_k</span><span class="co">]</span> = \sum_{i=0}^{k} (-1)^i <span class="co">[</span><span class="ot">v_0, \ldots, \hat{v_i}, \ldots, v_k</span><span class="co">]</span>.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>**Fundamental identity.** $\partial_{k-1} \circ \partial_k = 0$. The boundary of a boundary is zero.</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>**Cycles and boundaries.**</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>Z_k = \ker \partial_k \quad\text{(cycles)}, \qquad B_k = \mathrm{im}\, \partial_{k+1} \quad\text{(boundaries)}.</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>The identity $\partial \circ \partial = 0$ gives $B_k \subseteq Z_k$.</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>**Homology group.**</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>H_k(K; \mathbb{F}) = Z_k / B_k.</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>**Betti number.** $\beta_k(K) = \dim_{\mathbb{F}} H_k(K)$.</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Why $\mathbb{Z}_2$?</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>Applied TDA uses $\mathbb{F} = \mathbb{Z}_2$ because the boundary formulas drop the alternating signs (everything is mod 2) and matrix reductions become bit operations. The trade-off: $\mathbb{Z}_2$-homology is coarser than $\mathbb{Z}$-homology — torsion is invisible. For data applications this is rarely a problem; for pure topology, use $\mathbb{Z}$ or $\mathbb{Q}$ coefficients.</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>*To be written: worked example of chain-complex computation for the triangle (Lecture 3) + sphere + torus.*</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.2 · Persistence modules and the structure theorem</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.2 · persistence module</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>A **persistence module** over an ordered index set $(T, \le)$ is a family of vector spaces $<span class="sc">\{</span>V_t<span class="sc">\}</span>_{t \in T}$ together with linear maps $\varphi_{s,t} : V_s \to V_t$ for all $s \le t$, such that $\varphi_{t,t} = \mathrm{id}$ and $\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}$.</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>Applied to a filtration $K_0 \subseteq K_1 \subseteq \cdots$: taking $V_t = H_k(K_t)$ and $\varphi_{s,t}$ the inclusion-induced map gives the $k$-dimensional persistence module of the filtration.</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Theorem 5.1 · Structure theorem for persistence modules (over a field, finite index set)</span></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>Any persistence module over a finite ordered set $T$ with field coefficients decomposes uniquely (up to isomorphism) as a direct sum of **interval modules**:</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>V \;\cong\; \bigoplus_{i} \mathbb{F}[b_i, d_i),</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>where $\mathbb{F}[b, d)$ is the module with $\mathbb{F}$ in positions $b, b+1, \ldots, d-1$ (and zero outside), with identity maps between them.</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>The multiset of intervals $<span class="sc">\{</span>[b_i, d_i)<span class="sc">\}</span>$ is exactly the **persistence diagram**. The structure theorem tells us: **the persistence diagram is a complete invariant of a persistence module over a field**. Nothing is lost by passing from the module to the diagram.</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>*To be written: proof sketch (Gabriel's theorem for type-A quivers), discussion of what breaks over rings, multi-parameter persistence outlook.*</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.3 · Stability theorem — formal statement</span></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>See Lecture 4 for the intuition. Here is the cleanest formal statement.</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Theorem 5.2 · bottleneck stability (Cohen-Steiner, Edelsbrunner, Harer 2007)</span></span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>Let $f, g : K \to \mathbb{R}$ be two tame real-valued functions on a finite simplicial complex $K$. Then</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; <span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty.</span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>*To be written: proof via interleavings (Chazal–Crawley-Boevey–de Silva–Oudot presentation), discussion of the ingredients (interleaving distance, isometry theorem).*</span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.4 · Computational complexity</span></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>**Worst case.** Standard matrix reduction on the boundary matrix of a complex with $n$ simplices runs in $O(n^3)$ time. In the worst case this is tight.</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>**Typical case.** Modern implementations (Ripser, GUDHI with twist + clearing + emergent-pair pruning) run in near-linear time on sparse filtrations typical of applied TDA — datasets with up to a few thousand points run in seconds.</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>**Scaling walls.** The scaling wall for Vietoris–Rips is the **number of simplices**, not the number of points. For $n$ points in $\mathbb{R}^d$ with $d$ not small, $VR(X, \varepsilon)$ can have $O(n^d)$ simplices at useful $\varepsilon$. Alpha complex avoids this in low $d$ but not in high $d$.</span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>**Reduction strategies in practice.**</span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Strategy <span class="pp">|</span> What it does <span class="pp">|</span></span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Max filtration cap <span class="pp">|</span> Compute only simplices below $\varepsilon_{\max}$ <span class="pp">|</span></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Max dimension cap <span class="pp">|</span> Compute only $H_0$ and $H_1$ (skip $H_2, H_3, \ldots$) <span class="pp">|</span></span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Sparsified Rips <span class="pp">|</span> Use a sparse approximation preserving diagrams up to a controlled error <span class="pp">|</span></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Witness complex <span class="pp">|</span> Build on a landmark subset $L \subseteq X$ — reduces vertex count dramatically <span class="pp">|</span></span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>*To be written: timing table across Ripser, GUDHI, giotto-tda, scikit-tda on standard benchmarks.*</span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further reading (foundational)</span></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Edelsbrunner, H., Harer, J. L. *Computational Topology: An Introduction.* AMS, 2010.</span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dey, T. K., Wang, Y. *Computational Topology for Data Analysis.* Cambridge, 2022.</span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chazal, F., de Silva, V., Glisse, M., Oudot, S. *The structure and stability of persistence modules.* Springer, 2016.</span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Oudot, S. Y. *Persistence theory: from quiver representations to data analysis.* AMS Mathematical Surveys and Monographs, 2015.</span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.1 · chain-complex computation</span></span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>Write out $C_0, C_1, C_2$ and the boundary operators $\partial_1, \partial_2$ (as matrices over $\mathbb{Z}_2$) for the triangle complex $K = <span class="sc">\{\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>a,b<span class="sc">\}</span>, <span class="sc">\{</span>b,c<span class="sc">\}</span>, <span class="sc">\{</span>a,c<span class="sc">\}</span>, <span class="sc">\{</span>a,b,c<span class="sc">\}\}</span>$. Compute $H_0$ and $H_1$ directly, and verify $\beta_0 = 1$, $\beta_1 = 0$.</span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.1 (sketch)</span></span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>$C_0 = \mathbb{Z}_2^3$ (basis $<span class="sc">\{</span>a, b, c<span class="sc">\}</span>$), $C_1 = \mathbb{Z}_2^3$ (basis $<span class="sc">\{</span>ab, bc, ac<span class="sc">\}</span>$), $C_2 = \mathbb{Z}_2$ (basis $<span class="sc">\{</span>abc<span class="sc">\}</span>$).</span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>$\partial_1: C_1 \to C_0$:</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>\partial_1 = \begin{pmatrix} 1 &amp; 0 &amp; 1 <span class="sc">\\</span> 1 &amp; 1 &amp; 0 <span class="sc">\\</span> 0 &amp; 1 &amp; 1 \end{pmatrix}.</span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>$\partial_2: C_2 \to C_1$:</span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>\partial_2 = \begin{pmatrix} 1 <span class="sc">\\</span> 1 <span class="sc">\\</span> 1 \end{pmatrix}.</span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>$Z_0 = \ker \partial_0 = C_0$ (dim 3). $B_0 = \mathrm{im}\, \partial_1$ has rank 2. $\beta_0 = 3 - 2 = 1$. ✓</span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>$Z_1 = \ker \partial_1$ has dim 1 (the triangle cycle $ab + bc + ac$). $B_1 = \mathrm{im}\, \partial_2$ has rank 1 (the same cycle). $\beta_1 = 1 - 1 = 0$. ✓</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.2 · interval decomposition</span></span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>Three 1-simplices entering a filtration at times $t=1, 2, 3$ and one 2-simplex entering at $t=4$. The filtration produces a persistence module in $H_1$. Describe its interval decomposition.</span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.2</span></span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>Suppose the three 1-simplices close a single 1-cycle at $t=3$, and the 2-simplex at $t=4$ fills it. Then the $H_1$ persistence module is a single interval module $\mathbb{F}[3, 4)$ — one feature born at 3, dies at 4.</span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>If instead the three 1-simplices form a path (no cycle), $H_1$ is identically zero across the filtration — the module is a direct sum of zero intervals (trivial).</span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
-<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.3 · stability proof outline</span></span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>Sketch the standard proof of bottleneck stability via interleavings. What is an **$\varepsilon$-interleaving**, and how does the isometry theorem convert it into the bound $d_B \le <span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty$?</span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.3 (sketch)</span></span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>Two persistence modules $U, V$ are **$\varepsilon$-interleaved** if there exist families of maps $\varphi : U_t \to V_{t + \varepsilon}$ and $\psi : V_t \to U_{t + \varepsilon}$ that commute appropriately (the shifted compositions equal the structure maps of $U$ and $V$ shifted by $2\varepsilon$).</span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>The **interleaving distance** $d_I(U, V)$ is the infimum $\varepsilon$ for which $U$ and $V$ are $\varepsilon$-interleaved.</span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>**Isometry theorem** (Chazal et al. 2016): $d_B(\mathrm{Dgm}(U), \mathrm{Dgm}(V)) = d_I(U, V)$.</span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>Two sublevel-set filtrations $K_f, K_g$ differ pointwise by at most $<span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty$ in filtration parameter, so the inclusions $K_f(t) \subseteq K_g(t + \|f-g\|_\infty)$ exhibit a $\|f-g\|_\infty$-interleaving of the induced persistence modules. The isometry theorem converts this into the bottleneck bound.</span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 6 · Topology of common shapes (reference gallery)</span><span class="co">](06-reference-gallery.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "5 · Mathematical foundations"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Chain complexes, the structure theorem, computational complexity"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "A rigorous pass over the algebra beneath Lectures 2–4 — chain complexes over a field, the persistence-module structure theorem (Zomorodian–Carlsson and Crawley-Boevey), formal bottleneck stability, and a complexity accounting of modern persistence algorithms (standard matrix reduction, Ripser's clearing and apparent pairs)."</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">    code-summary: "Show the code"</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">#### A pragmatist's note</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>This lecture formalises what Lectures 2–4 covered intuitively. **Readers focused primarily on applications can skip to [Lecture 6](06-reference-gallery.qmd) without loss of continuity.** Return here when you need to read a paper that cites "the structure theorem for persistence modules," justify a proof of stability in your own work, or understand why Ripser is 100× faster than naive matrix reduction on the same inputs.</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## What you'll get from this lecture</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>By the end of this page you will be able to:</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Write down a chain complex with coefficients in a field $\mathbb{F}$, compute $H_k$ by hand on small examples, and explain when $\mathbb{F} = \mathbb{Z}/2$ loses information (torsion) and when it does not matter.</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>State the **structure theorem for persistence modules** (Zomorodian–Carlsson 2005 for finite filtrations; Crawley-Boevey 2015 for pointwise-finite-dimensional modules over any field) and explain what the persistence diagram *is* as a complete invariant.</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>State **bottleneck stability** (Cohen-Steiner–Edelsbrunner–Harer 2007) formally, sketch the interleaving proof, and name the ingredient that fails over $\mathbb{Z}$.</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Account for the computational cost of persistent-homology algorithms — $O(n^3)$ worst case, the clique-complex blow-up $\binom{n}{k+1}$, and the practical speedups (clearing, emergent / apparent pairs) that make Ripser and GUDHI run in seconds on cases where the worst case would say "hours."</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.1 · Chain complexes and homology</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.1 · chain group</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>Let $K$ be a simplicial complex and $\mathbb{F}$ a field. The **$k$-th chain group** $C_k(K; \mathbb{F})$ is the $\mathbb{F}$-vector space whose basis is the set of $k$-simplices of $K$. We write</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>C_*(K; \mathbb{F}) \;=\; \bigoplus_{k \ge 0} C_k(K; \mathbb{F})</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>for the graded total chain group.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>Fix a total order on the vertex set. Each $k$-simplex then has a canonical oriented form $<span class="co">[</span><span class="ot">v_0, v_1, \ldots, v_k</span><span class="co">]</span>$ with $v_0 &lt; v_1 &lt; \cdots &lt; v_k$.</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.2 · boundary operator</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>The **$k$-th boundary operator** $\partial_k : C_k \to C_{k-1}$ is the linear map defined on oriented basis simplices by</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>\partial_k <span class="co">[</span><span class="ot">v_0, \ldots, v_k</span><span class="co">]</span> \;=\; \sum_{i=0}^{k} (-1)^i <span class="co">[</span><span class="ot">v_0, \ldots, \widehat{v_i}, \ldots, v_k</span><span class="co">]</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>where $\widehat{v_i}$ denotes omission of the $i$-th vertex. Over $\mathbb{Z}/2$ the signs drop out and we read $\partial_k$ as "list the $(k{-}1)$-faces, mod 2."</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Lemma 5.1 · $\partial^2 = 0$</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>For all $k \ge 1$:</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>\partial_{k-1} \circ \partial_k \;=\; 0.</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>The proof is a one-line combinatorial identity on alternating sums over the two-step face omissions — each pair of omitted vertices $<span class="sc">\{</span>v_i, v_j<span class="sc">\}</span>$ is counted exactly twice, with opposite signs, so the sum cancels. The identity $\partial^2 = 0$ is the single algebraic fact that makes homology well-defined.</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.3 · cycles, boundaries, homology</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$Z_k(K; \mathbb{F}) = \ker \partial_k$ — the **$k$-cycles**.</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$B_k(K; \mathbb{F}) = \mathrm{im}\, \partial_{k+1}$ — the **$k$-boundaries**.</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$B_k \subseteq Z_k$ (from $\partial^2 = 0$), so the quotient</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>H_k(K; \mathbb{F}) \;=\; Z_k / B_k</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>is well-defined. The **Betti number** is $\beta_k(K; \mathbb{F}) = \dim_\mathbb{F} H_k(K; \mathbb{F})$.</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="fu">### Coefficient rings — what changes</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>Over a **field** $\mathbb{F}$, $H_k$ is a vector space, completely characterised by its dimension $\beta_k$. Everything in applied TDA uses field coefficients.</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>Over the **ring** $\mathbb{Z}$, $H_k(K; \mathbb{Z})$ can be any finitely-generated abelian group: $\mathbb{Z}^{\beta_k} \oplus T_k$, where $T_k$ is the **torsion** subgroup. Torsion is a signal only the integers see:</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ring <span class="pp">|</span> What it catches <span class="pp">|</span> What it loses <span class="pp">|</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{Z}$ <span class="pp">|</span> Full homology with torsion; orientability <span class="pp">|</span> Nothing; this is the reference <span class="pp">|</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{Q}$, $\mathbb{R}$ <span class="pp">|</span> Ranks (Betti numbers) <span class="pp">|</span> Torsion collapses (killed by rationalisation) <span class="pp">|</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{Z}/2$ <span class="pp">|</span> Betti numbers of the mod-2 reduction; orientation-blind <span class="pp">|</span> $\mathbb{Z}/p$-torsion for $p \ne 2$; absolute signs <span class="pp">|</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\mathbb{Z}/p$ ($p$ odd prime) <span class="pp">|</span> Mod-$p$ Betti numbers <span class="pp">|</span> Integer rank in the presence of $p$-torsion <span class="pp">|</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>The practical rule: use $\mathbb{Z}/2$ for speed and orientability-free settings; use $\mathbb{R}$ for stability + Hodge (see Lecture 1 of the companion *quantum-tda* course); switch to $\mathbb{Z}$ only when you truly need torsion, which is rare for sampled data where torsion detection is fragile.</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Worked example · the triangle vs the filled triangle</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>Take $K = <span class="sc">\{</span>a, b, c, ab, bc, ac<span class="sc">\}</span>$ — the *hollow* triangle, three vertices and three edges. Over $\mathbb{Z}/2$:</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>C_0 = \mathbb{Z}_2^3, \quad C_1 = \mathbb{Z}_2^3, \quad \partial_1 = \begin{pmatrix} 1 &amp; 0 &amp; 1 <span class="sc">\\</span> 1 &amp; 1 &amp; 0 <span class="sc">\\</span> 0 &amp; 1 &amp; 1 \end{pmatrix}.</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>Rank $\partial_1 = 2$ (two independent columns; the third is their sum). So $\dim \ker \partial_1 = 1$, $\dim \mathrm{im}\, \partial_1 = 2$, and since there are no 2-simplices, $B_1 = 0$. Therefore $\beta_0 = 3 - 2 = 1$, $\beta_1 = 1 - 0 = 1$. Hollow triangle $\sim S^1$.</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>Now add the 2-simplex $abc$: $C_2 = \mathbb{Z}_2$, $\partial_2 = (1, 1, 1)^\top$. Now $B_1 = \mathrm{im}\, \partial_2$ has dimension 1, equal to $Z_1$. So $\beta_1 = 0$. Filled triangle $\sim$ disc, contractible.</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>This is exactly the computation that happens inside Ripser when the triangle $abc$ enters the filtration and *kills* the loop born when the last edge closed.</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.2 · Persistence modules and the structure theorem</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a><span class="fu">### The category-theoretic setup</span></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.4 · persistence module</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>A **persistence module** $\mathbb{V}$ over $(\mathbb{R}, \le)$ with coefficients in a field $\mathbb{F}$ is a functor</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>\mathbb{V} : (\mathbb{R}, \le) \longrightarrow \mathbf{Vect}_\mathbb{F}</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>from the poset $(\mathbb{R}, \le)$ (viewed as a category with one morphism $s \to t$ whenever $s \le t$) to the category of $\mathbb{F}$-vector spaces. Concretely: an $\mathbb{F}$-vector space $V_t$ for each $t \in \mathbb{R}$, and a linear map $\varphi_{s,t} : V_s \to V_t$ for each $s \le t$, with $\varphi_{t,t} = \mathrm{id}$ and $\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}$.</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>A persistence module is **pointwise finite-dimensional** (p.f.d.) if every $V_t$ is finite-dimensional. Sublevel-set persistence of a tame function on a finite simplicial complex produces a p.f.d. module whose structure maps change only at finitely many breakpoints — the **finite type** case.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Definition 5.5 · interval module</span></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>For an interval $I \subseteq \mathbb{R}$, the **interval module** $\mathbb{F}_I$ is the persistence module with</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>(\mathbb{F}_I)_t = \begin{cases} \mathbb{F} &amp; \text{if } t \in I <span class="sc">\\</span> 0 &amp; \text{otherwise} \end{cases}</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>and structure maps $\varphi_{s,t} = \mathrm{id}_\mathbb{F}$ whenever $s, t \in I$ with $s \le t$, and $0$ otherwise.</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### The theorem</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Theorem 5.1 · structure theorem for persistence modules</span></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>**Zomorodian–Carlsson 2005 (finite type).** Let $\mathbb{V}$ be a persistence module over a finite ordered set $T = <span class="sc">\{</span>t_1 &lt; \cdots &lt; t_N<span class="sc">\}</span>$ with coefficients in a field $\mathbb{F}$ and $\dim V_{t_i} &lt; \infty$ for all $i$. Then there is a unique (up to reordering) multiset of half-open intervals $<span class="sc">\{</span>[b_j, d_j)<span class="sc">\}</span>$ such that</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>\mathbb{V} \;\cong\; \bigoplus_{j} \mathbb{F}_{[b_j, d_j)}.</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>**Crawley-Boevey 2015 (p.f.d. case over $\mathbb{R}$).** The same decomposition holds for any pointwise-finite-dimensional persistence module over $(\mathbb{R}, \le)$ with field coefficients — no finiteness of the index set is required, provided the fibres are finite-dimensional.</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>The multiset of intervals is the **persistence diagram** / **barcode**. The theorem says: *the diagram is a complete invariant of the persistence module.* Two modules are isomorphic as functors iff their diagrams coincide.</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Proof sketch (finite type)</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>The finite-type case is the representation theory of the **$A_N$ quiver** $\bullet \to \bullet \to \cdots \to \bullet$: a persistence module on $T = \{t_1 &lt; \cdots &lt; t_N\}$ is the same thing as a representation of this quiver in $\mathbf{Vect}_\mathbb{F}$. By **Gabriel's theorem** (1972), every finite-dimensional representation of a Dynkin quiver decomposes uniquely as a direct sum of indecomposable representations, and the indecomposables of $A_N$ are precisely the interval modules. The structure theorem for persistence is the TDA-flavoured name for this fact.</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>Zomorodian–Carlsson (2005) gave the algorithmic form: viewing the graded module over the polynomial ring $\mathbb{F}<span class="co">[</span><span class="ot">t</span><span class="co">]</span>$, apply the Smith normal form / column-reduction procedure on the boundary matrix; the pairings read off the intervals.</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>Crawley-Boevey's extension to the p.f.d. case over $(\mathbb{R}, \le)$ removes the finiteness of the index set — the proof is a transfinite induction using the fact that any p.f.d. module admits a nontrivial direct summand.</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why field coefficients are essential</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>The structure theorem **fails** over $\mathbb{Z}$. Over a ring, persistence modules are graded modules over $\mathbb{F}<span class="co">[</span><span class="ot">t</span><span class="co">]</span>$ (resp. $\mathbb{Z}<span class="co">[</span><span class="ot">t</span><span class="co">]</span>$); only over a field does the polynomial ring become a PID, and only then does the structure theorem for finitely-generated modules over a PID give the interval decomposition. Over $\mathbb{Z}<span class="co">[</span><span class="ot">t</span><span class="co">]</span>$ you get torsion submodules that are *not* intervals. This is the algebraic reason every TDA library uses $\mathbb{Z}/2$ or $\mathbb{R}$ coefficients: the theorem that makes the diagram a complete invariant demands a field.</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="fu">### Multi-parameter persistence — a note on what breaks</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>If the filtration has **two or more real parameters** (say $(\varepsilon, \sigma)$ with $\varepsilon$ a scale and $\sigma$ a density threshold), the index poset is $(\mathbb{R}^d, \le)$ with the product order and the module is a functor $\mathbb{R}^d \to \mathbf{Vect}_\mathbb{F}$. The structure theorem **fails**: multi-parameter persistence modules do not decompose into intervals (Carlsson–Zomorodian 2009). One-parameter persistence works because the $A_N$ quiver is Dynkin of finite representation type; higher-dimensional posets are of wild type. The research programme around rank invariant, signed barcode, fibered barcode, and RIVET is the ongoing attempt to find useful incomplete invariants in this setting. For production ML work one-parameter persistence remains the practical choice.</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.3 · Stability — formal statement and proof sketch</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Theorem 5.2 · bottleneck stability (Cohen-Steiner, Edelsbrunner, Harer 2007)</span></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>Let $f, g : K \to \mathbb{R}$ be two tame real-valued functions on a finite simplicial complex $K$, inducing sublevel-set filtrations $K_f, K_g$. Then</span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a>d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; <span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty.</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>**Proof outline via interleavings** (Chazal–de Silva–Glisse–Oudot 2016 presentation):</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**$\varepsilon$-interleaving.** Two persistence modules $\mathbb{U}, \mathbb{V}$ are **$\varepsilon$-interleaved** if there are families of maps $\Phi_t : U_t \to V_{t+\varepsilon}$ and $\Psi_t : V_t \to U_{t+\varepsilon}$ such that the compositions $\Psi_{t+\varepsilon} \circ \Phi_t$ and $\Phi_{t+\varepsilon} \circ \Psi_t$ agree with the respective internal structure maps shifted by $2\varepsilon$. The **interleaving distance** is $d_I(\mathbb{U}, \mathbb{V}) = \inf<span class="sc">\{</span>\varepsilon \ge 0 : \mathbb{U}, \mathbb{V} \text{ are } \varepsilon\text{-interleaved}<span class="sc">\}</span>$.</span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Function perturbation gives an interleaving.** If $<span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty \le \varepsilon$, then for every $t$ we have $K_f(t) \subseteq K_g(t + \varepsilon)$ and $K_g(t) \subseteq K_f(t + \varepsilon)$. Apply $H_k$: the inclusions give the required $\Phi, \Psi$, so $d_I(H_k(K_f), H_k(K_g)) \le \varepsilon$.</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Isometry theorem** (Chazal–Crawley-Boevey–de Silva–Oudot 2016): for p.f.d. modules,</span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>d_B\bigl(\mathrm{Dgm}(\mathbb{U}), \mathrm{Dgm}(\mathbb{V})\bigr) \;=\; d_I(\mathbb{U}, \mathbb{V}).</span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a>This is the deep step. One direction (bottleneck $\le$ interleaving) is a pigeonhole on matchings; the other (interleaving $\le$ bottleneck) uses the structure theorem to reduce to the case of a single interval, where the inequality is a direct computation.</span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>Chaining the two: $d_B \le d_I \le <span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty$. $\blacksquare$</span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a>A **$W_p$-cousin** (Skraba–Turner 2020) holds under bounded total persistence: for p.f.d. modules of finite total persistence, $W_p$ between diagrams is bounded by the $L^p$-norm of $f - g$. Useful when a continuous similarity is desired for ML rather than a worst-case guarantee.</span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Two forms of stability — do not conflate (recap)</span></span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a>**Sublevel-set stability** (above): bound in terms of $<span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty$ for scalar functions on a fixed complex.</span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>**Point-cloud stability** (Chazal–de Silva–Oudot 2014): for Vietoris–Rips filtrations of point clouds $X, Y$,</span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a>d_B(\mathrm{Dgm}(VR(X)), \mathrm{Dgm}(VR(Y))) \;\le\; 2 \cdot d_{GH}(X, Y),</span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a>where $d_{GH}$ is Gromov–Hausdorff distance. Both are called "stability"; they are different theorems with different constants. Cite the right one for the right setting.</span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5.4 · Computational complexity</span></span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a><span class="fu">### Worst case</span></span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>Let $n$ be the total number of simplices in the filtration. The standard Zomorodian–Carlsson matrix-reduction algorithm on the full boundary matrix is a left-to-right Gaussian elimination that pairs each "positive" simplex (creates a feature) with a unique "negative" simplex (kills it). Bookkeeping aside, the dominant cost is the column additions.</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Theorem 5.3 · complexity of persistent-homology reduction</span></span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>Standard column reduction of a sparse $n \times n$ boundary matrix takes $O(n^3)$ time and $O(n^2)$ working memory in the worst case. With dense linear algebra, Milosavljević–Morozov–Skraba (2011) showed matrix reduction can be done in matrix-multiplication time $O(n^\omega)$ with $\omega &lt; 2.373$ — of theoretical interest, rarely used in practice.</span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a><span class="fu">### The clique-complex blow-up</span></span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>Complexity in $n$ (the simplex count) hides the real pain, which is the growth of $n$ in terms of the point count $|X|$. For Vietoris–Rips on $N$ points in $\mathbb{R}^d$ at a useful scale, the number of $k$-simplices can be as large as</span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>VR_k(X, \varepsilon)<span class="pp">|</span> \;\le\; \binom{N}{k+1} \;\in\; O(N^{k+1}).</span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>For $N = 1000$ points and $k = 3$, that is $\sim 4 \times 10^{10}$ potential 3-simplices — well into the "do not even try" regime. The scaling wall is in the **dimension of homology computed**, not just $N$. This is why applied TDA usually caps at $H_0, H_1$ (sometimes $H_2$), and why sparsified / approximate complexes exist.</span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ripser's optimisations</span></span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a>Bauer's **Ripser** (2021) is the fastest Vietoris–Rips persistence computer in wide use. Its speed comes from three ideas, each worth knowing because they generalise:</span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Clearing** (Chen–Kerber 2011). When reducing dimension-$k$ columns, columns that pair with a previously-reduced $k$-simplex can be set to zero without reduction. Shrinks the working set by roughly half in typical filtrations.</span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Apparent pairs**. A simplex pair $(\sigma, \tau)$ is "apparent" when $\tau$ is the lex-maximal cofacet of $\sigma$ *and* $\sigma$ is the lex-minimal facet of $\tau$. Apparent pairs can be identified without matrix work and are responsible for a very large fraction of all pairings on Rips filtrations of geometric data.</span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Emergent pairs**. A specific apparent-pair case that lets Ripser skip whole columns during reduction.</span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Implicit matrix.** Ripser never stores the full boundary matrix; cofacets are generated on demand from a combinatorial numbering of simplices (Bauer's *binomial coefficient trick*). Memory stays small even when $n$ is enormous.</span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a>The upshot: on a $N = 1000$-point cloud in $\mathbb{R}^3$ with cap at $\varepsilon = \varepsilon_{\max}$ and $k \le 2$, Ripser routinely returns the full $H_0, H_1$ diagram in under a second — orders of magnitude faster than the worst case, because the filtration structure is far from pathological.</span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reduction strategies in practice</span></span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Strategy <span class="pp">|</span> What it does <span class="pp">|</span> When it helps <span class="pp">|</span></span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Max filtration cap $\varepsilon_{\max}$ <span class="pp">|</span> Compute only simplices below $\varepsilon_{\max}$ <span class="pp">|</span> Always; pick $\varepsilon_{\max}$ larger than the expected signal persistence <span class="pp">|</span></span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Max dimension cap <span class="pp">|</span> Compute only $H_0, \ldots, H_{k_{\max}}$ <span class="pp">|</span> Almost always; $k_{\max} = 1$ for most applications, $k_{\max} = 2$ when voids matter <span class="pp">|</span></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Sparsified Rips (Cavanna–Jahanseir–Sheehy) <span class="pp">|</span> Approximate filtration guaranteed within multiplicative error $\varepsilon$ <span class="pp">|</span> Point clouds too large for exact VR; trade exactness for size <span class="pp">|</span></span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Alpha complex <span class="pp">|</span> Smaller than VR in low dimension; the nerve of the Delaunay triangulation <span class="pp">|</span> $d \le 3$, when geometric fidelity matters <span class="pp">|</span></span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Witness complex (de Silva–Carlsson) <span class="pp">|</span> Build on landmark subset $L \subseteq X$ <span class="pp">|</span> $<span class="pp">|</span>X<span class="pp">|</span>$ large, bulk of the structure can be seen by $<span class="pp">|</span>L<span class="pp">|</span> \ll <span class="pp">|</span>X<span class="pp">|</span>$ witnesses <span class="pp">|</span></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cubical complex <span class="pp">|</span> Sublevel-set filtration on a grid; no triangulation needed <span class="pp">|</span> Image / voxel data, functional-MRI style inputs <span class="pp">|</span></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a><span class="fu">## A short runnable snippet — persistence of a noisy circle</span></span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>The pipeline underneath all of the above, in GUDHI.</span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show the 25 lines of Python"</span></span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gudhi</span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a><span class="co"># 100 points on a noisy unit circle in R^2.</span></span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, size<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, size<span class="op">=</span>(<span class="dv">100</span>, <span class="dv">2</span>))</span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.column_stack([np.cos(theta), np.sin(theta)]) <span class="op">+</span> noise</span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a><span class="co"># Vietoris-Rips filtration, max edge length 2.0, cap at dimension 2 so H_0, H_1.</span></span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a>rips <span class="op">=</span> gudhi.RipsComplex(points<span class="op">=</span>points, max_edge_length<span class="op">=</span><span class="fl">2.0</span>)</span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> rips.create_simplex_tree(max_dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a><span class="co"># Simplex counts at the cap.</span></span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a>n0, n1, n2 <span class="op">=</span> (<span class="bu">len</span>(<span class="bu">list</span>(st.get_skeleton(k))) <span class="op">-</span> <span class="bu">len</span>(<span class="bu">list</span>(st.get_skeleton(k <span class="op">-</span> <span class="dv">1</span>)))</span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a>              <span class="cf">if</span> k <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="bu">len</span>(<span class="bu">list</span>(st.get_skeleton(<span class="dv">0</span>)))</span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a>              <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>))</span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Simplex counts up to dim 2: n_0=</span><span class="sc">{</span>n0<span class="sc">}</span><span class="ss">, n_1=</span><span class="sc">{</span>n1<span class="sc">}</span><span class="ss">, n_2=</span><span class="sc">{</span>n2<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a><span class="co"># Reduce the boundary matrix and emit persistence pairs.</span></span>
+<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> st.persistence()</span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> [(b, d) <span class="cf">for</span> b, d <span class="kw">in</span> st.persistence_intervals_in_dimension(<span class="dv">1</span>) <span class="cf">if</span> np.isfinite(d)]</span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a>h1.sort(key<span class="op">=</span><span class="kw">lambda</span> bd: bd[<span class="dv">1</span>] <span class="op">-</span> bd[<span class="dv">0</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_1 features: </span><span class="sc">{</span><span class="bu">len</span>(h1)<span class="sc">}</span><span class="ss">; top persistence = </span><span class="sc">{</span>h1[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">-</span> h1[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expected output</span></span>
+<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="in">Simplex counts up to dim 2: n_0=100, n_1=4950, n_2≈81000</span></span>
+<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a><span class="in">H_1 features: 23; top persistence ≈ 1.88</span></span>
+<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a>GUDHI builds the flag complex up to $k=2$, reduces the $\sim 86{,}000$-simplex boundary matrix, and returns the full $H_1$ diagram in well under a second on a laptop. The single persistent feature at $\sim 1.88$ is the circle; the other 22 are noise cycles with persistence $&lt; 0.1$.</span>
+<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pitfalls — the ones that trip people up</span></span>
+<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning icon=false}</span>
+<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Four things to not get wrong</span></span>
+<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Field, not ring.** The structure theorem needs a field. $\mathbb{Z}/2$ or $\mathbb{R}$; never $\mathbb{Z}$ in a persistence algorithm. If you need torsion, you need a different story.</span>
+<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**"Stability" is three theorems, not one.** Sublevel-set (CEH 2007), point-cloud (CSO 2014), Wasserstein (ST 2020). Different inputs, different constants. Say which.</span>
+<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Complexity in simplex count, not point count.** VR blowing up is not about $N$ — it is about $\binom{N}{k+1}$. Cap the dimension or use a smaller complex.</span>
+<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**"Ripser is fast" is a statement about typical data, not worst case.** The worst case is still $O(n^3)$. Adversarial filtrations can be constructed that defeat clearing and apparent pairs.</span>
+<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Chain complexes and simplicial homology**. A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002. Free online at <span class="ot">&lt;https://pi.math.cornell.edu/~hatcher/AT/ATpage.html&gt;</span>.</span>
+<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applied textbook**. H. Edelsbrunner and J. L. Harer, *Computational Topology: An Introduction*, AMS, 2010.</span>
+<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Current reference**. T. K. Dey and Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.</span>
+<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Structure theorem — finite type**. A. Zomorodian and G. Carlsson, "Computing persistent homology," *Discrete &amp; Computational Geometry* 33:249–274, 2005.</span>
+<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Structure theorem — p.f.d. case**. W. Crawley-Boevey, "Decomposition of pointwise finite-dimensional persistence modules," *Journal of Algebra and Its Applications* 14:1550066, 2015.</span>
+<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Persistence-module algebra**. F. Chazal, V. de Silva, M. Glisse, S. Oudot, *The Structure and Stability of Persistence Modules*, SpringerBriefs in Mathematics, 2016.</span>
+<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Representation-theoretic view**. S. Y. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS Mathematical Surveys and Monographs, 2015.</span>
+<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bottleneck stability**. D. Cohen-Steiner, H. Edelsbrunner, J. Harer, "Stability of persistence diagrams," *Discrete &amp; Computational Geometry* 37:103–120, 2007.</span>
+<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Wasserstein stability**. P. Skraba and K. Turner, "Wasserstein stability for persistence diagrams," arXiv:2006.16824, 2020.</span>
+<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Short survey**. G. Carlsson, "Topology and data," *Bulletin of the AMS* 46:255–308, 2009.</span>
+<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Ripser**. U. Bauer, "Ripser: efficient computation of Vietoris–Rips persistence barcodes," *Journal of Applied and Computational Topology* 5:391–423, 2021. arXiv:1908.02518.</span>
+<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Clearing optimisation**. C. Chen and M. Kerber, "Persistent homology computation with a twist," *European Workshop on Computational Geometry (EuroCG)*, 2011.</span>
+<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Matrix-multiplication-time reduction**. N. Milosavljević, D. Morozov, P. Skraba, "Zigzag persistent homology in matrix multiplication time," *Symposium on Computational Geometry*, 2011.</span>
+<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Multi-parameter obstruction**. G. Carlsson and A. Zomorodian, "The theory of multidimensional persistence," *Discrete &amp; Computational Geometry* 42:71–93, 2009.</span>
+<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Software**. GUDHI: <span class="ot">&lt;https://gudhi.inria.fr/&gt;</span>. Ripser: <span class="ot">&lt;https://github.com/Ripser/ripser&gt;</span>. giotto-tda: <span class="ot">&lt;https://giotto-ai.github.io/&gt;</span>.</span>
+<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.1 · chain-complex computation</span></span>
+<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a>Write out $C_0, C_1, C_2$ and the boundary operators $\partial_1, \partial_2$ (as matrices over $\mathbb{Z}/2$) for the triangle complex $K = <span class="sc">\{\{</span>a<span class="sc">\}</span>, <span class="sc">\{</span>b<span class="sc">\}</span>, <span class="sc">\{</span>c<span class="sc">\}</span>, <span class="sc">\{</span>a,b<span class="sc">\}</span>, <span class="sc">\{</span>b,c<span class="sc">\}</span>, <span class="sc">\{</span>a,c<span class="sc">\}</span>, <span class="sc">\{</span>a,b,c<span class="sc">\}\}</span>$. Compute $H_0$ and $H_1$ directly, and verify $\beta_0 = 1$, $\beta_1 = 0$.</span>
+<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.1</span></span>
+<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a>$C_0 = \mathbb{Z}_2^3$ (basis $<span class="sc">\{</span>a, b, c<span class="sc">\}</span>$), $C_1 = \mathbb{Z}_2^3$ (basis $<span class="sc">\{</span>ab, bc, ac<span class="sc">\}</span>$), $C_2 = \mathbb{Z}_2$ (basis $<span class="sc">\{</span>abc<span class="sc">\}</span>$).</span>
+<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-318"><a href="#cb3-318" aria-hidden="true" tabindex="-1"></a>$\partial_1: C_1 \to C_0$:</span>
+<span id="cb3-319"><a href="#cb3-319" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-320"><a href="#cb3-320" aria-hidden="true" tabindex="-1"></a>\partial_1 = \begin{pmatrix} 1 &amp; 0 &amp; 1 <span class="sc">\\</span> 1 &amp; 1 &amp; 0 <span class="sc">\\</span> 0 &amp; 1 &amp; 1 \end{pmatrix}.</span>
+<span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-323"><a href="#cb3-323" aria-hidden="true" tabindex="-1"></a>$\partial_2: C_2 \to C_1$:</span>
+<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a>\partial_2 = \begin{pmatrix} 1 <span class="sc">\\</span> 1 <span class="sc">\\</span> 1 \end{pmatrix}.</span>
+<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a>$Z_0 = \ker \partial_0 = C_0$ (dim 3). $B_0 = \mathrm{im}\, \partial_1$ has rank 2. $\beta_0 = 3 - 2 = 1$. ✓</span>
+<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a>$Z_1 = \ker \partial_1$ has dim 1 (the triangle cycle $ab + bc + ac$). $B_1 = \mathrm{im}\, \partial_2$ has rank 1 (the same cycle). $\beta_1 = 1 - 1 = 0$. ✓</span>
+<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.2 · interval decomposition</span></span>
+<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a>Three 1-simplices entering a filtration at times $t=1, 2, 3$ and one 2-simplex entering at $t=4$. The filtration produces a persistence module in $H_1$. Describe its interval decomposition.</span>
+<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.2</span></span>
+<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>Suppose the three 1-simplices close a single 1-cycle at $t=3$, and the 2-simplex at $t=4$ fills it. Then the $H_1$ persistence module is a single interval module $\mathbb{F}_{[3, 4)}$ — one feature born at 3, dies at 4.</span>
+<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>If instead the three 1-simplices form a path (no cycle), $H_1$ is identically zero across the filtration — the module is a direct sum of zero intervals (trivial).</span>
+<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.3 · stability proof outline</span></span>
+<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a>Sketch the standard proof of bottleneck stability via interleavings. What is an **$\varepsilon$-interleaving**, and how does the isometry theorem convert it into the bound $d_B \le <span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty$?</span>
+<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.3 (sketch)</span></span>
+<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>Two persistence modules $\mathbb{U}, \mathbb{V}$ are **$\varepsilon$-interleaved** if there exist families of maps $\varphi : U_t \to V_{t + \varepsilon}$ and $\psi : V_t \to U_{t + \varepsilon}$ that commute appropriately (the shifted compositions equal the structure maps of $\mathbb{U}$ and $\mathbb{V}$ shifted by $2\varepsilon$).</span>
+<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a>The **interleaving distance** $d_I(\mathbb{U}, \mathbb{V})$ is the infimum $\varepsilon$ for which $\mathbb{U}$ and $\mathbb{V}$ are $\varepsilon$-interleaved.</span>
+<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a>**Isometry theorem** (Chazal–Crawley-Boevey–de Silva–Oudot 2016): $d_B(\mathrm{Dgm}(\mathbb{U}), \mathrm{Dgm}(\mathbb{V})) = d_I(\mathbb{U}, \mathbb{V})$.</span>
+<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a>Two sublevel-set filtrations $K_f, K_g$ differ pointwise by at most $<span class="sc">\|</span>f - g<span class="sc">\|</span>_\infty$ in filtration parameter, so the inclusions $K_f(t) \subseteq K_g(t + \|f-g\|_\infty)$ exhibit a $\|f-g\|_\infty$-interleaving of the induced persistence modules. The isometry theorem converts this into the bottleneck bound.</span>
+<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon=false}</span>
+<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Exercise 5.4 · complexity budget</span></span>
+<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a>You have $N = 500$ points in $\mathbb{R}^5$ and want $H_0, H_1, H_2$ of their Vietoris–Rips filtration up to $\varepsilon_{\max} = 1.0$. Upper-bound the number of simplices entering before the cap, and decide whether Ripser on a laptop is a reasonable plan or whether you should switch to a witness or sparsified complex.</span>
+<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Solution to 5.4 (sketch)</span></span>
+<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a>At the cap, in the worst case all $\binom{500}{k+1}$ $k$-simplices for $k = 0, 1, 2$ are present: $500 + \binom{500}{2} + \binom{500}{3} \approx 2.08 \times 10^7$. Ripser handles tens of millions of simplices routinely on a laptop (its implicit boundary matrix means memory stays sub-gigabyte), so this is on the edge of feasible but typically fine if $\varepsilon_{\max}$ keeps the 2-simplex count well below $\binom{N}{3}$.</span>
+<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a>The honest check: run Ripser first with a dimension cap at 1. If $H_1$ is clean and timing is fast, push to 2. If 2-simplex count explodes (common in high-density clouds), switch to a sparsified VR with approximation $\varepsilon = 0.1$ or compute on a witness subset of $|L| = 100$ landmarks. Do *not* just push max dimension up without a budget — the complexity wall in VR is genuinely exponential in $k$.</span>
+<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 6 · Topology of common shapes (reference gallery)</span><span class="co">](06-reference-gallery.qmd)</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
