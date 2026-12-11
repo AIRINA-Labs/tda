@@ -447,3 +447,69 @@ body, body p, .content p, main p, article p, .content li, .content td {
 code, pre, .sourceCode, kbd, samp {
   font-family: "JetBrains Mono", ui-monospace, monospace !important;
 }
+
+/* =============================================================
+   Phase F v3 (2026-12-11) — shrink the hero
+   v2 title block was too tall; H1 was 3.2rem; too much vertical weight.
+   ============================================================= */
+
+header#title-block-header.quarto-title-block {
+  padding: 1.6rem 1.8rem 1.4rem 2.1rem !important;
+  margin: 0.5rem 0 1.8rem !important;
+  border-radius: 20px !important;
+}
+header#title-block-header.quarto-title-block::before {
+  font-size: 0.75rem !important;
+  letter-spacing: 0.35em !important;
+  margin-bottom: 0.7rem !important;
+  opacity: 0.55 !important;
+}
+header#title-block-header .quarto-title h1.title {
+  font-size: 2.2rem !important;
+  line-height: 1.08 !important;
+  margin-bottom: 0.4rem !important;
+}
+header#title-block-header .subtitle.lead {
+  font-size: 1.05rem !important;
+  line-height: 1.5 !important;
+}
+header#title-block-header .quarto-title-meta {
+  margin-top: 1rem !important;
+  font-size: 0.78rem !important;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+header#title-block-header .quarto-title-meta > div {
+  display: flex;
+  flex-direction: row;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+header#title-block-header .quarto-title-meta .quarto-title-meta-heading {
+  color: #9ca3af !important;
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 0 !important;
+}
+header#title-block-header .quarto-title-meta .quarto-title-meta-contents,
+header#title-block-header .quarto-title-meta .quarto-title-meta-contents p {
+  color: #4b5563 !important;
+  font-size: 0.82rem !important;
+  margin-bottom: 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  header#title-block-header .quarto-title h1.title {
+    font-size: 1.8rem !important;
+  }
+  header#title-block-header .subtitle.lead {
+    font-size: 0.98rem !important;
+  }
+  header#title-block-header.quarto-title-block {
+    padding: 1.3rem 1.2rem 1.1rem 1.7rem !important;
+  }
+}
