@@ -169,3 +169,130 @@ main a:hover, .content a:hover {
 @media (max-width: 768px) {
   .step-cards { grid-template-columns: 1fr; gap: 1rem; }
 }
+
+
+/* Schole-inspired polish — Phase E (2026-12-10)
+   Visual uplift inspired by https://sahel-scholars-lab.lovable.app:
+   Google Fonts (Bricolage Grotesque / Figtree / JetBrains Mono), rounded corners
+   across the board, polished step-cards and exercise cards, pill tags, CTA buttons,
+   gradient hero on the title block. Inherits each course's family accent via var(--airina-forest). */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Typography */
+body, main, .content, p, li, td {
+  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+}
+h1, h2, h3, h4, h5, h6, .quarto-title, .quarto-title h1, .exercise-card summary, .download-panel strong, .step-card h3 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+code, pre, kbd, samp, .sourceCode {
+  font-family: 'JetBrains Mono', ui-monospace, 'Fira Code', Consolas, monospace;
+}
+
+/* Rounded corners everywhere */
+.exercise-card, .download-panel, .step-card, .callout, .card, .listing-item, pre.sourceCode, div.sourceCode {
+  border-radius: 16px !important;
+}
+
+/* Polished step cards — Schole large-number register */
+.step-card {
+  padding: 1.5rem 1.6rem !important;
+  border-radius: 20px !important;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+.step-card .step-num {
+  width: 2.3rem !important;
+  height: 2.3rem !important;
+  font-size: 1rem !important;
+  margin-bottom: 1rem !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.step-card h3 {
+  font-size: 1.2rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+  letter-spacing: -0.015em;
+}
+.step-card p {
+  font-size: 0.95rem !important;
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+/* Hero-style title block — gradient wash in the family accent */
+.quarto-title-block {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--airina-forest) 7%, white) 0%,
+    color-mix(in srgb, var(--airina-forest) 2%, white) 100%);
+  padding: 2.2rem 2rem 1.8rem;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  border: 1px solid color-mix(in srgb, var(--airina-forest) 15%, transparent);
+}
+.quarto-title-block h1.title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 0.3rem;
+}
+.quarto-title-block .subtitle {
+  color: #4b5563;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+/* Pill / badge accent */
+.pill {
+  display: inline-block;
+  padding: 0.35rem 0.95rem;
+  background: color-mix(in srgb, var(--airina-forest) 10%, white);
+  color: var(--airina-forest);
+  border-radius: 999px;
+  font-family: 'Figtree', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 1rem;
+}
+
+/* Exercise cards: polish */
+.exercise-card {
+  padding: 1.3rem 1.5rem !important;
+  border: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+.exercise-card summary {
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+/* Download panel: polish */
+.download-panel {
+  border-radius: 20px !important;
+  border: 1px solid color-mix(in srgb, var(--airina-forest) 20%, transparent);
+  background: color-mix(in srgb, var(--airina-forest) 3%, white);
+  padding: 1.5rem 1.7rem !important;
+}
+
+/* Smooth scrolling + anchor offset for section links */
+html { scroll-behavior: smooth; }
+section[id]:target { scroll-margin-top: 80px; }
+
+/* Link hover — subtle underline growth */
+main a, .content a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.15s;
+}
+
+/* Code block polish */
+pre.sourceCode {
+  padding: 1.2rem 1.4rem !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e5e7eb;
+}
