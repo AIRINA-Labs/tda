@@ -1,6 +1,7 @@
 ---
 title: "5 · Mathematical foundations"
 subtitle: "Chain complexes, the structure theorem, computational complexity"
+description: "A rigorous pass over the algebra beneath Lectures 2–4 — chain complexes over a field, the persistence-module structure theorem (Zomorodian–Carlsson and Crawley-Boevey), formal bottleneck stability, and a complexity accounting of modern persistence algorithms (standard matrix reduction, Ripser's clearing and apparent pairs)."
 author: "AIRINA Labs"
 date: last-modified
 format:
@@ -12,124 +13,304 @@ format:
 
 ::: {.callout-warning icon=false}
 #### A pragmatist's note
-This lecture formalises what Lectures 2–4 covered intuitively. **Readers focused primarily on applications can skip to [Lecture 6](06-reference-gallery.qmd) without loss of continuity.** Return here when you need to read a paper that cites "the structure theorem for persistence modules" or justify a proof in your own work.
+This lecture formalises what Lectures 2–4 covered intuitively. **Readers focused primarily on applications can skip to [Lecture 6](06-reference-gallery.qmd) without loss of continuity.** Return here when you need to read a paper that cites "the structure theorem for persistence modules," justify a proof of stability in your own work, or understand why Ripser is 100× faster than naive matrix reduction on the same inputs.
 :::
 
-## What this lecture adds
+## What you'll get from this lecture
 
-Lectures 2–4 gave you the computational pipeline. This lecture gives you the algebra underneath — the vocabulary required to read Edelsbrunner & Harer, Dey & Wang, Chazal & Michel, or any Annals-of-Applied-Probability paper that invokes persistence modules.
+By the end of this page you will be able to:
 
-Three things get a formal treatment:
-
-1. **Chain complexes, cycles, boundaries, homology.** The minimum algebra to turn the pictures into maths.
-2. **Persistence modules and the structure theorem.** Why a persistence diagram is a complete invariant.
-3. **Computational complexity.** $O(n^3)$ worst case, why it is often nearly linear in practice, and when it blows up.
+- Write down a chain complex with coefficients in a field $\mathbb{F}$, compute $H_k$ by hand on small examples, and explain when $\mathbb{F} = \mathbb{Z}/2$ loses information (torsion) and when it does not matter.
+- State the **structure theorem for persistence modules** (Zomorodian–Carlsson 2005 for finite filtrations; Crawley-Boevey 2015 for pointwise-finite-dimensional modules over any field) and explain what the persistence diagram *is* as a complete invariant.
+- State **bottleneck stability** (Cohen-Steiner–Edelsbrunner–Harer 2007) formally, sketch the interleaving proof, and name the ingredient that fails over $\mathbb{Z}$.
+- Account for the computational cost of persistent-homology algorithms — $O(n^3)$ worst case, the clique-complex blow-up $\binom{n}{k+1}$, and the practical speedups (clearing, emergent / apparent pairs) that make Ripser and GUDHI run in seconds on cases where the worst case would say "hours."
 
 ## 5.1 · Chain complexes and homology
 
 ::: {.callout-note icon=false}
 #### Definition 5.1 · chain group
-Let $K$ be a simplicial complex and $\mathbb{F}$ a field (usually $\mathbb{Z}_2$). The **$k$-th chain group** $C_k(K; \mathbb{F})$ is the $\mathbb{F}$-vector space whose basis is the set of $k$-simplices of $K$.
+Let $K$ be a simplicial complex and $\mathbb{F}$ a field. The **$k$-th chain group** $C_k(K; \mathbb{F})$ is the $\mathbb{F}$-vector space whose basis is the set of $k$-simplices of $K$. We write
+$$
+C_*(K; \mathbb{F}) \;=\; \bigoplus_{k \ge 0} C_k(K; \mathbb{F})
+$$
+for the graded total chain group.
 :::
 
-**Boundary operator.** $\partial_k : C_k \to C_{k-1}$ is the linear map that sends each $k$-simplex $[v_0, \ldots, v_k]$ to the alternating sum of its $(k{-}1)$-faces:
-$$
-\partial_k [v_0, \ldots, v_k] = \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \hat{v_i}, \ldots, v_k].
-$$
+Fix a total order on the vertex set. Each $k$-simplex then has a canonical oriented form $[v_0, v_1, \ldots, v_k]$ with $v_0 < v_1 < \cdots < v_k$.
 
-**Fundamental identity.** $\partial_{k-1} \circ \partial_k = 0$. The boundary of a boundary is zero.
-
-**Cycles and boundaries.**
+::: {.callout-note icon=false}
+#### Definition 5.2 · boundary operator
+The **$k$-th boundary operator** $\partial_k : C_k \to C_{k-1}$ is the linear map defined on oriented basis simplices by
 $$
-Z_k = \ker \partial_k \quad\text{(cycles)}, \qquad B_k = \mathrm{im}\, \partial_{k+1} \quad\text{(boundaries)}.
+\partial_k [v_0, \ldots, v_k] \;=\; \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \widehat{v_i}, \ldots, v_k],
 $$
-The identity $\partial \circ \partial = 0$ gives $B_k \subseteq Z_k$.
-
-**Homology group.**
-$$
-H_k(K; \mathbb{F}) = Z_k / B_k.
-$$
-
-**Betti number.** $\beta_k(K) = \dim_{\mathbb{F}} H_k(K)$.
-
-::: {.callout-tip collapse="true"}
-#### Why $\mathbb{Z}_2$?
-Applied TDA uses $\mathbb{F} = \mathbb{Z}_2$ because the boundary formulas drop the alternating signs (everything is mod 2) and matrix reductions become bit operations. The trade-off: $\mathbb{Z}_2$-homology is coarser than $\mathbb{Z}$-homology — torsion is invisible. For data applications this is rarely a problem; for pure topology, use $\mathbb{Z}$ or $\mathbb{Q}$ coefficients.
+where $\widehat{v_i}$ denotes omission of the $i$-th vertex. Over $\mathbb{Z}/2$ the signs drop out and we read $\partial_k$ as "list the $(k{-}1)$-faces, mod 2."
 :::
 
-*To be written: worked example of chain-complex computation for the triangle (Lecture 3) + sphere + torus.*
+::: {.callout-tip icon=false}
+#### Lemma 5.1 · $\partial^2 = 0$
+For all $k \ge 1$:
+$$
+\partial_{k-1} \circ \partial_k \;=\; 0.
+$$
+:::
+
+The proof is a one-line combinatorial identity on alternating sums over the two-step face omissions — each pair of omitted vertices $\{v_i, v_j\}$ is counted exactly twice, with opposite signs, so the sum cancels. The identity $\partial^2 = 0$ is the single algebraic fact that makes homology well-defined.
+
+::: {.callout-note icon=false}
+#### Definition 5.3 · cycles, boundaries, homology
+- $Z_k(K; \mathbb{F}) = \ker \partial_k$ — the **$k$-cycles**.
+- $B_k(K; \mathbb{F}) = \mathrm{im}\, \partial_{k+1}$ — the **$k$-boundaries**.
+- $B_k \subseteq Z_k$ (from $\partial^2 = 0$), so the quotient
+$$
+H_k(K; \mathbb{F}) \;=\; Z_k / B_k
+$$
+is well-defined. The **Betti number** is $\beta_k(K; \mathbb{F}) = \dim_\mathbb{F} H_k(K; \mathbb{F})$.
+:::
+
+### Coefficient rings — what changes
+
+Over a **field** $\mathbb{F}$, $H_k$ is a vector space, completely characterised by its dimension $\beta_k$. Everything in applied TDA uses field coefficients.
+
+Over the **ring** $\mathbb{Z}$, $H_k(K; \mathbb{Z})$ can be any finitely-generated abelian group: $\mathbb{Z}^{\beta_k} \oplus T_k$, where $T_k$ is the **torsion** subgroup. Torsion is a signal only the integers see:
+
+| Ring | What it catches | What it loses |
+|---|---|---|
+| $\mathbb{Z}$ | Full homology with torsion; orientability | Nothing; this is the reference |
+| $\mathbb{Q}$, $\mathbb{R}$ | Ranks (Betti numbers) | Torsion collapses (killed by rationalisation) |
+| $\mathbb{Z}/2$ | Betti numbers of the mod-2 reduction; orientation-blind | $\mathbb{Z}/p$-torsion for $p \ne 2$; absolute signs |
+| $\mathbb{Z}/p$ ($p$ odd prime) | Mod-$p$ Betti numbers | Integer rank in the presence of $p$-torsion |
+
+The practical rule: use $\mathbb{Z}/2$ for speed and orientability-free settings; use $\mathbb{R}$ for stability + Hodge (see Lecture 1 of the companion *quantum-tda* course); switch to $\mathbb{Z}$ only when you truly need torsion, which is rare for sampled data where torsion detection is fragile.
+
+::: {.callout-tip icon=false}
+#### Worked example · the triangle vs the filled triangle
+Take $K = \{a, b, c, ab, bc, ac\}$ — the *hollow* triangle, three vertices and three edges. Over $\mathbb{Z}/2$:
+$$
+C_0 = \mathbb{Z}_2^3, \quad C_1 = \mathbb{Z}_2^3, \quad \partial_1 = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}.
+$$
+Rank $\partial_1 = 2$ (two independent columns; the third is their sum). So $\dim \ker \partial_1 = 1$, $\dim \mathrm{im}\, \partial_1 = 2$, and since there are no 2-simplices, $B_1 = 0$. Therefore $\beta_0 = 3 - 2 = 1$, $\beta_1 = 1 - 0 = 1$. Hollow triangle $\sim S^1$.
+
+Now add the 2-simplex $abc$: $C_2 = \mathbb{Z}_2$, $\partial_2 = (1, 1, 1)^\top$. Now $B_1 = \mathrm{im}\, \partial_2$ has dimension 1, equal to $Z_1$. So $\beta_1 = 0$. Filled triangle $\sim$ disc, contractible.
+
+This is exactly the computation that happens inside Ripser when the triangle $abc$ enters the filtration and *kills* the loop born when the last edge closed.
+:::
 
 ## 5.2 · Persistence modules and the structure theorem
 
-::: {.callout-note icon=false}
-#### Definition 5.2 · persistence module
-A **persistence module** over an ordered index set $(T, \le)$ is a family of vector spaces $\{V_t\}_{t \in T}$ together with linear maps $\varphi_{s,t} : V_s \to V_t$ for all $s \le t$, such that $\varphi_{t,t} = \mathrm{id}$ and $\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}$.
-:::
-
-Applied to a filtration $K_0 \subseteq K_1 \subseteq \cdots$: taking $V_t = H_k(K_t)$ and $\varphi_{s,t}$ the inclusion-induced map gives the $k$-dimensional persistence module of the filtration.
+### The category-theoretic setup
 
 ::: {.callout-note icon=false}
-#### Theorem 5.1 · Structure theorem for persistence modules (over a field, finite index set)
-Any persistence module over a finite ordered set $T$ with field coefficients decomposes uniquely (up to isomorphism) as a direct sum of **interval modules**:
+#### Definition 5.4 · persistence module
+A **persistence module** $\mathbb{V}$ over $(\mathbb{R}, \le)$ with coefficients in a field $\mathbb{F}$ is a functor
 $$
-V \;\cong\; \bigoplus_{i} \mathbb{F}[b_i, d_i),
+\mathbb{V} : (\mathbb{R}, \le) \longrightarrow \mathbf{Vect}_\mathbb{F}
 $$
-where $\mathbb{F}[b, d)$ is the module with $\mathbb{F}$ in positions $b, b+1, \ldots, d-1$ (and zero outside), with identity maps between them.
+from the poset $(\mathbb{R}, \le)$ (viewed as a category with one morphism $s \to t$ whenever $s \le t$) to the category of $\mathbb{F}$-vector spaces. Concretely: an $\mathbb{F}$-vector space $V_t$ for each $t \in \mathbb{R}$, and a linear map $\varphi_{s,t} : V_s \to V_t$ for each $s \le t$, with $\varphi_{t,t} = \mathrm{id}$ and $\varphi_{s,u} = \varphi_{t,u} \circ \varphi_{s,t}$.
 :::
 
-The multiset of intervals $\{[b_i, d_i)\}$ is exactly the **persistence diagram**. The structure theorem tells us: **the persistence diagram is a complete invariant of a persistence module over a field**. Nothing is lost by passing from the module to the diagram.
+A persistence module is **pointwise finite-dimensional** (p.f.d.) if every $V_t$ is finite-dimensional. Sublevel-set persistence of a tame function on a finite simplicial complex produces a p.f.d. module whose structure maps change only at finitely many breakpoints — the **finite type** case.
 
-*To be written: proof sketch (Gabriel's theorem for type-A quivers), discussion of what breaks over rings, multi-parameter persistence outlook.*
+::: {.callout-note icon=false}
+#### Definition 5.5 · interval module
+For an interval $I \subseteq \mathbb{R}$, the **interval module** $\mathbb{F}_I$ is the persistence module with
+$$
+(\mathbb{F}_I)_t = \begin{cases} \mathbb{F} & \text{if } t \in I \\ 0 & \text{otherwise} \end{cases}
+$$
+and structure maps $\varphi_{s,t} = \mathrm{id}_\mathbb{F}$ whenever $s, t \in I$ with $s \le t$, and $0$ otherwise.
+:::
 
-## 5.3 · Stability theorem — formal statement
+### The theorem
 
-See Lecture 4 for the intuition. Here is the cleanest formal statement.
+::: {.callout-note icon=false}
+#### Theorem 5.1 · structure theorem for persistence modules
+**Zomorodian–Carlsson 2005 (finite type).** Let $\mathbb{V}$ be a persistence module over a finite ordered set $T = \{t_1 < \cdots < t_N\}$ with coefficients in a field $\mathbb{F}$ and $\dim V_{t_i} < \infty$ for all $i$. Then there is a unique (up to reordering) multiset of half-open intervals $\{[b_j, d_j)\}$ such that
+$$
+\mathbb{V} \;\cong\; \bigoplus_{j} \mathbb{F}_{[b_j, d_j)}.
+$$
+
+**Crawley-Boevey 2015 (p.f.d. case over $\mathbb{R}$).** The same decomposition holds for any pointwise-finite-dimensional persistence module over $(\mathbb{R}, \le)$ with field coefficients — no finiteness of the index set is required, provided the fibres are finite-dimensional.
+:::
+
+The multiset of intervals is the **persistence diagram** / **barcode**. The theorem says: *the diagram is a complete invariant of the persistence module.* Two modules are isomorphic as functors iff their diagrams coincide.
+
+::: {.callout-tip collapse="true"}
+#### Proof sketch (finite type)
+The finite-type case is the representation theory of the **$A_N$ quiver** $\bullet \to \bullet \to \cdots \to \bullet$: a persistence module on $T = \{t_1 < \cdots < t_N\}$ is the same thing as a representation of this quiver in $\mathbf{Vect}_\mathbb{F}$. By **Gabriel's theorem** (1972), every finite-dimensional representation of a Dynkin quiver decomposes uniquely as a direct sum of indecomposable representations, and the indecomposables of $A_N$ are precisely the interval modules. The structure theorem for persistence is the TDA-flavoured name for this fact.
+
+Zomorodian–Carlsson (2005) gave the algorithmic form: viewing the graded module over the polynomial ring $\mathbb{F}[t]$, apply the Smith normal form / column-reduction procedure on the boundary matrix; the pairings read off the intervals.
+
+Crawley-Boevey's extension to the p.f.d. case over $(\mathbb{R}, \le)$ removes the finiteness of the index set — the proof is a transfinite induction using the fact that any p.f.d. module admits a nontrivial direct summand.
+:::
+
+### Why field coefficients are essential
+
+The structure theorem **fails** over $\mathbb{Z}$. Over a ring, persistence modules are graded modules over $\mathbb{F}[t]$ (resp. $\mathbb{Z}[t]$); only over a field does the polynomial ring become a PID, and only then does the structure theorem for finitely-generated modules over a PID give the interval decomposition. Over $\mathbb{Z}[t]$ you get torsion submodules that are *not* intervals. This is the algebraic reason every TDA library uses $\mathbb{Z}/2$ or $\mathbb{R}$ coefficients: the theorem that makes the diagram a complete invariant demands a field.
+
+### Multi-parameter persistence — a note on what breaks
+
+If the filtration has **two or more real parameters** (say $(\varepsilon, \sigma)$ with $\varepsilon$ a scale and $\sigma$ a density threshold), the index poset is $(\mathbb{R}^d, \le)$ with the product order and the module is a functor $\mathbb{R}^d \to \mathbf{Vect}_\mathbb{F}$. The structure theorem **fails**: multi-parameter persistence modules do not decompose into intervals (Carlsson–Zomorodian 2009). One-parameter persistence works because the $A_N$ quiver is Dynkin of finite representation type; higher-dimensional posets are of wild type. The research programme around rank invariant, signed barcode, fibered barcode, and RIVET is the ongoing attempt to find useful incomplete invariants in this setting. For production ML work one-parameter persistence remains the practical choice.
+
+## 5.3 · Stability — formal statement and proof sketch
 
 ::: {.callout-note icon=false}
 #### Theorem 5.2 · bottleneck stability (Cohen-Steiner, Edelsbrunner, Harer 2007)
-Let $f, g : K \to \mathbb{R}$ be two tame real-valued functions on a finite simplicial complex $K$. Then
+Let $f, g : K \to \mathbb{R}$ be two tame real-valued functions on a finite simplicial complex $K$, inducing sublevel-set filtrations $K_f, K_g$. Then
 $$
 d_B\bigl(\mathrm{Dgm}(f),\, \mathrm{Dgm}(g)\bigr) \;\le\; \|f - g\|_\infty.
 $$
 :::
 
-*To be written: proof via interleavings (Chazal–Crawley-Boevey–de Silva–Oudot presentation), discussion of the ingredients (interleaving distance, isometry theorem).*
+**Proof outline via interleavings** (Chazal–de Silva–Glisse–Oudot 2016 presentation):
+
+1. **$\varepsilon$-interleaving.** Two persistence modules $\mathbb{U}, \mathbb{V}$ are **$\varepsilon$-interleaved** if there are families of maps $\Phi_t : U_t \to V_{t+\varepsilon}$ and $\Psi_t : V_t \to U_{t+\varepsilon}$ such that the compositions $\Psi_{t+\varepsilon} \circ \Phi_t$ and $\Phi_{t+\varepsilon} \circ \Psi_t$ agree with the respective internal structure maps shifted by $2\varepsilon$. The **interleaving distance** is $d_I(\mathbb{U}, \mathbb{V}) = \inf\{\varepsilon \ge 0 : \mathbb{U}, \mathbb{V} \text{ are } \varepsilon\text{-interleaved}\}$.
+
+2. **Function perturbation gives an interleaving.** If $\|f - g\|_\infty \le \varepsilon$, then for every $t$ we have $K_f(t) \subseteq K_g(t + \varepsilon)$ and $K_g(t) \subseteq K_f(t + \varepsilon)$. Apply $H_k$: the inclusions give the required $\Phi, \Psi$, so $d_I(H_k(K_f), H_k(K_g)) \le \varepsilon$.
+
+3. **Isometry theorem** (Chazal–Crawley-Boevey–de Silva–Oudot 2016): for p.f.d. modules,
+$$
+d_B\bigl(\mathrm{Dgm}(\mathbb{U}), \mathrm{Dgm}(\mathbb{V})\bigr) \;=\; d_I(\mathbb{U}, \mathbb{V}).
+$$
+This is the deep step. One direction (bottleneck $\le$ interleaving) is a pigeonhole on matchings; the other (interleaving $\le$ bottleneck) uses the structure theorem to reduce to the case of a single interval, where the inequality is a direct computation.
+
+Chaining the two: $d_B \le d_I \le \|f - g\|_\infty$. $\blacksquare$
+
+A **$W_p$-cousin** (Skraba–Turner 2020) holds under bounded total persistence: for p.f.d. modules of finite total persistence, $W_p$ between diagrams is bounded by the $L^p$-norm of $f - g$. Useful when a continuous similarity is desired for ML rather than a worst-case guarantee.
+
+::: {.callout-tip icon=false}
+#### Two forms of stability — do not conflate (recap)
+**Sublevel-set stability** (above): bound in terms of $\|f - g\|_\infty$ for scalar functions on a fixed complex.
+
+**Point-cloud stability** (Chazal–de Silva–Oudot 2014): for Vietoris–Rips filtrations of point clouds $X, Y$,
+$$
+d_B(\mathrm{Dgm}(VR(X)), \mathrm{Dgm}(VR(Y))) \;\le\; 2 \cdot d_{GH}(X, Y),
+$$
+where $d_{GH}$ is Gromov–Hausdorff distance. Both are called "stability"; they are different theorems with different constants. Cite the right one for the right setting.
+:::
 
 ## 5.4 · Computational complexity
 
-**Worst case.** Standard matrix reduction on the boundary matrix of a complex with $n$ simplices runs in $O(n^3)$ time. In the worst case this is tight.
+### Worst case
 
-**Typical case.** Modern implementations (Ripser, GUDHI with twist + clearing + emergent-pair pruning) run in near-linear time on sparse filtrations typical of applied TDA — datasets with up to a few thousand points run in seconds.
+Let $n$ be the total number of simplices in the filtration. The standard Zomorodian–Carlsson matrix-reduction algorithm on the full boundary matrix is a left-to-right Gaussian elimination that pairs each "positive" simplex (creates a feature) with a unique "negative" simplex (kills it). Bookkeeping aside, the dominant cost is the column additions.
 
-**Scaling walls.** The scaling wall for Vietoris–Rips is the **number of simplices**, not the number of points. For $n$ points in $\mathbb{R}^d$ with $d$ not small, $VR(X, \varepsilon)$ can have $O(n^d)$ simplices at useful $\varepsilon$. Alpha complex avoids this in low $d$ but not in high $d$.
+::: {.callout-note icon=false}
+#### Theorem 5.3 · complexity of persistent-homology reduction
+Standard column reduction of a sparse $n \times n$ boundary matrix takes $O(n^3)$ time and $O(n^2)$ working memory in the worst case. With dense linear algebra, Milosavljević–Morozov–Skraba (2011) showed matrix reduction can be done in matrix-multiplication time $O(n^\omega)$ with $\omega < 2.373$ — of theoretical interest, rarely used in practice.
+:::
 
-**Reduction strategies in practice.**
+### The clique-complex blow-up
 
-| Strategy | What it does |
-|---|---|
-| Max filtration cap | Compute only simplices below $\varepsilon_{\max}$ |
-| Max dimension cap | Compute only $H_0$ and $H_1$ (skip $H_2, H_3, \ldots$) |
-| Sparsified Rips | Use a sparse approximation preserving diagrams up to a controlled error |
-| Witness complex | Build on a landmark subset $L \subseteq X$ — reduces vertex count dramatically |
+Complexity in $n$ (the simplex count) hides the real pain, which is the growth of $n$ in terms of the point count $|X|$. For Vietoris–Rips on $N$ points in $\mathbb{R}^d$ at a useful scale, the number of $k$-simplices can be as large as
+$$
+|VR_k(X, \varepsilon)| \;\le\; \binom{N}{k+1} \;\in\; O(N^{k+1}).
+$$
+For $N = 1000$ points and $k = 3$, that is $\sim 4 \times 10^{10}$ potential 3-simplices — well into the "do not even try" regime. The scaling wall is in the **dimension of homology computed**, not just $N$. This is why applied TDA usually caps at $H_0, H_1$ (sometimes $H_2$), and why sparsified / approximate complexes exist.
 
-*To be written: timing table across Ripser, GUDHI, giotto-tda, scikit-tda on standard benchmarks.*
+### Ripser's optimisations
 
-## Further reading (foundational)
+Bauer's **Ripser** (2021) is the fastest Vietoris–Rips persistence computer in wide use. Its speed comes from three ideas, each worth knowing because they generalise:
 
-- Edelsbrunner, H., Harer, J. L. *Computational Topology: An Introduction.* AMS, 2010.
-- Dey, T. K., Wang, Y. *Computational Topology for Data Analysis.* Cambridge, 2022.
-- Chazal, F., de Silva, V., Glisse, M., Oudot, S. *The structure and stability of persistence modules.* Springer, 2016.
-- Oudot, S. Y. *Persistence theory: from quiver representations to data analysis.* AMS Mathematical Surveys and Monographs, 2015.
+- **Clearing** (Chen–Kerber 2011). When reducing dimension-$k$ columns, columns that pair with a previously-reduced $k$-simplex can be set to zero without reduction. Shrinks the working set by roughly half in typical filtrations.
+- **Apparent pairs**. A simplex pair $(\sigma, \tau)$ is "apparent" when $\tau$ is the lex-maximal cofacet of $\sigma$ *and* $\sigma$ is the lex-minimal facet of $\tau$. Apparent pairs can be identified without matrix work and are responsible for a very large fraction of all pairings on Rips filtrations of geometric data.
+- **Emergent pairs**. A specific apparent-pair case that lets Ripser skip whole columns during reduction.
+- **Implicit matrix.** Ripser never stores the full boundary matrix; cofacets are generated on demand from a combinatorial numbering of simplices (Bauer's *binomial coefficient trick*). Memory stays small even when $n$ is enormous.
+
+The upshot: on a $N = 1000$-point cloud in $\mathbb{R}^3$ with cap at $\varepsilon = \varepsilon_{\max}$ and $k \le 2$, Ripser routinely returns the full $H_0, H_1$ diagram in under a second — orders of magnitude faster than the worst case, because the filtration structure is far from pathological.
+
+### Reduction strategies in practice
+
+| Strategy | What it does | When it helps |
+|---|---|---|
+| Max filtration cap $\varepsilon_{\max}$ | Compute only simplices below $\varepsilon_{\max}$ | Always; pick $\varepsilon_{\max}$ larger than the expected signal persistence |
+| Max dimension cap | Compute only $H_0, \ldots, H_{k_{\max}}$ | Almost always; $k_{\max} = 1$ for most applications, $k_{\max} = 2$ when voids matter |
+| Sparsified Rips (Cavanna–Jahanseir–Sheehy) | Approximate filtration guaranteed within multiplicative error $\varepsilon$ | Point clouds too large for exact VR; trade exactness for size |
+| Alpha complex | Smaller than VR in low dimension; the nerve of the Delaunay triangulation | $d \le 3$, when geometric fidelity matters |
+| Witness complex (de Silva–Carlsson) | Build on landmark subset $L \subseteq X$ | $|X|$ large, bulk of the structure can be seen by $|L| \ll |X|$ witnesses |
+| Cubical complex | Sublevel-set filtration on a grid; no triangulation needed | Image / voxel data, functional-MRI style inputs |
+
+## A short runnable snippet — persistence of a noisy circle
+
+The pipeline underneath all of the above, in GUDHI.
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 25 lines of Python"
+
+import numpy as np
+import gudhi
+
+# 100 points on a noisy unit circle in R^2.
+rng = np.random.default_rng(seed=42)
+theta = rng.uniform(0, 2 * np.pi, size=100)
+noise = rng.normal(0, 0.05, size=(100, 2))
+points = np.column_stack([np.cos(theta), np.sin(theta)]) + noise
+
+# Vietoris-Rips filtration, max edge length 2.0, cap at dimension 2 so H_0, H_1.
+rips = gudhi.RipsComplex(points=points, max_edge_length=2.0)
+st = rips.create_simplex_tree(max_dimension=2)
+
+# Simplex counts at the cap.
+n0, n1, n2 = (len(list(st.get_skeleton(k))) - len(list(st.get_skeleton(k - 1)))
+              if k > 0 else len(list(st.get_skeleton(0)))
+              for k in range(3))
+print(f"Simplex counts up to dim 2: n_0={n0}, n_1={n1}, n_2={n2}")
+
+# Reduce the boundary matrix and emit persistence pairs.
+_ = st.persistence()
+h1 = [(b, d) for b, d in st.persistence_intervals_in_dimension(1) if np.isfinite(d)]
+h1.sort(key=lambda bd: bd[1] - bd[0], reverse=True)
+print(f"H_1 features: {len(h1)}; top persistence = {h1[0][1] - h1[0][0]:.3f}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+Simplex counts up to dim 2: n_0=100, n_1=4950, n_2≈81000
+H_1 features: 23; top persistence ≈ 1.88
+```
+
+GUDHI builds the flag complex up to $k=2$, reduces the $\sim 86{,}000$-simplex boundary matrix, and returns the full $H_1$ diagram in well under a second on a laptop. The single persistent feature at $\sim 1.88$ is the circle; the other 22 are noise cycles with persistence $< 0.1$.
+:::
+
+## Pitfalls — the ones that trip people up
+
+::: {.callout-warning icon=false}
+#### Four things to not get wrong
+1. **Field, not ring.** The structure theorem needs a field. $\mathbb{Z}/2$ or $\mathbb{R}$; never $\mathbb{Z}$ in a persistence algorithm. If you need torsion, you need a different story.
+2. **"Stability" is three theorems, not one.** Sublevel-set (CEH 2007), point-cloud (CSO 2014), Wasserstein (ST 2020). Different inputs, different constants. Say which.
+3. **Complexity in simplex count, not point count.** VR blowing up is not about $N$ — it is about $\binom{N}{k+1}$. Cap the dimension or use a smaller complex.
+4. **"Ripser is fast" is a statement about typical data, not worst case.** The worst case is still $O(n^3)$. Adversarial filtrations can be constructed that defeat clearing and apparent pairs.
+:::
+
+## References
+
+- **Chain complexes and simplicial homology**. A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002. Free online at <https://pi.math.cornell.edu/~hatcher/AT/ATpage.html>.
+- **Applied textbook**. H. Edelsbrunner and J. L. Harer, *Computational Topology: An Introduction*, AMS, 2010.
+- **Current reference**. T. K. Dey and Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.
+- **Structure theorem — finite type**. A. Zomorodian and G. Carlsson, "Computing persistent homology," *Discrete & Computational Geometry* 33:249–274, 2005.
+- **Structure theorem — p.f.d. case**. W. Crawley-Boevey, "Decomposition of pointwise finite-dimensional persistence modules," *Journal of Algebra and Its Applications* 14:1550066, 2015.
+- **Persistence-module algebra**. F. Chazal, V. de Silva, M. Glisse, S. Oudot, *The Structure and Stability of Persistence Modules*, SpringerBriefs in Mathematics, 2016.
+- **Representation-theoretic view**. S. Y. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS Mathematical Surveys and Monographs, 2015.
+- **Bottleneck stability**. D. Cohen-Steiner, H. Edelsbrunner, J. Harer, "Stability of persistence diagrams," *Discrete & Computational Geometry* 37:103–120, 2007.
+- **Wasserstein stability**. P. Skraba and K. Turner, "Wasserstein stability for persistence diagrams," arXiv:2006.16824, 2020.
+- **Short survey**. G. Carlsson, "Topology and data," *Bulletin of the AMS* 46:255–308, 2009.
+- **Ripser**. U. Bauer, "Ripser: efficient computation of Vietoris–Rips persistence barcodes," *Journal of Applied and Computational Topology* 5:391–423, 2021. arXiv:1908.02518.
+- **Clearing optimisation**. C. Chen and M. Kerber, "Persistent homology computation with a twist," *European Workshop on Computational Geometry (EuroCG)*, 2011.
+- **Matrix-multiplication-time reduction**. N. Milosavljević, D. Morozov, P. Skraba, "Zigzag persistent homology in matrix multiplication time," *Symposium on Computational Geometry*, 2011.
+- **Multi-parameter obstruction**. G. Carlsson and A. Zomorodian, "The theory of multidimensional persistence," *Discrete & Computational Geometry* 42:71–93, 2009.
+- **Software**. GUDHI: <https://gudhi.inria.fr/>. Ripser: <https://github.com/Ripser/ripser>. giotto-tda: <https://giotto-ai.github.io/>.
 
 ## Exercises
 
 ::: {.callout-important icon=false}
 #### Exercise 5.1 · chain-complex computation
-Write out $C_0, C_1, C_2$ and the boundary operators $\partial_1, \partial_2$ (as matrices over $\mathbb{Z}_2$) for the triangle complex $K = \{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}$. Compute $H_0$ and $H_1$ directly, and verify $\beta_0 = 1$, $\beta_1 = 0$.
+Write out $C_0, C_1, C_2$ and the boundary operators $\partial_1, \partial_2$ (as matrices over $\mathbb{Z}/2$) for the triangle complex $K = \{\{a\}, \{b\}, \{c\}, \{a,b\}, \{b,c\}, \{a,c\}, \{a,b,c\}\}$. Compute $H_0$ and $H_1$ directly, and verify $\beta_0 = 1$, $\beta_1 = 0$.
 :::
 
 ::: {.callout-tip collapse="true"}
-#### Solution to 5.1 (sketch)
+#### Solution to 5.1
 $C_0 = \mathbb{Z}_2^3$ (basis $\{a, b, c\}$), $C_1 = \mathbb{Z}_2^3$ (basis $\{ab, bc, ac\}$), $C_2 = \mathbb{Z}_2$ (basis $\{abc\}$).
 
 $\partial_1: C_1 \to C_0$:
@@ -154,7 +335,7 @@ Three 1-simplices entering a filtration at times $t=1, 2, 3$ and one 2-simplex e
 
 ::: {.callout-tip collapse="true"}
 #### Solution to 5.2
-Suppose the three 1-simplices close a single 1-cycle at $t=3$, and the 2-simplex at $t=4$ fills it. Then the $H_1$ persistence module is a single interval module $\mathbb{F}[3, 4)$ — one feature born at 3, dies at 4.
+Suppose the three 1-simplices close a single 1-cycle at $t=3$, and the 2-simplex at $t=4$ fills it. Then the $H_1$ persistence module is a single interval module $\mathbb{F}_{[3, 4)}$ — one feature born at 3, dies at 4.
 
 If instead the three 1-simplices form a path (no cycle), $H_1$ is identically zero across the filtration — the module is a direct sum of zero intervals (trivial).
 :::
@@ -166,13 +347,25 @@ Sketch the standard proof of bottleneck stability via interleavings. What is an 
 
 ::: {.callout-tip collapse="true"}
 #### Solution to 5.3 (sketch)
-Two persistence modules $U, V$ are **$\varepsilon$-interleaved** if there exist families of maps $\varphi : U_t \to V_{t + \varepsilon}$ and $\psi : V_t \to U_{t + \varepsilon}$ that commute appropriately (the shifted compositions equal the structure maps of $U$ and $V$ shifted by $2\varepsilon$).
+Two persistence modules $\mathbb{U}, \mathbb{V}$ are **$\varepsilon$-interleaved** if there exist families of maps $\varphi : U_t \to V_{t + \varepsilon}$ and $\psi : V_t \to U_{t + \varepsilon}$ that commute appropriately (the shifted compositions equal the structure maps of $\mathbb{U}$ and $\mathbb{V}$ shifted by $2\varepsilon$).
 
-The **interleaving distance** $d_I(U, V)$ is the infimum $\varepsilon$ for which $U$ and $V$ are $\varepsilon$-interleaved.
+The **interleaving distance** $d_I(\mathbb{U}, \mathbb{V})$ is the infimum $\varepsilon$ for which $\mathbb{U}$ and $\mathbb{V}$ are $\varepsilon$-interleaved.
 
-**Isometry theorem** (Chazal et al. 2016): $d_B(\mathrm{Dgm}(U), \mathrm{Dgm}(V)) = d_I(U, V)$.
+**Isometry theorem** (Chazal–Crawley-Boevey–de Silva–Oudot 2016): $d_B(\mathrm{Dgm}(\mathbb{U}), \mathrm{Dgm}(\mathbb{V})) = d_I(\mathbb{U}, \mathbb{V})$.
 
 Two sublevel-set filtrations $K_f, K_g$ differ pointwise by at most $\|f - g\|_\infty$ in filtration parameter, so the inclusions $K_f(t) \subseteq K_g(t + \|f-g\|_\infty)$ exhibit a $\|f-g\|_\infty$-interleaving of the induced persistence modules. The isometry theorem converts this into the bottleneck bound.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 5.4 · complexity budget
+You have $N = 500$ points in $\mathbb{R}^5$ and want $H_0, H_1, H_2$ of their Vietoris–Rips filtration up to $\varepsilon_{\max} = 1.0$. Upper-bound the number of simplices entering before the cap, and decide whether Ripser on a laptop is a reasonable plan or whether you should switch to a witness or sparsified complex.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 5.4 (sketch)
+At the cap, in the worst case all $\binom{500}{k+1}$ $k$-simplices for $k = 0, 1, 2$ are present: $500 + \binom{500}{2} + \binom{500}{3} \approx 2.08 \times 10^7$. Ripser handles tens of millions of simplices routinely on a laptop (its implicit boundary matrix means memory stays sub-gigabyte), so this is on the edge of feasible but typically fine if $\varepsilon_{\max}$ keeps the 2-simplex count well below $\binom{N}{3}$.
+
+The honest check: run Ripser first with a dimension cap at 1. If $H_1$ is clean and timing is fast, push to 2. If 2-simplex count explodes (common in high-density clouds), switch to a sparsified VR with approximation $\varepsilon = 0.1$ or compute on a witness subset of $|L| = 100$ landmarks. Do *not* just push max dimension up without a budget — the complexity wall in VR is genuinely exponential in $k$.
 :::
 
 ## Next

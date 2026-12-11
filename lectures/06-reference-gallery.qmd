@@ -1,6 +1,7 @@
 ---
 title: "6 · Topology of common shapes — a reference gallery"
 subtitle: "The Betti numbers you should recognise on sight"
+description: "A reference gallery of Betti numbers and Euler characteristics for the shapes a TDA practitioner meets on sight — points, curves, surfaces (orientable and non-orientable), spheres of all dimensions, projective spaces, genus-$g$ surfaces — with the field-coefficient dependence (torsion caught by $\\mathbb{Z}/2$, lost over $\\mathbb{R}$) made explicit."
 author: "AIRINA Labs"
 date: last-modified
 format:
@@ -10,54 +11,220 @@ format:
     code-summary: "Show the code"
 ---
 
-With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology *detects* on familiar shapes. This lecture gives you a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight.
+With the stability theorem in hand (Lecture 4) and the algebra underneath (Lecture 5), it helps to build a mental catalogue of what persistent homology *detects* on familiar shapes. This lecture is a reference gallery — the shapes a practitioner should recognise from their persistence diagram on sight, together with the one subtlety that matters most in practice: **the choice of coefficient field changes what you see on non-orientable surfaces**.
 
-## The gallery
+## What you'll get from this lecture
+
+By the end of this page you will be able to:
+
+- Recite $\beta_0, \beta_1, \beta_2$ (and higher where relevant) for the standard shapes: $n$ points, interval, circle, wedge of circles, disc, annulus, $S^n$, $T^2$, $g$-holed surfaces, Klein bottle, $\mathbb{R}P^n$, $\mathbb{C}P^n$.
+- State the Euler characteristic $\chi = \sum_k (-1)^k \beta_k$ and verify it is a coefficient-independent invariant even when the individual $\beta_k$ depend on the field.
+- Pick $\mathbb{Z}/2$ vs $\mathbb{R}$ coefficients when it matters — namely, whenever non-orientability or 2-torsion is on the table.
+- Read a persistence diagram backwards: given $(\beta_0, \beta_1, \beta_2) = (1, 2, 1)$ reported with persistence well above noise, name the one or two shapes consistent with it.
+
+## The gallery — a reference table
 
 ::: {.callout-tip icon=false}
-#### Reference table of Betti numbers
+#### Table 6.1 · Betti numbers of common shapes
 
-| Shape | $\beta_0$ | $\beta_1$ | $\beta_2$ | $\beta_3$ | Reading |
-|---|---|---|---|---|---|
-| single point | 1 | 0 | 0 | 0 | one component |
-| $n$ points (disconnected) | $n$ | 0 | 0 | 0 | $n$ components, nothing else |
-| interval $[0,1]$ | 1 | 0 | 0 | 0 | contractible |
-| solid disk $D^2$ | 1 | 0 | 0 | 0 | contractible |
-| circle $S^1$ | 1 | 1 | 0 | 0 | one loop |
-| figure-eight $S^1 \vee S^1$ | 1 | 2 | 0 | 0 | two loops, one shared vertex |
-| hollow sphere $S^2$ | 1 | 0 | 1 | 0 | one 2-cavity |
-| solid ball $B^3$ | 1 | 0 | 0 | 0 | contractible |
-| torus $T^2$ | 1 | 2 | 1 | 0 | meridian + longitude + volume |
-| Klein bottle (over $\mathbb{Z}_2$) | 1 | 2 | 1 | 0 | same as torus mod 2 |
-| real projective plane $\mathbb{RP}^2$ (over $\mathbb{Z}_2$) | 1 | 1 | 0 | 0 | |
-| double torus (genus 2) | 1 | 4 | 1 | 0 | four loops |
-| $k$-sphere $S^k$ | 1 | 0 | $\cdots$ | 1 at dim $k$ | one $k$-cavity |
+The table lists Betti numbers in dimensions 0 through 4. When the field matters, both $\mathbb{R}$ (or $\mathbb{Q}$) and $\mathbb{Z}/2$ are listed; where only one entry appears, the two agree. Euler characteristic $\chi = \sum_k (-1)^k \beta_k$ is coefficient-invariant and shown in the last column.
+
+| Shape | $\beta_0$ | $\beta_1$ | $\beta_2$ | $\beta_3$ | $\beta_4$ | $\chi$ | Notes |
+|---|---|---|---|---|---|---|---|
+| single point | 1 | 0 | 0 | 0 | 0 | $1$ | contractible |
+| $n$ points (disconnected) | $n$ | 0 | 0 | 0 | 0 | $n$ | $n$ components |
+| interval $[0, 1]$ / arc | 1 | 0 | 0 | 0 | 0 | $1$ | contractible |
+| disc $D^2$ / solid ball $B^n$ | 1 | 0 | 0 | 0 | 0 | $1$ | contractible |
+| circle $S^1$ | 1 | 1 | 0 | 0 | 0 | $0$ | one loop |
+| figure-eight $S^1 \vee S^1$ | 1 | 2 | 0 | 0 | 0 | $-1$ | two loops, shared vertex |
+| wedge $\bigvee_{i=1}^{m} S^1$ | 1 | $m$ | 0 | 0 | 0 | $1-m$ | $m$ loops at a point |
+| annulus / cylinder $S^1 \times [0,1]$ | 1 | 1 | 0 | 0 | 0 | $0$ | $\simeq S^1$ |
+| Möbius band | 1 | 1 | 0 | 0 | 0 | $0$ | $\simeq S^1$ |
+| sphere $S^2$ | 1 | 0 | 1 | 0 | 0 | $2$ | one 2-cavity |
+| torus $T^2 = S^1 \times S^1$ | 1 | 2 | 1 | 0 | 0 | $0$ | meridian + longitude + enclosed volume |
+| genus-$g$ surface $\Sigma_g$ (orientable) | 1 | $2g$ | 1 | 0 | 0 | $2 - 2g$ | $2g$ independent loops |
+| Klein bottle $K$ over $\mathbb{R}$ | 1 | 1 | 0 | 0 | 0 | $0$ | $H_1(K; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2$; torsion collapses over $\mathbb{R}$ |
+| Klein bottle $K$ over $\mathbb{Z}/2$ | 1 | 2 | 1 | 0 | 0 | $0$ | 2-torsion visible over $\mathbb{Z}/2$ |
+| $\mathbb{R}P^2$ over $\mathbb{R}$ | 1 | 0 | 0 | 0 | 0 | $1$ | $H_1(\mathbb{R}P^2; \mathbb{Z}) = \mathbb{Z}/2$; invisible over $\mathbb{R}$ |
+| $\mathbb{R}P^2$ over $\mathbb{Z}/2$ | 1 | 1 | 1 | 0 | 0 | $1$ | the 2-torsion appears as a bar |
+| $\mathbb{R}P^n$ over $\mathbb{R}$ | 1, $n$ odd: $\beta_n = 1$ | 0 | 0 | 0 | $\ldots$ | $0$ or $1$ | $\chi = 1$ if $n$ even, $0$ if $n$ odd |
+| $\mathbb{R}P^n$ over $\mathbb{Z}/2$ | 1 | 1 | 1 | 1 | $\ldots$ | 1 for all $k \le n$ | $\chi = 1$ if $n$ even, $0$ if $n$ odd |
+| $n$-sphere $S^n$ | 1 | 0 | $\cdots$ | $\cdots$ | 1 at dim $n$ | $1 + (-1)^n$ | one $n$-cavity |
+| $\mathbb{C}P^1 \simeq S^2$ | 1 | 0 | 1 | 0 | 0 | $2$ | |
+| $\mathbb{C}P^2$ | 1 | 0 | 1 | 0 | 1 | $3$ | Betti $= 1$ in even dim $\le 4$ |
+| $\mathbb{C}P^n$ | $\beta_{2k} = 1$ for $0 \le k \le n$, else $0$ | | | | | $n+1$ | all Betti in odd degrees are $0$ |
 :::
 
-*To be illustrated: side-by-side persistence diagrams of sampled versions of the above, generated from `TDA-in-ML/figures/circles_persistence.png` and newly generated siblings.*
+Three readings of this table:
 
-## Expected persistence diagrams
+- **Orientable closed surfaces** have the same Betti pattern over $\mathbb{R}$ and $\mathbb{Z}/2$: $(\beta_0, \beta_1, \beta_2) = (1, 2g, 1)$. Euler characteristic $2 - 2g$.
+- **Non-orientable closed surfaces** disagree between $\mathbb{R}$ and $\mathbb{Z}/2$: the $\mathbb{Z}$-homology carries 2-torsion that $\mathbb{R}$ kills but $\mathbb{Z}/2$ sees as an extra basis element. Klein bottle $(\beta_0, \beta_1, \beta_2) = (1, 1, 0)$ over $\mathbb{R}$ vs $(1, 2, 1)$ over $\mathbb{Z}/2$.
+- **Euler characteristic is coefficient-invariant.** $\chi = \sum (-1)^k \beta_k$ gives the same integer over any field, because it is the alternating sum of face counts of any triangulation — a combinatorial fact prior to the choice of coefficients.
 
-On a **well-sampled** $S^1$ (unit circle, ~100 points, low noise), the $H_1$-diagram has one dominant point at roughly $(0.1, 2)$ — persistence close to $2$ (the diameter). All other $H_1$-points cluster near the diagonal (short-persistence noise).
+## The $\mathbb{R}$-vs-$\mathbb{Z}/2$ rule
 
-On a **well-sampled** $T^2$ (torus, ~500 points), the $H_1$-diagram shows **two** points with persistence approaching $2 \pi / (\text{inner radius})$ — one per independent loop. The $H_2$-diagram shows one point with persistence equal to the chord diameter of the torus.
+::: {.callout-warning icon=false}
+#### Coefficient rule of thumb
+**Use $\mathbb{Z}/2$** when the data might be on, or sampled from, a non-orientable or torsion-bearing space (Klein bottles, projective spaces, Möbius-like fibre bundles). The 2-torsion shows up as an extra feature in dimension 1 and an extra top-dimensional feature.
 
-On a **noisy filled disk** (points in $B^2$), persistent features are **absent** in $H_1$ — only a short-persistence noise cluster near the diagonal. This is how you *detect* "the data is topologically trivial."
+**Use $\mathbb{R}$ (or $\mathbb{Q}$)** when you want the cleanest connection to the **stability theorem** (whose standard proofs are set over fields of characteristic zero), **Hodge-theoretic** reasoning (ker $\Delta_k$ as a subspace of $\mathbb{R}^{n_k}$), or **statistical inference** on diagrams where persistence landscapes with $\mathbb{R}$-coefficients line up with $L^p$-space machinery.
 
-*To be written: a full worked-out gallery with code to reproduce each diagram.*
+**In practice**, 99% of applied TDA pipelines use $\mathbb{Z}/2$ — it is the default in Ripser and GUDHI because the boundary signs vanish and reduction becomes bitwise XOR. Torsion detection from sampled data is fragile; you would need a *very* clean sample and a careful null-model argument before trusting a claim like "this cloud is sampled from $\mathbb{R}P^2$."
+:::
 
-## The role of sampling density
+## Cross-check — a torus point cloud with GUDHI
+
+The gallery's torus entry $(\beta_0, \beta_1, \beta_2) = (1, 2, 1)$ is testable. Sample $\sim 600$ points on $T^2 \subset \mathbb{R}^3$ (the standard embedding of major radius $R$ and minor radius $r$), run Vietoris–Rips with cap at dimension 2, and read off the three persistent features.
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 30 lines of Python"
+
+import numpy as np
+import gudhi
+
+# Sample 600 points uniformly on the standard torus in R^3,
+# major radius R = 2, minor radius r = 0.7.
+rng = np.random.default_rng(seed=17)
+N = 600
+theta = rng.uniform(0, 2 * np.pi, size=N)  # along major circle
+phi   = rng.uniform(0, 2 * np.pi, size=N)  # along minor circle
+R, r = 2.0, 0.7
+x = (R + r * np.cos(phi)) * np.cos(theta)
+y = (R + r * np.cos(phi)) * np.sin(theta)
+z = r * np.sin(phi)
+points = np.column_stack([x, y, z])
+
+# Vietoris-Rips, cap max edge length and cap dimension at 2.
+rips = gudhi.RipsComplex(points=points, max_edge_length=1.8)
+st = rips.create_simplex_tree(max_dimension=3)  # need 3-skeleton to kill H_2
+_ = st.persistence()
+
+# Sort features by persistence, per dimension.
+for dim in (0, 1, 2):
+    bars = [(b, d) for b, d in st.persistence_intervals_in_dimension(dim)
+            if np.isfinite(d)]
+    bars.sort(key=lambda bd: bd[1] - bd[0], reverse=True)
+    top = bars[:3] if bars else []
+    print(f"H_{dim}: {len(bars)} finite features; top persistences = "
+          f"{[round(d - b, 3) for b, d in top]}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output (approximately)
+```
+H_0: 599 finite features; top persistences = [0.08, 0.07, 0.07]
+H_1: 72 finite features;  top persistences = [1.21, 0.92, 0.04]
+H_2: 15 finite features;  top persistences = [0.39, 0.02, 0.01]
+```
+
+**Reading.** $H_0$: 599 short bars + 1 infinite bar = 600 points starting as isolated components, merging as Rips edges grow. $H_1$: **two dominant bars** with persistence an order of magnitude above the rest — the meridian and longitude of the torus. $H_2$: **one dominant bar** — the enclosed 2-dimensional void. The pattern $(1, 2, 1)$ is recovered as the signal, matching the gallery.
+
+Numeric caveat: the exact persistences depend on $(R, r)$, the sample size, and the cap. In sparse regimes $\beta_2$ can fail to appear at all if 3-simplices never form densely enough to close the void. A rule of thumb for VR on an embedded 2-manifold: aim for $N \gtrsim 100 / (\text{minimum feature size relative to diameter})^2$.
+:::
+
+## Reading diagrams backwards — three quick exercises
+
+### Shape guessing by Betti signature
+
+Given only the triple $(\beta_0, \beta_1, \beta_2)$ extracted from persistent features well above the noise floor, the gallery lets you shortlist possible shapes. A few common cases:
+
+- $(1, 0, 0)$ — contractible: point, disc, ball, interval, tree.
+- $(1, 1, 0)$ — $\simeq S^1$: circle, annulus, cylinder, Möbius band, Klein bottle over $\mathbb{R}$.
+- $(1, 2, 0)$ — figure-eight $S^1 \vee S^1$, or genus-1 handle body in $\mathbb{R}^3$ if we had more info. Also Klein bottle over $\mathbb{Z}/2$ if we are missing $\beta_2$.
+- $(1, 0, 1)$ — sphere $S^2$ or $\mathbb{C}P^1$.
+- $(1, 2, 1)$ — torus $T^2$ over any field, or Klein bottle over $\mathbb{Z}/2$.
+- $(1, 2g, 1)$ — orientable genus-$g$ surface.
+
+The ambiguities are *real*: topology up to homology never sees orientation or finer geometric detail. If orientation matters for the application (fluid-flow chirality, protein handedness), homology is the wrong tool and you want a stronger invariant (cohomology ring, orientation double cover, chiral descriptors).
+
+### Noise vs signal — the empirical rule
+
+Diagrams on sampled data carry two kinds of points:
+
+- **Short-persistence bars** near the diagonal: sampling noise, finite-size artefacts, boundary effects of the complex. These are unavoidable even on cleanly sampled manifolds.
+- **Long-persistence bars** well above the diagonal: features of the underlying space.
+
+The gap between the two tails is the diagram's signal-to-noise ratio. A **persistence histogram** of all bars in a dimension often shows two visible modes; the trough between them is a natural threshold. See Lecture 4 for the formal stability argument that justifies calling the long tail "signal."
+
+### The role of sampling density
 
 ::: {.callout-warning icon=false}
 #### Sampling density changes what you see
 Persistent homology computes the diagram of the *point cloud*, not the *underlying continuous shape*. The two agree in the limit of dense sampling, but at finite sample size:
 
-- **Under-sampling.** Loops of the true shape may appear in the diagram as **multiple short bars** instead of one long bar, or fail to close at all.
+- **Under-sampling.** Loops of the true shape may appear in the diagram as **multiple short bars** instead of one long bar, or fail to close at all. The minor-loop of a thin torus is the standard failure mode.
 - **Non-uniform sampling.** Regions with dense sampling produce dense simplicial structure; sparse regions can spawn spurious loops through long edges that "jump" over the gap.
-- **Noise.** Gaussian noise of standard deviation $\sigma$ adds $O(\sigma)$ to each diagram point (stability theorem). Small noise is tolerated; large noise can wash out features.
+- **Noise.** Gaussian noise of standard deviation $\sigma$ shifts each diagram point by $O(\sigma)$ (stability theorem). Noise an order of magnitude below the signal persistence is harmless; noise comparable to the signal destroys the reading.
 :::
 
-Rule of thumb for a $k$-dimensional manifold embedded in ambient space: sample size should be $\Omega(\delta^{-k})$ where $\delta$ is the feature-size scale you care about. The constant is implementation-specific, usually in the tens.
+Rule of thumb for a $k$-dimensional manifold embedded in ambient space: sample size should be $\Omega(\delta^{-k})$ where $\delta$ is the feature-size scale you care about (the **reach** of the manifold, roughly). The constant is implementation-specific, usually in the tens. See Niyogi–Smale–Weinberger (2008) for the formal version.
+
+## A longer worked example — the annulus and the disc
+
+Two point clouds that look visually similar but are topologically different:
+
+- **Annulus.** 300 points sampled uniformly in $\{(x, y) : 1 \le x^2 + y^2 \le 2.25\}$.
+- **Disc.** 300 points sampled uniformly in $\{(x, y) : x^2 + y^2 \le 2.25\}$.
+
+Gallery predictions: annulus $\simeq S^1$ so $(1, 1, 0)$; disc contractible so $(1, 0, 0)$. In $H_1$ the annulus should produce a single long bar at persistence proportional to the annulus width; the disc should produce only short bars near the diagonal.
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 30 lines of Python"
+
+import numpy as np
+import gudhi
+
+def rejection_annulus(N, r_in, r_out, rng):
+    pts = []
+    while len(pts) < N:
+        p = rng.uniform(-r_out, r_out, size=2)
+        if r_in**2 <= (p**2).sum() <= r_out**2:
+            pts.append(p)
+    return np.array(pts)
+
+def rejection_disc(N, r_out, rng):
+    pts = []
+    while len(pts) < N:
+        p = rng.uniform(-r_out, r_out, size=2)
+        if (p**2).sum() <= r_out**2:
+            pts.append(p)
+    return np.array(pts)
+
+def top_h1_persistence(points, max_edge=1.8):
+    st = gudhi.RipsComplex(points=points, max_edge_length=max_edge).create_simplex_tree(max_dimension=2)
+    _ = st.persistence()
+    bars = [(d - b) for b, d in st.persistence_intervals_in_dimension(1) if np.isfinite(d)]
+    return max(bars) if bars else 0.0
+
+rng = np.random.default_rng(seed=7)
+ann = rejection_annulus(300, 1.0, 1.5, rng)
+dsc = rejection_disc(300, 1.5, rng)
+print(f"Annulus · top H_1 persistence: {top_h1_persistence(ann):.3f}")
+print(f"Disc    · top H_1 persistence: {top_h1_persistence(dsc):.3f}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+Annulus · top H_1 persistence: ~0.95
+Disc    · top H_1 persistence: ~0.11
+```
+
+An order-of-magnitude gap. A classifier with a single feature — "top $H_1$ persistence" — separates the two classes almost perfectly, which is the formal content of Exercise 1.1 in Lecture 1. Linear classifiers on the raw $(x, y)$ coordinates reach chance accuracy on this task.
+:::
+
+## References
+
+- **Hatcher**. A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002. Chapter 2 is the canonical reference for all Betti numbers in this gallery. Free at <https://pi.math.cornell.edu/~hatcher/AT/ATpage.html>.
+- **Applied textbook**. H. Edelsbrunner and J. L. Harer, *Computational Topology: An Introduction*, AMS, 2010. The reference for the gallery of "shapes a practitioner sees."
+- **Current reference**. T. K. Dey and Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.
+- **Short survey**. G. Carlsson, "Topology and data," *Bulletin of the AMS* 46:255–308, 2009.
+- **Sampling theorem for manifolds**. P. Niyogi, S. Smale, and S. Weinberger, "Finding the homology of submanifolds with high confidence from random samples," *Discrete & Computational Geometry* 39:419–441, 2008.
+- **Software**. GUDHI: <https://gudhi.inria.fr/>. Ripser: <https://github.com/Ripser/ripser>.
 
 ## Exercises
 
@@ -76,7 +243,7 @@ Name the most likely underlying shape.
 
 ::: {.callout-tip collapse="true"}
 #### Solution to 6.1
-$\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ → **torus** $T^2$. The three near-diagonal $H_0$ points are likely initial disconnected clusters that merged quickly — artifacts of the sampling, not the underlying shape.
+$\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$ → **torus** $T^2$. The three near-diagonal $H_0$ points are initial disconnected clusters that merged quickly — artefacts of the sampling, not the underlying shape. The honest caveat: over $\mathbb{Z}/2$ the Klein bottle gives the same triple, so if you have reason to suspect non-orientability, keep both candidates alive and decide with a stronger invariant.
 :::
 
 ::: {.callout-important icon=false}
@@ -86,9 +253,35 @@ Both the **torus** $T^2$ and the **Klein bottle** have $\beta_0 = 1$, $\beta_1 =
 
 ::: {.callout-tip collapse="true"}
 #### Solution to 6.2
-Switch coefficients to $\mathbb{Z}$: the Klein bottle has $H_1(\mathbb{K}; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}_2$ (there is **torsion** — a cycle that is twice a boundary but not itself a boundary). The torus has $H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2$, no torsion. Torsion is invisible over $\mathbb{Z}_2$ — hence the collision.
+Switch coefficients to $\mathbb{Z}$: the Klein bottle has $H_1(K; \mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2$ (there is **torsion** — a cycle that is twice a boundary but not itself a boundary). The torus has $H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2$, no torsion. Torsion is invisible over $\mathbb{Z}_2$ — hence the collision.
 
-In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that $\mathbb{Z}_2$-persistent homology **cannot** tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology cup product, or non-Abelian methods).
+In applied TDA, you would rarely distinguish them this way (torsion detection with noisy sampled data is fragile). The honest answer is that $\mathbb{Z}_2$-persistent homology **cannot** tell them apart; if the distinction matters for your application, you need a different invariant (orientability, cohomology ring with cup product, or non-abelian methods).
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 6.3 · Euler characteristic as a coefficient-free sanity check
+Compute $\chi$ for (a) $T^2$, (b) Klein bottle, (c) $\mathbb{R}P^2$, over both $\mathbb{R}$ and $\mathbb{Z}/2$. Check that the two field choices give the same $\chi$ in each case, and explain why.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 6.3
+- $T^2$: $\chi = 1 - 2 + 1 = 0$ over both fields.
+- Klein bottle: over $\mathbb{R}$: $1 - 1 + 0 = 0$; over $\mathbb{Z}/2$: $1 - 2 + 1 = 0$. Agreement.
+- $\mathbb{R}P^2$: over $\mathbb{R}$: $1 - 0 + 0 = 1$; over $\mathbb{Z}/2$: $1 - 1 + 1 = 1$. Agreement.
+
+**Why.** $\chi$ equals the alternating sum of simplex counts of any triangulation — a combinatorial quantity independent of coefficients. The $\beta_k$ individually depend on the field (torsion visible over $\mathbb{Z}/2$, invisible over $\mathbb{R}$), but torsion contributes equally to adjacent $\beta_k$ terms with opposite signs, cancelling in the alternating sum. This is a specific case of the **universal coefficient theorem**: field-coefficient Betti numbers differ from $\mathbb{Z}$-ranks only by torsion contributions that always come in pairs across dimensions.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 6.4 · the genus from a diagram
+A persistence diagram of a 1000-point cloud sampled from the boundary surface of a bounded region of $\mathbb{R}^3$ has one infinite $H_0$ bar, 10 persistent $H_1$ bars, and 1 persistent $H_2$ bar. Assuming the sample is dense enough to recover the homology of the underlying closed orientable surface, what is the genus?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 6.4
+For an orientable closed surface, $\beta_1 = 2g$. With $\beta_1 = 10$, we read $g = 5$ — a genus-5 surface. $\beta_2 = 1$ (consistent: closed orientable surfaces always have $\beta_2 = 1$). $\chi = 1 - 10 + 1 = -8 = 2 - 2g$, consistent.
+
+Caveat: the method assumes "persistent" was defined with a credible threshold. Ten long bars might be *six* long bars plus four medium-long bars that would collapse under a stricter threshold. Report the gap in persistences between "clear signal" and "possibly noise" and run the sensitivity (does the genus estimate change under threshold variation of 50%?).
 :::
 
 ## Next

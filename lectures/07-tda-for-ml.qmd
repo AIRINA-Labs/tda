@@ -1,6 +1,7 @@
 ---
 title: "7 · TDA for machine learning"
 subtitle: "From a persistence diagram to a feature vector a classifier can eat"
+description: "How to turn a persistence diagram — a multiset in a non-Euclidean space — into a feature vector downstream ML can consume. Covers Betti curves, persistence landscapes (Bubenik 2015), persistence images (Adams et al. 2017), kernels on diagrams, differentiable-persistence layers (PersLay, TopologyLayer), and an honest reading of when TDA features beat a strong baseline and when they do not."
 author: "AIRINA Labs"
 date: last-modified
 format:
@@ -10,80 +11,214 @@ format:
     code-summary: "Show the code"
 ---
 
-Lectures 2–4 built the persistence pipeline up through the diagram. This lecture bridges to **machine learning**: turn a persistence diagram — a multiset of points in a non-Euclidean space — into a feature vector of fixed dimension that a scikit-learn classifier, a gradient boosting model, or a neural network can consume.
+Lectures 2–4 built the persistence pipeline up through the diagram. This lecture bridges to **machine learning**: turn a persistence diagram — a multiset of points in a non-Euclidean space — into a feature vector of fixed dimension that a scikit-learn classifier, a gradient boosting model, or a neural network can consume. Then it tells you, honestly, when the resulting features *help* and when they are marginal.
 
-## Why we need vectorisation
+## What you'll get from this lecture
 
-A persistence diagram has no fixed dimension. Different datasets produce different numbers of persistence pairs. Diagram space is a **metric space** (via bottleneck / Wasserstein) but not a **vector space** — you cannot add two diagrams coordinate-wise in any natural way.
+By the end of this page you will be able to:
 
-To use the diagram as an ML feature, we need a map
+- Explain why a persistence diagram is not a vector and what stability property we require of any vectorisation.
+- Compute and interpret three canonical vectorisations — **Betti curves**, **persistence landscapes** (Bubenik 2015), and **persistence images** (Adams et al. 2017) — including the Lipschitz constants that make them stable.
+- Pick between them for a given ML task on the right grounds: Betti curves as baseline, landscapes for statistical inference, images for CNN / high-capacity models, kernels when the classifier is a kernel SVM.
+- State what differentiable-persistence layers (PersLay, TopologyLayer) are *for* and the subtlety that makes their loss surface piecewise smooth rather than smooth.
+- Articulate the **honest regime** in which TDA features meaningfully move a downstream metric, and the broader regime in which they do not (the $8 \times 8$ digits experiment of Lab 2 is a concrete anchor).
+
+## 7.1 · Why we need vectorisation at all
+
+A persistence diagram $D = \{(b_i, d_i)\}_{i \in I}$ is a **multiset** in the extended plane. Two obstacles to feeding it to a classical ML model:
+
+1. **No fixed dimension.** Different inputs produce different numbers of persistence pairs. A random forest wants a feature vector of fixed length.
+2. **No natural vector-space structure.** Diagram space $(\mathcal{D}, d_B)$ or $(\mathcal{D}, W_p)$ is a metric space, not a vector space. "Add two diagrams coordinate-wise" has no natural meaning: which points of $D_1$ pair with which of $D_2$?
+
+A **vectorisation** is a map
 $$
-\Phi : \mathrm{Dgm} \longrightarrow \mathbb{R}^d
+\Phi : (\mathcal{D}, d_B) \longrightarrow (\mathbb{R}^d, \|\cdot\|_2)
 $$
-that is **stable**: $\|\Phi(D_1) - \Phi(D_2)\|_2 \le L \cdot d_B(D_1, D_2)$ for some constant $L$. Stability of $\Phi$ composed with stability of $\mathrm{Dgm}$ gives a Lipschitz pipeline from raw data to feature vector — a rare guarantee in ML.
-
-## Three standard vectorisations
-
-### 7.1 · Persistence statistics
-
-The simplest approach: extract scalar summaries of the diagram.
-
-| Statistic | Formula |
-|---|---|
-| Number of features | $\#\mathrm{Dgm}_k$ |
-| Total persistence | $\sum_i (d_i - b_i)$ |
-| Maximum persistence | $\max_i (d_i - b_i)$ |
-| Persistent entropy | $-\sum_i p_i \log p_i$ where $p_i = (d_i - b_i) / \text{total}$ |
-| Average birth | $\frac{1}{n}\sum b_i$ |
-| Average death | $\frac{1}{n}\sum d_i$ |
-
-Stack these across dimensions $k = 0, 1, (2)$ and you have a compact ~10–20-dimensional feature vector per sample. This is the vector the digits-classification lab uses.
-
-### 7.2 · Persistence landscapes
+sending each diagram to a vector of fixed length $d$. The quality criterion is **Lipschitz stability**: there exists $L > 0$ with
+$$
+\|\Phi(D_1) - \Phi(D_2)\|_2 \;\le\; L \cdot d_B(D_1, D_2)
+$$
+for all diagrams. Composed with the input-to-diagram stability theorem (Lecture 4), this gives a Lipschitz-stable pipeline from raw data to feature vector — a guarantee few ML feature extractors provide out of the box.
 
 ::: {.callout-note icon=false}
-#### Definition 7.1 · persistence landscape (Bubenik 2015)
-For a persistence diagram $D = \{(b_i, d_i)\}$, define the **tent function** for point $(b_i, d_i)$ as
+#### Why Lipschitz matters, in one sentence
+A Lipschitz vectorisation plus the diagram-stability theorem plus a Lipschitz classifier gives you a finite-sample generalisation bound of the form "error on noisy input $\le$ error on clean input + $L \cdot$ (perturbation size)." The constants are rarely tight, but the guarantee is a real one — most ML pipelines offer no such thing.
+:::
+
+## 7.2 · Three canonical vectorisations
+
+### Betti curves
+
+::: {.callout-note icon=false}
+#### Definition 7.1 · Betti curve
+For a persistence diagram $D_k$ in dimension $k$ and $t \in \mathbb{R}$, the **$k$-th Betti curve** is
 $$
-f_i(t) = \max\bigl(0, \min(t - b_i, d_i - t)\bigr).
-$$
-The **$k$-th landscape function** is
-$$
-\lambda_k(t) = \operatorname{kmax}_i f_i(t) \quad \text{(the $k$-th largest value of } f_i(t) \text{ over all } i).
+\beta_k(t) \;=\; \#\{(b, d) \in D_k : b \le t < d\} \;=\; \sum_{(b,d) \in D_k} \mathbf{1}[b \le t < d].
 $$
 :::
 
-Each $\lambda_k$ is a real-valued function on $\mathbb{R}$. Discretising at a fixed grid gives a vector. Landscapes are **stable** (Lipschitz constant 1 in the $L^\infty$ landscape distance vs bottleneck distance of diagrams), invertible on well-conditioned diagrams, and additive (the landscape of a union of diagrams is the sum).
+$\beta_k(t)$ counts how many features are alive at scale $t$. Sampled on a fixed grid $t_1 < \cdots < t_m$, it produces a vector in $\mathbb{R}^m$. **Properties.**
 
-*To be written: worked landscape computation on the triangle and square from Lecture 3.*
+- **Fast.** Linear in diagram size.
+- **Interpretable.** One scalar per dimension per scale; $\beta_k(t)$ *is* the Betti number at scale $t$.
+- **Stable in $L^1$.** $\|\beta_k - \beta_k'\|_{L^1} \le d_W^1(D_k, D_k')$ under 1-Wasserstein.
+- **Information-lossy.** Loses the birth–death pairing: a bar $[0.1, 0.9)$ contributes the same to the Betti curve at $t = 0.5$ as a bar $[0.4, 0.6)$. Bars are reduced to lifetimes projected onto the filtration axis.
 
-### 7.3 · Persistence images
+Use Betti curves as a cheap baseline. Often, surprisingly, they are 85–95% as predictive as the fancier vectorisations on standard ML tasks.
+
+### Persistence landscapes
 
 ::: {.callout-note icon=false}
-#### Definition 7.2 · persistence image (Adams et al. 2017)
-Transform each diagram point $(b, d)$ to $(b, d - b)$ (birth, persistence). Place a 2D Gaussian kernel centred at each transformed point, weighted by a function of persistence. Rasterise the resulting sum onto a fixed grid.
+#### Definition 7.2 · persistence landscape (Bubenik 2015)
+For each $(b_i, d_i) \in D_k$, the **tent function** is
+$$
+f_i(t) \;=\; \max\bigl(0,\; \min(t - b_i,\; d_i - t)\bigr).
+$$
+The **$k$-th landscape function** at level $\ell$ is
+$$
+\lambda_\ell(t) \;=\; \operatorname{kmax}_{i} f_i(t) \quad \text{(the } \ell\text{-th largest value among } \{f_i(t)\}_i \text{)}.
+$$
+The **persistence landscape** is the sequence $\lambda_1, \lambda_2, \lambda_3, \ldots$ of functions on $\mathbb{R}$.
 :::
 
-The output is a fixed-size image that can be fed to any convolutional network or flattened to a vector. Hyperparameters (kernel bandwidth, grid resolution, weighting function) are many but default settings in `persim.PersistenceImager` work well for most ML tasks.
+Each $\lambda_\ell$ is a piecewise-linear real-valued function on $\mathbb{R}$. Discretise on a grid of $m$ values of $t$ and keep the first $L$ levels: a vector in $\mathbb{R}^{L \cdot m}$.
 
-Persistence images are stable, finite-dimensional, and — crucially — **differentiable in the input diagram**, which makes them compatible with gradient-based pipelines.
+**Why landscapes.** They are **1-Lipschitz** in bottleneck:
+$$
+\|\lambda - \lambda'\|_\infty \;\le\; d_B(D, D'),
+$$
+and they inherit a clean $L^p$-space structure. This makes them the right vectorisation when you want to do **statistical tests on topological features** — central-limit theorems for averages of landscapes, confidence intervals, bootstrapped persistence tests (Chazal et al. 2015 on the convergence of empirical landscapes to their population counterparts).
 
-### 7.4 · Betti curves on a grid
+**Limitations.** Information-sparse: only $L$ features per scale are visible. In practice $L = 3$ or $L = 5$ captures most of the signal for one-feature-dominant data, but if your diagram has many comparably-persistent features, higher $L$ matters.
 
-For each dimension $k$, sample $\beta_k(\varepsilon)$ at a fixed grid of $\varepsilon$ values. The resulting vector in $\mathbb{R}^{\text{grid size}}$ is a Betti-curve feature. Simple, often surprisingly effective as a baseline.
+### Persistence images
 
-## Practical rules for using TDA features in an ML pipeline
+::: {.callout-note icon=false}
+#### Definition 7.3 · persistence image (Adams et al. 2017)
+Transform each diagram point $(b, d)$ to $(b, p)$ with $p = d - b$ — the **birth–persistence** plane. Place a Gaussian kernel $g_{(b, p), \sigma}$ centred at $(b, p)$, weight by a non-decreasing function $w(p)$ of persistence (typically $w(p) = p$ or $w(p) = \arctan(p)$), and sum:
+$$
+\rho_D(x, y) \;=\; \sum_{(b, p)} w(p) \cdot g_{(b, p), \sigma}(x, y).
+$$
+Rasterise $\rho_D$ on a fixed grid in the birth–persistence plane: a **persistence image** in $\mathbb{R}^{m \times m}$.
+:::
+
+**Three hyperparameters**: grid resolution $m$, kernel bandwidth $\sigma$, persistence weighting $w$. Defaults in `persim.PersistenceImager` work for most ML tasks; tune when it matters.
+
+**Why images.** They are finite-dimensional (resolution $m^2$), stable in 1-Wasserstein (Lipschitz constant depending on the bandwidth and the weight function; see Adams et al. 2017 Theorem 10), and — crucially — **differentiable** in the diagram point coordinates. This makes them compatible with gradient-based pipelines. A persistence image is also, literally, an image: feed it to a CNN as you would any 2D feature map.
+
+**Limitations.** Bandwidth-sensitive. Too small a $\sigma$ and the image is noise-like, Dirac-like; too large and it washes out structure. The weighting function matters: placing all mass on near-diagonal points is counterproductive and most practical uses weight by persistence so that long-lived features dominate.
+
+### Comparison at a glance
+
+| Property | Betti curve | Landscape | Image |
+|---|---|---|---|
+| Stability | $L^1$ via $W^1$ | 1-Lipschitz in $d_B$ (sup-norm) | Lipschitz in $W^1$ (via bandwidth) |
+| Dimension | $m$ | $L \cdot m$ | $m^2$ |
+| Hyperparameters | grid | grid, $L$ | grid, $\sigma$, $w$ |
+| Differentiable in diagram | step-fn (no, piecewise) | piecewise linear (a.e.) | smooth (yes) |
+| Best for | fast baseline | statistical inference | CNN / high-capacity |
+| Interpretable | yes — reads as $\beta_k(t)$ | yes — one tent per feature | somewhat — heatmap |
+
+## 7.3 · Kernels on diagrams
+
+An alternative to vectorisation: define a positive-definite kernel $K(D_1, D_2)$ on diagrams directly and plug into a kernel SVM / Gaussian process.
+
+- **Persistence scale-space (PSS) kernel** (Reininghaus et al. *CVPR* 2015). Convolves each diagram with a 2D heat kernel and takes the $L^2$ inner product. Stable, positive definite, continuous in $d_B$.
+- **Sliced-Wasserstein kernel** (Carrière, Cuturi, Oudot *ICML* 2017). Projects diagrams onto random lines and computes a 1D Wasserstein distance along each; the kernel is $\exp(-\mathrm{SW}(D_1, D_2) / 2\sigma^2)$. Faster to evaluate than full Wasserstein; competitive in benchmarks.
+- **Persistence Fisher kernel** (Le and Yamada *NeurIPS* 2018). Information-geometric; replaces diagrams with smoothed distributions and uses the Fisher information metric.
+
+Kernels remove the up-front choice of a feature vector. They cost $O(M^2)$ pairwise evaluations for a dataset of $M$ examples — fine at a few thousand samples, prohibitive at tens of thousands. If you are kernel-SVM-shaped, these are the right default.
+
+## 7.4 · Differentiable persistence and topology-aware deep learning
+
+A persistence diagram is, generically, a **continuous function of the filtration's coordinates** — moving a vertex of a point cloud moves its births and deaths continuously, *except* at the measure-zero strata where the matching between simplices and persistence pairs changes. This is the key subtlety: persistence is **a.e. differentiable**, not differentiable.
+
+- **PersLay** (Carrière et al. *AISTATS* 2020). A permutation-invariant neural layer that takes a diagram as input and emits a fixed-dimensional representation. Generalises Betti curves, landscapes, and images as particular weight choices; learns the vectorisation from data.
+- **TopologyLayer** (Brüel-Gabrielsson et al. 2020, 2021). A PyTorch layer with explicit gradients through the matrix-reduction algorithm. Lets you write **topological loss functions** like "the dataset's persistent $H_1$ should have exactly one long bar."
+- **gudhi.tensorflow / giotto-deep**. TensorFlow and PyTorch wrappers, respectively, that expose GUDHI's persistence computation as a differentiable operation.
+- **Hofer et al. 2019**. "Learning representations of persistence barcodes," an alternative learnable-layer design predating PersLay.
+
+**The subtlety.** The bar-matching that defines "which diagram point does this simplex pair contribute to" can change discontinuously as the filtration crosses certain thresholds. At those strata the loss surface has kinks — gradients remain defined almost everywhere but are **not** continuous functions of the input. Practical mitigations: use Wasserstein-type losses rather than bottleneck (smoother), add small regularisation to avoid near-degenerate filtrations, and verify empirically that training does not get stuck at codim-1 strata. Leygonie–Oudot–Tillmann (2022) gives the rigorous differentiability analysis.
+
+When differentiable persistence helps: **topological autoencoders** (Moor et al. *ICML* 2020), **topology-aware GNNs** (Horn et al. *ICLR* 2022), topological regularisation of generative models. When it does not help: in situations where a non-differentiable TDA feature plus a downstream classifier does the same job at a tenth of the engineering effort.
+
+## 7.5 · End-to-end example — a tiny giotto-tda pipeline
+
+The full pipeline — point cloud → Vietoris–Rips → persistence diagram → persistence image → sklearn classifier — expressed in `giotto-tda` scikit-learn-style:
+
+```{python}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show the 50 lines of Python"
+
+import numpy as np
+from gtda.homology import VietorisRipsPersistence
+from gtda.diagrams import Scaler, PersistenceImage, BettiCurve
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Synthetic shape-classification: circles vs filled discs.
+def sample_circle(N, rng, r=1.0, noise=0.03):
+    theta = rng.uniform(0, 2*np.pi, N)
+    pts = np.column_stack([r*np.cos(theta), r*np.sin(theta)])
+    return pts + rng.normal(0, noise, size=pts.shape)
+
+def sample_disc(N, rng, r=1.0):
+    pts = []
+    while len(pts) < N:
+        p = rng.uniform(-r, r, 2)
+        if (p**2).sum() <= r**2:
+            pts.append(p)
+    return np.array(pts)
+
+rng = np.random.default_rng(seed=0)
+n_samples, n_points = 100, 150
+X, y = [], []
+for _ in range(n_samples):
+    X.append(sample_circle(n_points, rng)); y.append(0)   # class 0 = circle
+    X.append(sample_disc(n_points, rng));   y.append(1)   # class 1 = disc
+X, y = np.array(X), np.array(y)  # shape (200, 150, 2)
+
+# Pipeline: Rips persistence -> scale -> persistence image -> flatten -> RF.
+vr  = VietorisRipsPersistence(homology_dimensions=[0, 1], max_edge_length=2.0)
+sc  = Scaler()
+pi  = PersistenceImage(sigma=0.05, n_bins=20, weight_function=lambda p: p)
+
+diagrams = vr.fit_transform(X)
+diagrams = sc.fit_transform(diagrams)
+images   = pi.fit_transform(diagrams)              # (200, 2, 20, 20)
+features = images.reshape(len(X), -1)              # flatten to 800-dim
+
+Xtr, Xte, ytr, yte = train_test_split(features, y, test_size=0.3, random_state=0)
+clf = RandomForestClassifier(n_estimators=500, random_state=0)
+clf.fit(Xtr, ytr)
+print(f"Test accuracy: {accuracy_score(yte, clf.predict(Xte)):.3f}")
+```
+
+::: {.callout-tip collapse="true"}
+#### Expected output
+```
+Test accuracy: ~1.00
+```
+
+Near-perfect separation because the task is topological by construction: the only robust difference between a circle and a disc is $\beta_1$. A single-scalar feature (max $H_1$ persistence) would get the same accuracy at a tenth of the feature dimension. The 800-dim persistence-image feature here is overkill but demonstrates the pipeline. For harder tasks (digits, molecular graphs, time series) the richer representation is what buys the accuracy.
+
+Replace the persistence image with a **Betti curve** (`gtda.diagrams.BettiCurve`) and expect accuracy to drop by a percent or two — a fair trade for a 20× smaller feature vector.
+:::
+
+## 7.6 · The honest reading — where TDA features help, and where they don't
 
 ::: {.callout-warning icon=false}
-#### The complementarity rule, reinforced
-TDA features **rarely** beat a well-tuned baseline on their own in a general ML task. They **often** add signal when combined with a baseline that already captures pointwise / local structure. The right question is almost never "TDA or baseline?" — it is "TDA alongside baseline, by how much?"
+#### The complementarity rule
+TDA features **rarely** beat a well-tuned baseline on their own in a general ML task. They **sometimes** add signal when combined with a baseline that already captures pointwise / local structure. The right question is almost never "TDA or baseline?" — it is "TDA alongside baseline, by how much?"
 
-Measure with a significance test (McNemar, DeLong, bootstrap) comparing baseline to baseline + TDA. Report the test alongside the point-estimate accuracy. If the test does not reach significance, **say so** rather than reporting accuracy alone.
+Measure with a paired significance test (McNemar for binary, DeLong for AUC, bootstrapped accuracy for multiclass) comparing baseline to baseline + TDA. Report the test alongside the point-estimate accuracy. If the test does not reach significance, **say so** rather than reporting accuracy alone.
 :::
 
-## The $8 \times 8$ digits experiment
+### The $8 \times 8$ digits experiment
 
-The TDA-in-ML tutorial on which this course is based ran a complete experiment:
+Lab 2 runs the full comparison:
 
 - Dataset: `sklearn.datasets.load_digits()` — 1797 handwritten digits at $8 \times 8$ resolution.
 - TDA feature extractor: cubical persistence on the grayscale image → 12 persistence statistics.
@@ -98,21 +233,44 @@ Results:
 | TDA only | 33.5 % (vs chance 10 %) | — |
 | Pixel + TDA | 97.9 % | $p = 0.80$ (not significant) |
 
-**Reading.** TDA alone is well above chance — the topological features carry real signal. But pixels on $8 \times 8$ digits already extract most of what is discriminable, so TDA adds nothing significant on top. TDA's contribution to the combined model's feature importance was 16.2 %.
+**Reading.** TDA alone is well above chance — the topological features carry real signal. But pixels on $8 \times 8$ digits already extract most of what is discriminable, so TDA adds nothing significant on top. TDA's contribution to the combined model's feature importance was 16.2%. This is the empirical anchor for the complementarity claim — a specific, verifiable number, not a vibe.
+
+### The honest regime
 
 ::: {.callout-tip icon=false}
 #### When TDA will plausibly dominate
-The honest regime where TDA features **meaningfully** improve a classifier:
+TDA features **meaningfully** improve a classifier in a narrow regime:
 
-- Low-resolution or highly-noisy pixel inputs where pointwise statistics are weak.
-- Point-cloud / graph / manifold data where there is no good "pixel" baseline.
-- Datasets where loops / voids / connected components carry task-relevant information *and* the baseline is blind to them.
-- Datasets where your classifier is parameter-limited (small neural net, small forest) and TDA features let it see global structure cheaply.
+- **Low-resolution or highly-noisy pixel inputs** where pointwise statistics are weak.
+- **Point-cloud / graph / manifold data** where there is no good "pixel" baseline. Protein-structure classification, molecular conformers, drug-target screening on graph data — these are the domains where TDA papers show clean wins.
+- **Datasets where loops / voids / connected components carry task-relevant information** *and the baseline is blind to them.* Shape-classification is the canonical toy example; cosmological large-scale structure, material-science porosity, neuroscience connectomics are the serious ones.
+- **Datasets where your classifier is parameter-limited** (small neural net, small forest) and TDA features let it see global structure cheaply.
+
+The Hensel–Moor–Rieck survey (*Frontiers in AI* 2021) collates the empirical record. The honest pattern: TDA shines where the shape *is* the signal, loses where the shape is incidental. Generic image classification, generic NLP, most tabular ML — no, not usually. Protein-ligand, time-series with recurrence structure, Mapper summaries of high-dimensional cohorts — yes, often.
 :::
 
-## Lab 2 picks this up
+### Avoid the hype trap
 
-[Lab 2 · Digits classification](../labs/02-digits-classification.qmd) implements the full pipeline on the sklearn digits dataset, with the honest McNemar significance test comparing baseline to baseline + TDA.
+A frequent failure mode of TDA papers: showing a win on a dataset where the authors engineered the task to be topological (circles vs discs, shape primitives) and claiming generality. A second failure mode: reporting a mean accuracy gain of 0.3% without a significance test on a benchmark where the standard deviation across seeds is 0.5%. Read persistence-image / landscape ML papers with the same scepticism you would apply to a "new architecture beats transformer by 0.5 BLEU" claim. The method matters; so does the magnitude of the claim.
+
+## References
+
+- **Short survey**. G. Carlsson, "Topology and data," *Bulletin of the AMS* 46:255–308, 2009.
+- **Current survey (ML-facing)**. F. Hensel, M. Moor, B. Rieck, "A survey of topological machine learning methods," *Frontiers in Artificial Intelligence* 4:681108, 2021.
+- **ML-tutorial survey**. F. Chazal and B. Michel, "An introduction to topological data analysis: fundamental and practical aspects for data scientists," *Frontiers in Artificial Intelligence* 4:667963, 2021.
+- **Landscapes**. P. Bubenik, "Statistical topological data analysis using persistence landscapes," *Journal of Machine Learning Research* 16:77–102, 2015.
+- **Landscapes — statistical inference**. F. Chazal, B. T. Fasy, F. Lecci, A. Rinaldo, L. Wasserman, "Stochastic convergence of persistence landscapes and silhouettes," *Journal of Computational Geometry* 6:140–161, 2015.
+- **Persistence images**. H. Adams et al., "Persistence images: a stable vector representation of persistent homology," *Journal of Machine Learning Research* 18:1–35, 2017. arXiv:1507.06217.
+- **PSS kernel**. J. Reininghaus, S. Huber, U. Bauer, R. Kwitt, "A stable multi-scale kernel for topological machine learning," *IEEE CVPR*, 2015.
+- **Sliced-Wasserstein kernel**. M. Carrière, M. Cuturi, S. Oudot, "Sliced Wasserstein kernel for persistence diagrams," *ICML*, 2017.
+- **Persistence Fisher**. T. Le and M. Yamada, "Persistence Fisher kernel: a Riemannian manifold kernel for persistence diagrams," *NeurIPS*, 2018.
+- **PersLay**. M. Carrière, F. Chazal, Y. Ike, T. Lacombe, M. Royer, Y. Umeda, "PersLay: a neural network layer for persistence diagrams and new graph topological signatures," *AISTATS*, 2020.
+- **Learnable persistence representations (earlier)**. C. Hofer, R. Kwitt, M. Niethammer, A. Uhl, "Learning representations of persistence barcodes," *JMLR* 20:1–45, 2019.
+- **Differentiability of persistence**. J. Leygonie, S. Oudot, U. Tillmann, "A framework for differential calculus on persistence barcodes," *Foundations of Computational Mathematics* 22:1069–1131, 2022.
+- **Topological autoencoders**. M. Moor, M. Horn, B. Rieck, K. Borgwardt, "Topological autoencoders," *ICML*, 2020.
+- **Topology-aware GNNs**. M. Horn, E. De Brouwer, M. Moor, Y. Moreau, B. Rieck, K. Borgwardt, "Topological graph neural networks," *ICLR*, 2022.
+- **Stability of CEH 2007**. D. Cohen-Steiner, H. Edelsbrunner, J. Harer, "Stability of persistence diagrams," *Discrete & Computational Geometry* 37:103–120, 2007.
+- **Software**. giotto-tda: <https://giotto-ai.github.io/>. persim (scikit-tda): <https://persim.scikit-tda.org/>. GUDHI representations: <https://gudhi.inria.fr/python/latest/representations.html>. TopologyLayer: <https://github.com/bruel-gabrielsson/TopologyLayer>.
 
 ## Exercises
 
@@ -143,6 +301,30 @@ The persistence-image construction places a Gaussian kernel at each diagram poin
 2. **Stability**. Small moves of a diagram point change the Gaussian-smeared mass by a small amount — the resulting persistence image is Lipschitz in bottleneck distance. A sharp indicator would be discontinuous and break the Lipschitz bound.
 
 A third practical reason: the Gaussian bandwidth gives an interpretable noise-scale knob — larger bandwidth smooths over short-persistence noise.
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 7.3 · landscape vs image, choose and defend
+You have 300 persistence diagrams from a biological assay (point clouds from protein configurations) and you want to (a) test whether a treatment condition shifts the topological profile, (b) feed the result to a small random forest for classification. Which vectorisation do you pick for each sub-task and why?
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 7.3
+(a) **Landscapes.** Statistical tests on topological features are the landscape's home turf: Chazal et al. 2015 gives a central-limit theorem for empirical landscape means, from which you get a bootstrapped test for the "means are equal" null without needing to invent one. Images have no comparable statistical machinery — their distribution under the null is not standardised.
+
+(b) **Images, or even landscapes with lower resolution.** A random forest with 300 samples needs a feature dimension $\ll 300$; a $20 \times 20$ image flattens to 400 which is already risky. A low-resolution image ($10 \times 10 = 100$ per dim) or a 3-level landscape with 30-point grid ($L = 3$, $m = 30$, total 90) matches the sample budget better.
+
+The methodology discipline: use landscapes for the inferential claim; use whatever cheap representation works for the classifier. Do not report "the classifier achieves X%" as evidence that the two groups differ — that is a different question answered by (a).
+:::
+
+::: {.callout-important icon=false}
+#### Exercise 7.4 · reading the McNemar p-value
+In the digits experiment, Pixel + TDA reaches 97.9% versus Pixel alone at 97.8%, with McNemar $p = 0.80$. Someone claims "TDA added 0.1% accuracy." Write the two-sentence correction.
+:::
+
+::: {.callout-tip collapse="true"}
+#### Solution to 7.4
+The claim confuses point estimate with hypothesis test. A paired McNemar test with $p = 0.80$ means the observed difference (0.1 percentage point) is entirely consistent with "no effect" — the sign of the effect could just as plausibly be zero or negative. The honest wording: *"On this dataset, adding TDA features to a pixel baseline did not produce a statistically detectable improvement (McNemar $p = 0.80$)."* Follow with the honest regime: this result is specific to $8 \times 8$ digits where the pixel baseline is already near-saturated.
 :::
 
 ## Next
