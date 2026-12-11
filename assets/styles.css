@@ -513,3 +513,124 @@ header#title-block-header .quarto-title-meta .quarto-title-meta-contents p {
     padding: 1.3rem 1.2rem 1.1rem 1.7rem !important;
   }
 }
+
+/* =============================================================
+   Phase F v4 (2026-12-11) — aggressive shrink
+   v3 still too big; dropping hero H1 to 1.5rem, exercise cards tighter.
+   ============================================================= */
+
+/* Hero: much more compact */
+header#title-block-header.quarto-title-block {
+  padding: 1rem 1.2rem 0.9rem 1.5rem !important;
+  margin: 0.4rem 0 1.2rem !important;
+  border-radius: 14px !important;
+  border-left-width: 4px !important;
+}
+header#title-block-header.quarto-title-block::before {
+  font-size: 0.6rem !important;
+  letter-spacing: 0.3em !important;
+  margin-bottom: 0.4rem !important;
+  opacity: 0.45 !important;
+}
+header#title-block-header .quarto-title h1.title {
+  font-size: 1.5rem !important;
+  line-height: 1.1 !important;
+  margin-bottom: 0.25rem !important;
+  font-weight: 700 !important;
+}
+header#title-block-header .subtitle.lead {
+  font-size: 0.92rem !important;
+  line-height: 1.45 !important;
+  margin-bottom: 0 !important;
+}
+header#title-block-header .quarto-title-meta {
+  margin-top: 0.6rem !important;
+  font-size: 0.7rem !important;
+  display: flex !important;
+  gap: 1.3rem !important;
+}
+header#title-block-header .quarto-title-meta .quarto-title-meta-heading {
+  font-size: 0.65rem !important;
+  color: #9ca3af !important;
+}
+header#title-block-header .quarto-title-meta .quarto-title-meta-contents,
+header#title-block-header .quarto-title-meta .quarto-title-meta-contents p {
+  font-size: 0.72rem !important;
+  color: #4b5563 !important;
+}
+
+/* Exercise cards: compact */
+.exercise-card {
+  padding: 0.9rem 1.1rem 0.9rem 1.3rem !important;
+  border-radius: 12px !important;
+  margin: 0.9rem 0 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+.exercise-card::before {
+  width: 4px !important;
+  border-radius: 12px 0 0 12px !important;
+}
+.exercise-card > p:first-of-type {
+  font-size: 0.82rem !important;
+  margin-bottom: 0.55rem !important;
+  line-height: 1.4 !important;
+}
+.exercise-card > p:first-of-type strong:first-of-type {
+  font-size: 0.95rem !important;
+}
+.exercise-card > p:first-of-type em {
+  font-size: 0.68rem !important;
+  padding: 0.15rem 0.55rem !important;
+  margin-left: 0.3rem !important;
+}
+.exercise-card > p:not(:first-of-type) {
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 0.5rem !important;
+}
+.exercise-card details {
+  margin-top: 0.6rem !important;
+  padding-top: 0.55rem !important;
+}
+.exercise-card summary {
+  font-size: 0.85rem !important;
+  padding: 0.15rem 0 !important;
+}
+.exercise-card details > *:not(summary) {
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Hover-lift more subtle to match tighter design */
+.exercise-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Controls bar: compact */
+.exercise-controls {
+  padding: 0.7rem 1rem !important;
+  margin: 1rem 0 1.3rem !important;
+  gap: 0.6rem 0.9rem !important;
+}
+.exercise-controls button {
+  padding: 0.4rem 1rem !important;
+  font-size: 0.82rem !important;
+}
+.exercise-controls #exercise-count {
+  font-size: 0.72rem !important;
+}
+
+/* Body / content font sizing */
+.content p, main p, article p { font-size: 0.95rem !important; line-height: 1.55 !important; }
+.content h2, main h2, article h2 { font-size: 1.4rem !important; margin-top: 1.6rem !important; }
+.content h3, main h3, article h3 { font-size: 1.1rem !important; margin-top: 1.2rem !important; }
+
+/* Mobile: even more compact */
+@media (max-width: 640px) {
+  header#title-block-header .quarto-title h1.title { font-size: 1.3rem !important; }
+  header#title-block-header .subtitle.lead { font-size: 0.85rem !important; }
+  header#title-block-header.quarto-title-block { padding: 0.8rem 1rem 0.7rem 1.2rem !important; }
+  .exercise-card { padding: 0.75rem 0.95rem 0.75rem 1.15rem !important; }
+  .exercise-card > p:first-of-type strong:first-of-type { font-size: 0.9rem !important; }
+}
