@@ -634,3 +634,91 @@ header#title-block-header .quarto-title-meta .quarto-title-meta-contents p {
   .exercise-card { padding: 0.75rem 0.95rem 0.75rem 1.15rem !important; }
   .exercise-card > p:first-of-type strong:first-of-type { font-size: 0.9rem !important; }
 }
+
+/* =============================================================
+   Phase F v5 (2026-12-11) — fix dark-mode contrast
+   Problem: Quarto auto-switches to the darkly theme when the OS is in
+   dark-mode preference. Body text becomes light-gray. My .exercise-card
+   forced a white background but let text inherit → white-on-white.
+   Fix: force dark text colors on card + hero contents, regardless of theme.
+   ============================================================= */
+
+/* Card text — force dark on white regardless of theme */
+.exercise-card,
+.exercise-card p,
+.exercise-card li,
+.exercise-card td,
+.exercise-card details,
+.exercise-card details > *:not(summary) {
+  color: #1f2937 !important;
+}
+.exercise-card p strong {
+  color: #0f172a !important;
+}
+
+/* Hero title block — force dark text */
+header#title-block-header.quarto-title-block,
+header#title-block-header .quarto-title h1.title,
+header#title-block-header .subtitle.lead {
+  color: #1a1a1a !important;
+}
+header#title-block-header .quarto-title-meta,
+header#title-block-header .quarto-title-meta p,
+header#title-block-header .quarto-title-meta .quarto-title-meta-contents,
+header#title-block-header .quarto-title-meta .quarto-title-meta-contents p {
+  color: #4b5563 !important;
+}
+header#title-block-header .quarto-title-meta .quarto-title-meta-heading {
+  color: #9ca3af !important;
+}
+
+/* Content area text — force dark on white (so dark-mode-switched Quarto
+   doesn't leave body text white) */
+main, main p, main li, main td, main h1, main h2, main h3, main h4, main h5,
+article, article p, article li, article td,
+.content, .content p, .content li, .content td, .content h2, .content h3, .content h4,
+.quarto-container, .quarto-container p {
+  color: #1f2937 !important;
+}
+main h2, main h3, main h4, .content h2, .content h3, .content h4,
+article h2, article h3 {
+  color: #0f172a !important;
+}
+
+/* But KEEP the accent colors where intentional */
+.exercise-card > p:first-of-type strong:first-of-type { /* exercise number */
+  /* color is set via per-site accent rules — don't override */
+}
+.exercise-card > p:first-of-type em { /* pill */
+  /* color is set via per-site accent rules — don't override */
+}
+.exercise-card summary {
+  /* color is set via per-site accent rules — don't override */
+}
+header#title-block-header.quarto-title-block::before { /* dots */
+  /* opacity-tinted accent — don't override */
+}
+
+/* Links stay accent-colored */
+main a, .content a, article a {
+  /* keep accent via per-site rules */
+}
+
+/* Body background: force light paper tone so the white cards show against it */
+body {
+  background: #fafaf7 !important;
+  color: #1f2937 !important;
+}
+
+/* If Quarto applied the darkly stylesheet (data-bs-theme=dark), neutralise it */
+html[data-bs-theme="dark"] body {
+  background: #fafaf7 !important;
+  color: #1f2937 !important;
+}
+html[data-bs-theme="dark"] main,
+html[data-bs-theme="dark"] .content,
+html[data-bs-theme="dark"] .exercise-card,
+html[data-bs-theme="dark"] header#title-block-header.quarto-title-block {
+  background: inherit !important;
+  color: #1f2937 !important;
+}
